@@ -63,7 +63,7 @@
                 <text class="focus-pct">{{ item.percent }}%</text>
               </view>
               <view class="track">
-                <view class="fill" :style="{ width: item.percent + '%', background: item.rarityColor }"></view>
+                <view class="fill" :class="progressTone(item.percent, false)" :style="{ width: item.percent + '%' }"></view>
               </view>
               <text class="focus-detail">{{ item.detail || (item.current + '/' + item.target) }}</text>
             </view>
@@ -93,7 +93,7 @@
           </text>
           <text v-else class="series-next">全部点亮</text>
           <view class="track">
-            <view class="fill" :style="{ width: s.percent + '%' }"></view>
+            <view class="fill" :class="progressTone(s.percent, s.unlocked === s.total)" :style="{ width: s.percent + '%' }"></view>
           </view>
         </view>
       </view>
@@ -121,7 +121,7 @@
                 <text class="focus-pct">{{ item.percent }}%</text>
               </view>
               <view class="track">
-                <view class="fill" :style="{ width: item.percent + '%', background: item.rarityColor }"></view>
+                <view class="fill" :class="progressTone(item.percent, false)" :style="{ width: item.percent + '%' }"></view>
               </view>
               <text class="focus-detail">{{ item.detail || (item.current + '/' + item.target) }}</text>
             </view>
@@ -139,7 +139,7 @@
         </view>
         <text class="detail-desc">{{ activeSeriesInfo.desc }}</text>
         <view class="track">
-          <view class="fill" :style="{ width: activeSeriesInfo.percent + '%' }"></view>
+          <view class="fill" :class="progressTone(activeSeriesInfo.percent, activeSeriesInfo.unlocked === activeSeriesInfo.total)" :style="{ width: activeSeriesInfo.percent + '%' }"></view>
         </view>
       </view>
 
@@ -210,7 +210,8 @@
               <view class="track">
                 <view
                   class="fill"
-                  :style="{ width: item.percent + '%', background: item.unlocked ? '#5A67D8' : item.rarityColor }"
+                  :class="progressTone(item.percent, item.unlocked)"
+                  :style="{ width: item.percent + '%' }"
                 ></view>
               </view>
               <view class="foot">
@@ -351,6 +352,13 @@ const unlockedCount = computed(() => list.value.filter(item => item.unlocked).le
 const overallPercent = computed(() => totalCount.value ? Math.round(unlockedCount.value / totalCount.value * 100) : 0)
 const completedSeriesCount = computed(() => seriesStats.value.filter(s => s.unlocked === s.total).length)
 
+// A02：进度条统一语义色——品牌紫（常规）/ 金色（≥80%）/ 绿色（完成）
+const progressTone = (percent, done = false) => {
+  if (done || percent >= 100) return 'is-done'
+  if (percent >= 80) return 'is-near'
+  return ''
+}
+
 const activeSeriesInfo = computed(() => {
   return seriesStats.value.find(s => s.key === activeSeries.value) || seriesStats.value[0]
 })
@@ -487,14 +495,14 @@ const emptyCopy = computed(() => {
 .hero-bar {
   margin-top: 20rpx;
   height: 12rpx;
-  border-radius: 6rpx;
+  border-radius: $rr-pill;
   background: rgba(255, 255, 255, 0.3);
   overflow: hidden;
 }
 
 .hero-fill {
   height: 100%;
-  border-radius: 6rpx;
+  border-radius: $rr-pill;
   background: $c-surface;
 }
 
@@ -504,8 +512,9 @@ const emptyCopy = computed(() => {
   justify-content: space-between;
   margin: 20rpx 24rpx 0;
   padding: 20rpx 24rpx;
-  border-radius: 12rpx;
+  border-radius: $r-card;
   background: $c-surface;
+  box-shadow: $shadow-token;
 }
 
 .weekly-entry-label {
@@ -519,12 +528,13 @@ const emptyCopy = computed(() => {
   color: $c-gray-500;
 }
 
+/* A02：内容大卡 18px，小卡/入口 12px，弹层 24px，标签 999px */
 .panel {
   margin: 20rpx 24rpx 0;
   padding: 20rpx;
-  border-radius: $rr-card;
+  border-radius: $r-lg;
   background: $c-surface;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-token;
 }
 
 .panel-head {
@@ -592,7 +602,7 @@ const emptyCopy = computed(() => {
   flex: none;
   margin-left: 10rpx;
   padding: 0 8rpx;
-  border-radius: 6rpx;
+  border-radius: $rr-pill;
   font-size: 24rpx;
   color: $c-ink-3;
   background: $c-surface-3;
@@ -698,7 +708,7 @@ const emptyCopy = computed(() => {
   width: 48.5%;
   margin-bottom: 16rpx;
   padding: 18rpx 20rpx;
-  border-radius: $rr-card;
+  border-radius: $r-card;
   background: $c-surface;
   box-shadow: $shadow-card;
   display: flex;
@@ -759,8 +769,9 @@ const emptyCopy = computed(() => {
 .detail-head {
   margin: 16rpx 24rpx 0;
   padding: 20rpx;
-  border-radius: 16rpx;
+  border-radius: $r-lg;
   background: $c-surface;
+  box-shadow: $shadow-token;
 }
 
 .detail-title-row {
@@ -802,7 +813,7 @@ const emptyCopy = computed(() => {
   flex: 1;
   margin-right: 10rpx;
   padding: 10rpx 0;
-  border-radius: 12rpx;
+  border-radius: $r-card;
   background: $c-surface;
   text-align: center;
 }
@@ -852,7 +863,7 @@ const emptyCopy = computed(() => {
   align-items: center;
   margin: 12rpx 24rpx 0;
   padding: 12rpx 16rpx;
-  border-radius: 12rpx;
+  border-radius: $r-card;
   background: $c-surface-3;
 }
 
@@ -892,7 +903,7 @@ const emptyCopy = computed(() => {
   width: 48.5%;
   margin-bottom: 16rpx;
   padding: 20rpx;
-  border-radius: 16rpx;
+  border-radius: $r-card;
   background: $c-surface;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
   display: flex;
@@ -937,7 +948,7 @@ const emptyCopy = computed(() => {
 .tag {
   margin-top: 6rpx;
   padding: 2rpx 10rpx;
-  border-radius: 8rpx;
+  border-radius: $rr-pill;
   font-size: 24rpx;
 }
 
@@ -980,7 +991,7 @@ const emptyCopy = computed(() => {
 .reward-chip {
   margin: 4rpx;
   padding: 2rpx 10rpx;
-  border-radius: 8rpx;
+  border-radius: $rr-pill;
   background: $c-surface-3;
   font-size: 22rpx;
   color: $c-gray-500;
@@ -1006,10 +1017,15 @@ const emptyCopy = computed(() => {
   overflow: hidden;
 }
 
+/* A02：进度条统一品牌紫；≥80% 金色；完成绿色（覆盖各卡片里的行内 rarityColor） */
 .fill {
   height: 100%;
+  background: $c-brand;
   border-radius: $rr-pill;
 }
+.fill.is-near { background: #F2A93B; }
+.fill.is-done,
+.series-card.done .fill.is-done { background: $c-green; }
 
 .foot {
   width: 100%;

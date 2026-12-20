@@ -1,9 +1,9 @@
 <template>
-  <view class="companion-mascot" :class="mascotClass">
+  <view class="companion-mascot" :class="[mascotClass, { 'is-compact': compact }]">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
     <!-- 头像接当前 look：换装/换 iris 后走正面快照与组合缓存键，旧快照自动失效 -->
-    <XingyaThumb :w="64" :h="88" view="head" round framing="quiz" :layers="lookLayers" :mood="mood" :theme="lookTheme" />
+    <XingyaThumb :w="compact ? 40 : 64" :h="compact ? 40 : 88" view="head" round framing="quiz" :layers="lookLayers" :mood="mood" :theme="lookTheme" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -16,7 +16,9 @@ import { useUserStore } from '../stores/user'
 
 defineProps({
   mood: { type: Number, default: 60 },
-  combo: { type: Number, default: 0 }
+  combo: { type: Number, default: 0 },
+  // Q01：答题进度行右侧的 40px 圆形挂件形态
+  compact: { type: Boolean, default: false }
 })
 
 const userStore = useUserStore()
@@ -137,6 +139,26 @@ defineExpose({ react })
   justify-content: center;
   pointer-events: none;
   transition: transform 0.12s ease;
+}
+/* Q01：紧凑圆形挂件 40×40，反馈环贴边 38px */
+.companion-mascot.is-compact {
+  width: 40px;
+  height: 40px;
+}
+.companion-mascot.is-compact .mascot-ring {
+  left: 1px;
+  top: 1px;
+  width: 38px;
+  height: 38px;
+}
+.companion-mascot.is-compact .mascot-badge {
+  right: -6px;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+}
+.companion-mascot.is-compact .mascot-float {
+  font-size: 13px;
 }
 .companion-mascot.is-correct {
   animation: mascot-pop-up 600ms ease-out;

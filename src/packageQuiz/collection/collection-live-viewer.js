@@ -352,6 +352,80 @@ export class CollectionLiveViewer {
       this.resizeObserver = new ResizeObserver(() => this.resize())
     }
     this.setContainer(container)
+    this.bindGestures(container)
+  }
+
+  /**
+   * K05：详情舞台支持单指旋转、双指缩放（以及桌面滚轮缩放）。
+   * 只改 root 的旋转/缩放，不参与相机拟合与阴影计算，避免影响既有 3D 验收指标。
+   */
+  bindGestures(container) {
+    if (!container || typeof window === 'undefined' || this._gestureCleanup) return
+    const pointers = new Map()
+    const state = { lastX: 0, lastY: 0, pinch: 0, baseScale: 1 }
+    const onDown = (event) => {
+      if (!this.root || !this.renderer || this.failed) return
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+      if (pointers.size === 1) {
+        state.lastX = event.clientX
+        state.lastY = event.clientY
+      } else if (pointers.size === 2) {
+        const [a, b] = Array.from(pointers.values())
+        state.pinch = Math.hypot(a.x - b.x, a.y - b.y) || 1
+        state.baseScale = this.root.scale.x || 1
+      }
+      try { container.setPointerCapture(event.pointerId) } catch (error) { /* noop */ }
+    }
+    const onMove = (event) => {
+      if (!this.root || !this.renderer || this.failed || !pointers.has(event.pointerId)) return
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+      if (pointers.size === 1) {
+        const dx = event.clientX - state.lastX
+        const dy = event.clientY - state.lastY
+        state.lastX = event.clientX
+        state.lastY = event.clientY
+        if (!dx && !dy) return
+        this.root.rotation.y += dx * 0.012
+        this.root.rotation.x = Math.max(-0.7, Math.min(0.7, this.root.rotation.x + dy * 0.008))
+        this.draw()
+      } else if (pointers.size === 2 && state.pinch > 0) {
+        const [a, b] = Array.from(pointers.values())
+        const distance = Math.hypot(a.x - b.x, a.y - b.y) || 1
+        this.root.scale.setScalar(Math.max(0.75, Math.min(1.6, state.baseScale * distance / state.pinch)))
+        this.draw()
+      }
+    }
+    const onUp = (event) => {
+      pointers.delete(event.pointerId)
+      if (pointers.size === 1) {
+        const only = Array.from(pointers.values())[0]
+        state.lastX = only.x
+        state.lastY = only.y
+      }
+      if (pointers.size < 2) state.pinch = 0
+    }
+    const onWheel = (event) => {
+      if (!this.root || !this.renderer || this.failed) return
+      event.preventDefault()
+      const next = (this.root.scale.x || 1) * (event.deltaY > 0 ? 0.92 : 1.08)
+      this.root.scale.setScalar(Math.max(0.75, Math.min(1.6, next)))
+      this.draw()
+    }
+    container.addEventListener('pointerdown', onDown)
+    container.addEventListener('pointermove', onMove)
+    container.addEventListener('pointerup', onUp)
+    container.addEventListener('pointercancel', onUp)
+    container.addEventListener('wheel', onWheel, { passive: false })
+    container.__collectionLiveBound = true
+    this._gestureCleanup = () => {
+      container.removeEventListener('pointerdown', onDown)
+      container.removeEventListener('pointermove', onMove)
+      container.removeEventListener('pointerup', onUp)
+      container.removeEventListener('pointercancel', onUp)
+      container.removeEventListener('wheel', onWheel)
+      container.__collectionLiveBound = false
+      this._gestureCleanup = null
+    }
   }
 
   setCamera(camera) {
@@ -388,11 +462,14 @@ export class CollectionLiveViewer {
 
   resize() {
     if (!this.renderer || !this.container || this.failed) return
-    const width = Math.max(1, Math.round(this.container.clientWidth || 280))
-    const height = Math.max(1, Math.round(this.container.clientHeight || 280))
+    const rect = this.container.getBoundingClientRect ? this.container.getBoundingClientRect() : null
+    const width = Math.max(1, Math.round((rect && rect.width) || this.container.clientWidth || 280))
+    const height = Math.max(1, Math.round((rect && rect.height) || this.container.clientHeight || 280))
     this.cameraAspect = width / height
     this.applyCameraPose(this.cameraAspect)
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    // K05：缓冲 = 实际舞台 CSS 尺寸 × DPR（上限 3），DPR2/3 不再固定按 2 倍或 344×376 渲染
+    const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3)
+    this.renderer.setPixelRatio(ratio)
     this.renderer.setSize(width, height, false)
     this.draw()
   }
@@ -413,9 +490,12 @@ export class CollectionLiveViewer {
       this.root.remove(child)
       disposeModel(child)
     }
+    this.root.rotation.set(0, 0, 0)
+    this.root.scale.setScalar(1)
     this.modelBounds = null
     this.shadowInfo = null
     if (this.shadowGround) this.shadowGround.visible = false
+    if (this.container) this.container.style.touchAction = ''
     this.hideCanvas()
   }
 
@@ -482,6 +562,7 @@ export class CollectionLiveViewer {
       this.abortController = null
     }
     this.clearModel()
+    if (this._gestureCleanup) this._gestureCleanup()
     if (this.resizeObserver) this.resizeObserver.disconnect()
     if (this.renderer && this.renderer.domElement.parentNode) {
       this.renderer.domElement.parentNode.removeChild(this.renderer.domElement)
@@ -550,6 +631,8 @@ export class CollectionLiveViewer {
       }
       this.resize()
       this.renderer.domElement.hidden = false
+      // 模型就绪后舞台允许拖拽旋转/双指缩放
+      if (this.container) this.container.style.touchAction = 'none'
       this.draw()
       this.onLive(model)
       return true

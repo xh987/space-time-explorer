@@ -114,26 +114,32 @@
         </view>
       </view>
 
-      <!-- 学习伙伴：首页正式入口，经 uni 路由进入 /packageQuiz/companion/companion（喂养 / 出游 / 装扮衣橱） -->
-      <view class="companion-entry" @tap="openCompanion">
-        <view class="companion-entry-avatar">
-          <XingyaThumb :w="40" :h="58" view="head" round />
+      <!-- 我的收藏：学习伙伴 + 知识图鉴合并为双入口横排（H01），压缩首屏高度 -->
+      <view class="collect-block">
+        <view class="collect-head">
+          <text class="collect-head-title">我的收藏</text>
+          <text class="collect-head-sub">伙伴装扮 · 知识图鉴</text>
         </view>
-        <view class="companion-entry-body">
-          <text class="companion-entry-title">🌱 学习伙伴 · 装扮衣橱</text>
-          <text class="companion-entry-desc">喂饼干、伙伴出游与装扮衣橱，3D 外观随具体商品切换</text>
+        <view class="collect-row">
+          <view class="collect-entry collect-entry-partner" data-entry="companion" @tap="openCompanion">
+            <view class="collect-entry-icon">
+              <XingyaThumb :w="32" :h="44" view="head" round />
+            </view>
+            <view class="collect-entry-body">
+              <text class="collect-entry-title">学习伙伴</text>
+              <text class="collect-entry-desc">装扮 · 出游</text>
+            </view>
+          </view>
+          <view class="collect-entry collect-entry-atlas" data-entry="atlas" @tap="openAtlas">
+            <view class="collect-entry-icon">
+              <view class="app-icon icon-atlas collect-atlas-icon"></view>
+            </view>
+            <view class="collect-entry-body">
+              <text class="collect-entry-title">知识图鉴</text>
+              <text class="collect-entry-desc">已收录 {{ atlasOwnedCount }}/{{ ATLAS_TOTAL }}</text>
+            </view>
+          </view>
         </view>
-        <text class="companion-entry-arrow">›</text>
-      </view>
-
-      <!-- 知识图鉴：收集与复习的固定入口，首页首屏可见 -->
-      <view class="atlas-entry" @tap="openAtlas">
-        <text class="atlas-entry-icon">🎴</text>
-        <view class="atlas-entry-body">
-          <text class="atlas-entry-title">知识图鉴</text>
-          <text class="atlas-entry-desc">已收录 {{ atlasOwnedCount }}/{{ ATLAS_TOTAL }} 张 · 通关第 3 关得卡，点开复习考点</text>
-        </view>
-        <text class="atlas-entry-arrow">›</text>
       </view>
 
       <!-- 2. 宫格功能区（次级入口：白底描边，横向紧凑排布） -->
@@ -1135,6 +1141,7 @@ onMounted(async () => {
   min-height: calc(100 * var(--vh1));
   background: $c-page;
   padding: 0 $spr-32 $spr-64;
+  overflow-x: hidden;
 }
 
 /* 加载中 */
@@ -1171,16 +1178,16 @@ onMounted(async () => {
 }
 
 /* ===== 1. 顶部区域（压缩：小头像、单行信息、细经验条） ===== */
-.top-section { padding-top: $spr-8; margin-bottom: $spr-8; }
+.top-section { padding-top: $spr-8; margin-bottom: 0; }
 
 .user-header {
   display: flex;
   align-items: center;
   background: $c-surface;
-  border-radius: $rr-card;
+  border-radius: $r-lg;
   padding: 12rpx $spr-24;
-  margin-bottom: $spr-8;
-  box-shadow: $shadow-card;
+  margin-bottom: 4rpx;
+  box-shadow: $shadow-token;
 }
 
 /* 等级头像框：8 档纯 CSS 外环，未到 Lv4 不加档位 class */
@@ -1292,10 +1299,10 @@ onMounted(async () => {
   align-items: center;
   gap: $spr-16;
   padding: $spr-24;
-  margin-bottom: $spr-16;
-  border-radius: $rr-card;
+  margin-bottom: 12rpx;
+  border-radius: $r-lg;
   background: $c-surface;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-token;
 }
 .companion-banner.is-broken {
   background: $c-warning-bg;
@@ -1389,77 +1396,77 @@ onMounted(async () => {
 /* ===== 首屏主行动按钮（44px，由 52px 压缩） ===== */
 .continue-cta {
   height: $btnr-md;
-  border-radius: $rr-card;
+  border-radius: $r-card;
   background: $c-brand;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: $spr-16;
-  box-shadow: $shadow-card;
+  margin-bottom: 12rpx;
+  box-shadow: $shadow-token;
   transition: background $motion-fast ease;
 }
 .continue-cta:active { background: $c-brand-pressed; }
 
-/* 知识图鉴固定入口：与主按钮同宽，浅金底与普通宫格区分 */
-.atlas-entry {
+/* 我的收藏（H01）：学习伙伴 + 知识图鉴双入口横排，替代两张纵向大卡 */
+.collect-block { margin-bottom: 8rpx; }
+.collect-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  padding: 0 4rpx;
+}
+.collect-head-title { font-size: 13px; line-height: 18px; font-weight: bold; color: $c-gray-900; }
+.collect-head-sub { font-size: 11px; line-height: 16px; color: #6B7280; }
+.collect-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.collect-entry {
   display: flex;
   align-items: center;
-  gap: $spr-16;
-  padding: $spr-16 $spr-24;
-  margin-bottom: $spr-16;
-  border-radius: $rr-card;
-  background: linear-gradient(135deg, var(--c-paper-1) 0%, var(--c-paper-4) 100%);
-  box-shadow: $shadow-card;
+  gap: 8px;
+  min-width: 0;
+  min-height: 64px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: $r-lg;
+  background: $c-surface;
+  box-shadow: $shadow-token;
 }
-.atlas-entry-icon { font-size: 40rpx; }
-.atlas-entry-body { flex: 1; min-width: 0; }
-.atlas-entry-title {
-  display: block;
-  font-size: $fsr-32;
-  font-weight: bold;
-  color: var(--c-paper-ink);
-}
-.atlas-entry-desc {
-  display: block;
-  margin-top: 6rpx;
-  font-size: $fsr-24;
-  color: var(--c-paper-ink-2);
-}
-.atlas-entry-arrow { font-size: 40rpx; color: var(--c-paper-arrow); }
-
-/* 学习伙伴正式入口卡：与知识图鉴入口同一卡片语言，首页直达伙伴装扮页 */
-.companion-entry {
-  display: flex;
-  align-items: center;
-  gap: $spr-16;
-  padding: $spr-16 $spr-24;
-  margin-bottom: $spr-16;
-  border-radius: $rr-card;
-  background: linear-gradient(135deg, rgba(90, 103, 216, 0.1) 0%, var(--c-surface) 78%);
-  box-shadow: $shadow-card;
-}
-.companion-entry-avatar {
-  width: 40px;
-  height: 58px;
+.collect-entry-partner { background: linear-gradient(135deg, rgba(90, 103, 216, 0.1) 0%, $c-surface 72%); }
+.collect-entry-atlas { background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, $c-surface 72%); }
+.collect-entry-icon {
+  width: 32px;
+  height: 44px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.companion-entry-body { flex: 1; min-width: 0; }
-.companion-entry-title {
+.collect-atlas-icon { width: 24px; height: 24px; color: #B4762A; }
+.collect-entry-body { flex: 1; min-width: 0; }
+.collect-entry-title {
   display: block;
-  font-size: $fsr-32;
+  font-size: 16px;
+  line-height: 22px;
   font-weight: bold;
-  color: var(--c-paper-ink);
+  color: #2F3238;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.companion-entry-desc {
+.collect-entry-desc {
   display: block;
-  margin-top: 6rpx;
-  font-size: $fsr-24;
-  color: var(--c-paper-ink-2);
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #616875;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.companion-entry-arrow { font-size: 40rpx; color: var(--c-paper-arrow); }
 .continue-cta-text {
   font-size: $fsr-28;
   font-weight: bold;
@@ -1467,11 +1474,11 @@ onMounted(async () => {
   white-space: nowrap;
 }
 
-/* ===== 今日任务：一条紧凑进度条，信息让位给下方主功能入口 ===== */
+/* ===== 今日任务：一条紧凑进度条；H02 字号≥12/11px、允许状态换两行、完成态保持对比度 ===== */
 .four-card {
-  margin-bottom: $spr-16;
+  margin-bottom: 12rpx;
   padding: 12rpx 12rpx 10rpx;
-  border-radius: 16rpx;
+  border-radius: $r-card;
   background: $c-gray-50;
   box-shadow: none;
 }
@@ -1481,16 +1488,16 @@ onMounted(async () => {
   justify-content: space-between;
   margin-bottom: 4rpx;
 }
-.four-title { font-size: 22rpx; font-weight: 600; color: $c-gray-500; }
-.four-progress { font-size: 22rpx; font-weight: 600; color: $c-gray-500; font-variant-numeric: tabular-nums; }
-.four-progress.all { color: $c-gray-400; font-weight: 600; }
-.four-grid { display: flex; flex-wrap: nowrap; }
+.four-title { font-size: 12px; line-height: 17px; font-weight: 600; color: #5F6368; }
+.four-progress { font-size: 12px; line-height: 17px; font-weight: 600; color: #5F6368; font-variant-numeric: tabular-nums; }
+.four-progress.all { color: #6B7280; font-weight: 600; }
+.four-grid { display: flex; flex-wrap: nowrap; align-items: stretch; }
 .four-item {
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
   padding: 6rpx 8rpx;
-  border-radius: 10rpx;
+  border-radius: $r-sm;
   background: transparent;
   border: none;
   transition: background $motion-fast ease;
@@ -1498,49 +1505,51 @@ onMounted(async () => {
 .four-item + .four-item { border-left: 1rpx solid $c-gray-200; }
 .four-item.done { background: transparent; }
 .four-top { display: flex; align-items: center; gap: 2rpx; min-width: 0; }
-.four-icon { font-size: 24rpx; line-height: 1.2; }
-.four-name { font-size: 21rpx; font-weight: 600; color: $c-gray-900; white-space: nowrap; }
-.four-gear { margin-left: auto; padding: 0 2rpx; font-size: 18rpx; line-height: 1.2; color: $c-gray-400; }
+.four-icon { font-size: 12px; line-height: 1.2; }
+.four-name { font-size: 12px; line-height: 17px; font-weight: 600; color: $c-gray-900; white-space: nowrap; }
+.four-gear { margin-left: auto; padding: 0 2rpx; font-size: 12px; line-height: 1.2; color: $c-gray-500; }
 .four-gear + .four-check { margin-left: 2rpx; }
-.four-check { margin-left: auto; font-size: 18rpx; color: $c-gray-300; }
+.four-check { margin-left: auto; font-size: 12px; line-height: 17px; color: $c-gray-400; }
 .four-check.on { color: $c-success-text; font-weight: bold; }
 .four-status {
   display: block;
   margin-top: 2rpx;
-  font-size: 18rpx;
-  color: $c-gray-500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 11px;
+  line-height: 15px;
+  color: #5F6368;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
 }
-.four-status.done { color: $c-gray-400; }
-/* 4/4 时进一步收敛：去掉底色和彩色，只留一行轻量进度 */
+.four-status.done { color: #6B7280; }
+/* 4/4 时只收敛底色，不再整体降透明度，保证完成态对比度 ≥4.5:1 */
 .four-card.all { background: transparent; padding-top: 4rpx; padding-bottom: 0; }
-.four-card.all .four-item { opacity: 0.62; }
-.four-card.all .four-check.on { color: $c-gray-400; }
+.four-card.all .four-item { opacity: 1; }
+.four-card.all .four-check.on { color: #6B7280; }
 
 /* ===== 3. 宫格功能区（横向紧凑卡，2×2 首屏完整） ===== */
-.grid-section { margin-bottom: $spr-24; }
+.grid-section { margin-bottom: 16rpx; }
 
 .grid-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: $spr-16;
-  margin-bottom: $spr-16;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
 }
 .grid-row:last-child { margin-bottom: 0; }
 
 .grid-item {
-  border-radius: $rr-card;
+  border-radius: $r-card;
   padding: $spr-16;
   text-align: left;
-  min-height: 120rpx;
+  min-height: 112rpx;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
   background: $c-surface;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-token;
   position: relative;
   overflow: hidden;
 }
@@ -1565,7 +1574,7 @@ onMounted(async () => {
 }
 .rec-head { display: flex; align-items: center; gap: 6rpx; margin-bottom: 2rpx; }
 .rec-icon { font-size: 24rpx; line-height: 1.2; }
-.rec-title { font-size: 22rpx; line-height: 1.2; color: $c-gray-500; font-weight: 600; }
+.rec-title { font-size: 12px; line-height: 1.2; color: #5F6368; font-weight: 600; }
 .rec-list { display: flex; flex-direction: column; }
 .rec-row {
   display: flex;
@@ -1598,7 +1607,7 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   gap: $spr-8;
-  border-radius: $rr-24;
+  border-radius: $r-card;
   z-index: 2;
   padding: 0 $spr-8;
 }
@@ -1622,8 +1631,8 @@ onMounted(async () => {
   margin-bottom: $spr-24;
   padding-bottom: $spr-8;
   background: $c-surface;
-  border-radius: $rr-card;
-  box-shadow: $shadow-card;
+  border-radius: $r-lg;
+  box-shadow: $shadow-token;
   overflow: hidden;
 }
 
@@ -1643,7 +1652,7 @@ onMounted(async () => {
   margin: 0 $spr-16 $spr-8;
   padding: 12rpx $spr-24;
   background: $c-surface-2;
-  border-radius: $rr-16;
+  border-radius: $r-card;
 }
 .task-item:last-child { margin-bottom: 0; }
 /* 每日一题卡：主行 + 到期复习第二行（仅到期数 > 0 时出现）
@@ -1685,7 +1694,7 @@ onMounted(async () => {
   top: 12px;
   bottom: 12px;
   border: 1rpx solid $c-line;
-  border-radius: 20rpx;
+  border-radius: $r-sm;
   background: var(--c-surface);
 }
 .plan-cell.on { color: var(--c-success-text); }
@@ -1721,8 +1730,8 @@ onMounted(async () => {
   margin-bottom: $spr-24;
   padding: 12rpx $spr-24;
   background: $c-surface;
-  border-radius: $rr-card;
-  box-shadow: $shadow-card;
+  border-radius: $r-card;
+  box-shadow: $shadow-token;
 }
 .secondary-icon { font-size: $fsr-24; line-height: 1.2; }
 .secondary-title { font-size: 24rpx; color: $c-ink-2; font-weight: 500; }
@@ -1750,7 +1759,7 @@ onMounted(async () => {
   width: 100%;
   max-width: 640rpx;
   background: var(--c-surface);
-  border-radius: 24rpx;
+  border-radius: $r-sheet;
   overflow: hidden;
 }
 
@@ -1759,8 +1768,7 @@ onMounted(async () => {
   background-image: linear-gradient(180deg, rgba(46, 58, 112, 0.18), rgba(46, 58, 112, 0) 460rpx);
 }
 .skin-ink .user-header,
-.skin-ink .atlas-entry,
-.skin-ink .companion-entry,
+.skin-ink .collect-entry,
 .skin-ink .grid-item,
 .skin-ink .task-item,
 .skin-ink .secondary-entry {
@@ -1770,8 +1778,7 @@ onMounted(async () => {
   background-image: linear-gradient(180deg, rgba(66, 128, 120, 0.16), rgba(66, 128, 120, 0) 460rpx);
 }
 .skin-mist .user-header,
-.skin-mist .atlas-entry,
-.skin-mist .companion-entry,
+.skin-mist .collect-entry,
 .skin-mist .grid-item,
 .skin-mist .task-item,
 .skin-mist .secondary-entry {
@@ -1781,8 +1788,7 @@ onMounted(async () => {
   background-image: linear-gradient(180deg, rgba(120, 138, 74, 0.16), rgba(120, 138, 74, 0) 460rpx);
 }
 .skin-bamboo .user-header,
-.skin-bamboo .atlas-entry,
-.skin-bamboo .companion-entry,
+.skin-bamboo .collect-entry,
 .skin-bamboo .grid-item,
 .skin-bamboo .task-item,
 .skin-bamboo .secondary-entry {
@@ -1792,8 +1798,7 @@ onMounted(async () => {
   background-image: linear-gradient(180deg, rgba(84, 70, 150, 0.18), rgba(84, 70, 150, 0) 460rpx);
 }
 .skin-star .user-header,
-.skin-star .atlas-entry,
-.skin-star .companion-entry,
+.skin-star .collect-entry,
 .skin-star .grid-item,
 .skin-star .task-item,
 .skin-star .secondary-entry {
@@ -1811,8 +1816,8 @@ onMounted(async () => {
   .user-header { margin-bottom: 4rpx; }
   .companion-banner { padding: 16rpx 24rpx; margin-bottom: 8rpx; }
   .continue-cta { height: 72rpx; margin-bottom: 8rpx; }
-  .atlas-entry { padding: 12rpx 24rpx; margin-bottom: 8rpx; }
-  .companion-entry { padding: 12rpx 24rpx; margin-bottom: 8rpx; }
+  .collect-block { margin-bottom: 8rpx; }
+  .collect-entry { min-height: 52px; padding: 6rpx 12rpx; }
   .grid-section { margin-bottom: 12rpx; }
   .grid-row { gap: 8rpx; margin-bottom: 8rpx; }
   .grid-item { min-height: 100rpx; padding: 8rpx 16rpx; }

@@ -1,79 +1,84 @@
 <template>
-  <view ref="rootRef" class="pw" :class="{ 'is-shop': mode === 'shop', 'is-tryon': mode !== 'shop' }" :data-mode="mode">
-    <!-- 入口顶栏：商店内返回商品总览；试穿页由伙伴页标题承载 -->
-    <view v-if="mode === 'shop'" class="pw-shop-back" data-action="back" @tap="$emit('done')">
-      <text class="pw-shop-back-arrow">‹</text>
-      <text class="pw-shop-back-text">返回商品总览</text>
+  <view ref="rootRef" class="pw" :class="{ 'is-shop': mode === 'shop', 'is-tryon': mode !== 'shop', 'is-detail': Boolean(currentCategory) }" :data-mode="mode">
+    <!-- W01：展开态顶部工具/概要/筛选吸顶；试穿模式整页滚动，不再套一层固定高度内滚 -->
+    <view class="pw-head" :class="{ 'is-sticky': Boolean(currentCategory) }">
+      <!-- 入口顶栏：商店内返回商品总览；试穿页由伙伴页标题承载 -->
+      <view v-if="mode === 'shop'" class="pw-shop-back" data-action="back" @tap="$emit('done')">
+        <text class="pw-shop-back-arrow">‹</text>
+        <text class="pw-shop-back-text">返回商品总览</text>
+      </view>
+
+      <view class="pw-tools">
+        <view class="pw-tools-main">
+          <text class="pw-tools-title">{{ mode === 'shop' ? '伙伴单品' : '衣橱分类' }}</text>
+          <text class="pw-tools-sub">已拥有 {{ viewModel.totals.owned }}/{{ viewModel.totals.total }} · {{ mode === 'shop' ? '按分类购买与穿戴' : '一次只展开一类' }}</text>
+        </view>
+        <view class="pw-tools-actions">
+          <view
+            v-if="currentCategory"
+            class="pw-tool-btn pw-search-toggle"
+            :class="{ 'is-active': searchOpen }"
+            data-action="search"
+            @tap="toggleSearch"
+          >
+            <text>{{ searchOpen ? '收起搜索' : '搜索' }}</text>
+          </view>
+          <view
+            class="pw-tool-btn pw-collapse-all"
+            :class="{ 'is-disabled': !currentCategory }"
+            data-action="collapse"
+            @tap="collapseAll"
+          >
+            <text>全部收起</text>
+          </view>
+        </view>
+      </view>
+
+      <view v-if="conflictBanner" class="pw-banner" data-banner="conflict">{{ conflictBanner }}</view>
+
+      <template v-if="currentCategory">
+        <view class="pw-summary">
+          <view class="pw-back-categories" data-action="back-categories" @tap="collapseAll">
+            <text>‹ 全部分类</text>
+          </view>
+          <view class="pw-summary-title">
+            <text class="pw-summary-name">{{ currentCategory.name }} · {{ currentCategory.ownedCount }}/{{ currentCategory.total }}</text>
+            <text class="pw-summary-sub">{{ currentCategory.summary }}</text>
+          </view>
+        </view>
+
+        <view class="pw-filter-row" :class="{ 'is-two': currentCategory.legacyOnly }">
+          <view
+            class="pw-filter-btn"
+            :class="{ 'is-active': activeFilter === 'all' }"
+            data-filter="all"
+            @tap="setFilter('all')"
+          >
+            <text>全部 {{ currentCategory.total }}</text>
+          </view>
+          <view
+            class="pw-filter-btn"
+            :class="{ 'is-active': activeFilter === 'owned' }"
+            data-filter="owned"
+            @tap="setFilter('owned')"
+          >
+            <text>已得 {{ currentCategory.ownedCount }}</text>
+          </view>
+          <view
+            v-if="!currentCategory.legacyOnly"
+            class="pw-filter-btn"
+            :class="{ 'is-active': activeFilter === 'missing' }"
+            data-filter="missing"
+            @tap="setFilter('missing')"
+          >
+            <text>未得 {{ currentCategory.missingCount }}</text>
+          </view>
+        </view>
+      </template>
     </view>
 
-    <view class="pw-tools">
-      <view class="pw-tools-main">
-        <text class="pw-tools-title">{{ mode === 'shop' ? '伙伴单品' : '衣橱分类' }}</text>
-        <text class="pw-tools-sub">已拥有 {{ viewModel.totals.owned }}/{{ viewModel.totals.total }} · {{ mode === 'shop' ? '按分类购买与穿戴' : '一次只展开一类' }}</text>
-      </view>
-      <view class="pw-tools-actions">
-        <view
-          v-if="currentCategory"
-          class="pw-tool-btn pw-search-toggle"
-          :class="{ 'is-active': searchOpen }"
-          data-action="search"
-          @tap="toggleSearch"
-        >
-          <text>{{ searchOpen ? '收起搜索' : '搜索' }}</text>
-        </view>
-        <view
-          class="pw-tool-btn pw-collapse-all"
-          :class="{ 'is-disabled': !currentCategory }"
-          data-action="collapse"
-          @tap="collapseAll"
-        >
-          <text>全部收起</text>
-        </view>
-      </view>
-    </view>
-
-    <view v-if="conflictBanner" class="pw-banner" data-banner="conflict">{{ conflictBanner }}</view>
-
-    <!-- 展开态：概要 + 筛选 + 搜索 + 三列纵向网格独占主滚动区 -->
+    <!-- 展开态：搜索 + 三列纵向网格（试穿页走整页滚动，商店页保留面板内滚动） -->
     <template v-if="currentCategory">
-      <view class="pw-summary">
-        <view class="pw-back-categories" data-action="back-categories" @tap="collapseAll">
-          <text>‹ 全部分类</text>
-        </view>
-        <view class="pw-summary-title">
-          <text class="pw-summary-name">{{ currentCategory.name }} · {{ currentCategory.ownedCount }}/{{ currentCategory.total }}</text>
-          <text class="pw-summary-sub">{{ currentCategory.summary }}</text>
-        </view>
-      </view>
-
-      <view class="pw-filter-row" :class="{ 'is-two': currentCategory.legacyOnly }">
-        <view
-          class="pw-filter-btn"
-          :class="{ 'is-active': activeFilter === 'all' }"
-          data-filter="all"
-          @tap="setFilter('all')"
-        >
-          <text>全部 {{ currentCategory.total }}</text>
-        </view>
-        <view
-          class="pw-filter-btn"
-          :class="{ 'is-active': activeFilter === 'owned' }"
-          data-filter="owned"
-          @tap="setFilter('owned')"
-        >
-          <text>已得 {{ currentCategory.ownedCount }}</text>
-        </view>
-        <view
-          v-if="!currentCategory.legacyOnly"
-          class="pw-filter-btn"
-          :class="{ 'is-active': activeFilter === 'missing' }"
-          data-filter="missing"
-          @tap="setFilter('missing')"
-        >
-          <text>未得 {{ currentCategory.missingCount }}</text>
-        </view>
-      </view>
-
       <view ref="scrollRef" class="pw-scroll pw-detail-scroll">
         <view v-if="searchOpen" class="pw-search-field">
           <input
@@ -130,19 +135,19 @@
               </view>
               <view class="pw-card-info">
                 <text class="pw-card-name">{{ item.name }}</text>
-                <text class="pw-card-sub" :class="'tone-' + subTone(item)">{{ subFor(item) }}</text>
+                <text class="pw-card-sub" :class="'tone-' + subTone(item)" :title="subFor(item)">{{ subFor(item) }}</text>
               </view>
             </view>
             <view class="pw-card-bottom">
               <view
-                v-if="item.accessState === 'coins' && !item.owned"
                 class="pw-price"
-                :class="{ 'is-poor': coins < item.price }"
+                :class="{ 'is-poor': item.accessState === 'coins' && !item.owned && coins < item.price }"
               >
-                <text class="pw-price-num">{{ item.price }}</text>
-                <text class="pw-price-unit">金币</text>
+                <template v-if="item.accessState === 'coins' && !item.owned">
+                  <text class="pw-price-num">{{ item.price }}</text>
+                  <view class="app-icon icon-coin pw-coin-icon"></view>
+                </template>
               </view>
-              <view v-else class="pw-price"></view>
               <view
                 class="pw-action"
                 :class="'is-' + actionFor(item).cls"
@@ -250,7 +255,11 @@
     <view v-else class="pw-dock" data-dock="tryon">
       <view class="pw-dock-info">
         <template v-if="tryOnSummary.count">
-          <text class="pw-dock-title">试穿 {{ tryOnSummary.count }} 件 · 可购 {{ tryOnSummary.buyableCount }} 件 · {{ tryOnSummary.total }} 金币</text>
+          <!-- W03：主行「已选 N 件」+ 右侧「合计 X」，副行最多一句 -->
+          <view class="pw-dock-line">
+            <text class="pw-dock-title">已选 {{ tryOnSummary.count }} 件</text>
+            <text class="pw-dock-total">合计 {{ tryOnSummary.total }}</text>
+          </view>
           <text class="pw-dock-sub">{{ dockSubText }}</text>
         </template>
         <template v-else>
@@ -259,22 +268,25 @@
         </template>
       </view>
       <template v-if="tryOnSummary.count">
-        <view class="pw-dock-btn is-ghost" data-action="clear-tryon" @tap="$emit('clear-tryon')">
+        <view class="pw-dock-btn is-text" data-action="clear-tryon" @tap="$emit('clear-tryon')">
           <text>清空</text>
         </view>
         <view
-          class="pw-dock-btn is-gold"
+          class="pw-dock-btn is-primary"
           :class="{ 'is-disabled': !tryOnSummary.buyableCount }"
           :aria-disabled="tryOnSummary.buyableCount ? 'false' : 'true'"
           :data-disabled="tryOnSummary.buyableCount ? 'false' : 'true'"
           data-action="buy-all"
           @tap="requestBuyAll"
         >
-          <text>购买 {{ tryOnSummary.total }}</text>
+          <text>{{ tryOnSummary.buyableCount ? '购买并穿戴·' + tryOnSummary.total : '仅预览' }}</text>
         </view>
       </template>
-      <view v-else class="pw-dock-btn is-primary" data-action="collapse-dock" @tap="collapseAll">
+      <view v-else-if="!searchOpen" class="pw-dock-btn is-primary" data-action="collapse-dock" @tap="collapseAll">
         <text>全部分类</text>
+      </view>
+      <view v-else class="pw-dock-btn is-ghost" data-action="search-cancel-dock" @tap="toggleSearch">
+        <text>收起搜索</text>
       </view>
     </view>
 
@@ -520,10 +532,10 @@ const dockSubText = computed(() => {
     .filter((item) => item && item.minSize >= 72)
     .map((item) => item.name)
   if (summary.lockedCount > 0) {
-    return `另有 ${summary.lockedCount} 件仅预览，不计入金额${smallNames.length ? '；' + smallNames.join('、') + ' 答题页不显示' : ''}`
+    return `另有 ${summary.lockedCount} 件仅预览，不计入金额`
   }
   if (smallNames.length) return `${smallNames.join('、')} 答题页不显示`
-  return '预览不保存，购买后才会正式穿上'
+  return '预览不保存，购买后自动穿上'
 })
 
 const conflictBanner = computed(() => {
@@ -649,13 +661,25 @@ const attachScroll = () => {
   scrollEl = el
   el.addEventListener('scroll', onScroll, { passive: true })
 }
+// W01：试穿模式改为整页滚动后，用 window 滚动位置触发分批加载（商店面板内滚仍由 attachScroll 处理）
+const onWindowScroll = () => {
+  if (props.mode === 'shop' || !currentCategory.value || !hasMore.value) return
+  if (typeof document === 'undefined') return
+  const doc = document.documentElement
+  const remaining = doc.scrollHeight - ((window.scrollY || doc.scrollTop || 0) + window.innerHeight)
+  if (remaining < 360) loadMore()
+}
 onMounted(() => {
   nextTick(() => {
     attachScroll()
     applyScrollTop(0)
   })
+  if (typeof window !== 'undefined') window.addEventListener('scroll', onWindowScroll, { passive: true })
 })
-onBeforeUnmount(detachScroll)
+onBeforeUnmount(() => {
+  detachScroll()
+  if (typeof window !== 'undefined') window.removeEventListener('scroll', onWindowScroll)
+})
 watch([currentCategory, () => openCategory.value], () => {
   nextTick(() => attachScroll())
 })
@@ -707,20 +731,24 @@ const flagFor = (item) => {
   return null
 }
 
+// W02：状态行只保留一句短说明（单行省略 + title 完整）；金币价不在此重复，改为下方价格行「数字 + 金币图标」
 const subFor = (item) => {
   if (!item) return ''
   if (item.trying) return '预览不保存'
-  if (item.worn && item.hiddenByTryOn) return '试穿时隐藏，未改存档'
+  if (item.worn && item.hiddenByTryOn) return '试穿时隐藏 · 未改存档'
   if (item.owned) return item.worn ? '使用中' : '已拥有'
-  if (item.accessState === 'review') return '审核通过并达成成就后发放'
-  if (item.accessState === 'review-pending') return '已通过审核，等待发放'
-  if (item.accessState === 'pending') return '成就规则待定，暂不可获得'
-  if (item.accessState === 'suit') return '集齐本科 6 件后解锁'
-  if (item.accessState === 'achievement') return '成就奖励 · 不可金币购买'
+  if (item.accessState === 'review') return '审核中 · 暂不可获得'
+  if (item.accessState === 'review-pending') return '已通过审核 · 待发放'
+  if (item.accessState === 'pending') return '成就待定 · 暂不可获得'
+  if (item.accessState === 'suit') return '集齐本科 6 件解锁'
+  if (item.accessState === 'achievement') return '成就奖励 · 不可购买'
   if (item.accessState === 'legacy') return '仅已拥有 · 不再出售'
   if (item.accessState === 'unavailable') return '暂未开放'
-  if (props.coins < item.price) return `还差 ${item.price - props.coins} 金币`
-  return item.price ? `${item.price} 金币 · 购买后穿上` : '暂未开放'
+  if (item.accessState === 'coins') {
+    if (props.coins < item.price) return `还差 ${item.price - props.coins} 金币`
+    return props.mode === 'shop' ? '可金币购买' : ''
+  }
+  return ''
 }
 
 const subTone = (item) => {
@@ -1101,79 +1129,92 @@ defineExpose({
   --pw-warning-soft: #fef3c7;
   position: relative;
   width: 100%;
-  height: 624px;
+  height: auto;
   min-width: 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   background: #f4f5fa;
   border-radius: 18px;
-  border: 1px solid rgba(90, 103, 216, 0.1);
-  overflow: hidden;
+  border: 1px solid #E9ECF2;
+  overflow: visible;
   color: var(--pw-ink);
   font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.pw.is-shop { height: 100%; border-radius: 14px; border: 0; }
+/* 商店面板：占满父容器高度，仅面板内部滚动 */
+.pw.is-shop { height: 100%; overflow: hidden; border-radius: 12px; border: 0; }
 .pw, .pw * { box-sizing: border-box; }
+
+.pw-head { flex: none; position: relative; z-index: 20; }
+/* W01：试穿展开态顶部工具/概要/筛选吸顶，滑到任何位置都能搜索/返回 */
+.pw.is-tryon .pw-head.is-sticky {
+  position: sticky;
+  top: var(--window-top, 0px);
+  z-index: 30;
+  background: #f4f5fa;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 4px 12px rgba(31, 41, 55, .06);
+}
 
 .pw-shop-back {
   flex: none; min-height: 44px; padding: 0 12px;
   display: flex; align-items: center; gap: 4px;
-  background: var(--pw-surface); border-bottom: 1px solid var(--pw-line);
+  background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
   color: var(--pw-brand-ink); font-size: 13px; font-weight: 700;
 }
 .pw-shop-back-arrow { font-size: 20px; line-height: 1; margin-top: -2px; }
 
 .pw-tools {
   flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 12px; background: var(--pw-surface); border-bottom: 1px solid var(--pw-line);
+  padding: 6px 12px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
 }
 .pw-tools-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pw-tools-title { font-size: 15px; font-weight: 700; color: var(--pw-ink); line-height: 1.25; }
 .pw-tools-sub {
-  margin-top: 2px; font-size: 11px; color: var(--pw-ink-3); line-height: 1.3;
+  margin-top: 2px; font-size: 12px; color: var(--pw-ink-3); line-height: 1.3;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pw-tools-actions { flex: none; display: flex; align-items: center; gap: 6px; }
 .pw-tool-btn {
-  min-height: 44px; padding: 0 10px; border-radius: 10px;
+  min-height: 40px; padding: 0 10px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   background: var(--pw-surface-2); color: var(--pw-ink-2);
-  font-size: 11px; font-weight: 700; white-space: nowrap;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
 }
 .pw-tool-btn.is-active { background: var(--pw-brand-soft); color: var(--pw-brand-ink); }
-.pw-tool-btn.is-disabled { opacity: .46; }
+.pw-tool-btn.is-disabled { opacity: .56; }
 
 .pw-banner {
   flex: none; padding: 8px 12px; background: var(--pw-warning-soft); color: var(--pw-warning);
-  font-size: 11px; line-height: 1.45; border-bottom: 1px solid rgba(180, 83, 9, .12);
+  font-size: 12px; line-height: 1.45; border-bottom: 1px solid rgba(180, 83, 9, .12);
 }
 
 .pw-summary {
   flex: none; display: flex; align-items: center; gap: 8px;
-  padding: 8px 12px; background: var(--pw-surface); border-bottom: 1px solid var(--pw-line);
+  padding: 6px 12px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
 }
 .pw-back-categories {
-  flex: none; min-height: 44px; padding: 0 10px; border-radius: 10px;
+  flex: none; min-height: 38px; padding: 0 10px; border-radius: 10px;
   display: flex; align-items: center;
-  background: var(--pw-brand-soft); color: var(--pw-brand-ink); font-size: 11px; font-weight: 700;
+  background: var(--pw-brand-soft); color: var(--pw-brand-ink); font-size: 13px; font-weight: 700;
   white-space: nowrap;
 }
 .pw-summary-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.pw-summary-name { font-size: 14px; font-weight: 700; color: var(--pw-ink); line-height: 1.3; }
+.pw-summary-name { font-size: 15px; font-weight: 700; color: var(--pw-ink); line-height: 1.3; }
 .pw-summary-sub {
-  margin-top: 2px; color: var(--pw-ink-3); font-size: 10px; line-height: 1.35;
+  margin-top: 2px; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 .pw-filter-row {
   flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-  padding: 8px 12px; background: var(--pw-surface); border-bottom: 1px solid var(--pw-line);
+  padding: 6px 12px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
 }
 .pw-filter-row.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pw-filter-btn {
-  min-height: 44px; border: 1px solid transparent; border-radius: 10px;
+  min-height: 38px; border: 1px solid transparent; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  background: var(--pw-surface-2); color: var(--pw-ink-3); font-size: 11px;
+  background: var(--pw-surface-2); color: var(--pw-ink-3); font-size: 13px;
   white-space: nowrap;
 }
 .pw-filter-btn.is-active {
@@ -1186,26 +1227,29 @@ defineExpose({
   overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   padding: 10px 12px 18px; background: #f4f5fa;
 }
-.pw-detail-scroll { padding-top: 8px; }
+.pw-detail-scroll { padding-top: 8px; padding-bottom: 24px; }
+/* 试穿模式：整页滚动，取消内部滚动视口与嵌套滚动 */
+.pw.is-tryon .pw-scroll { flex: none; overflow: visible; }
+.pw.is-shop .pw-detail-scroll { padding-bottom: 24px; }
 
 .pw-search-field {
   display: flex; align-items: center; gap: 8px;
   height: 44px; padding: 0 4px 0 10px; margin-bottom: 10px;
-  background: var(--pw-surface-2); border: 1px solid var(--pw-line); border-radius: 12px;
+  background: var(--pw-surface-2); border: 1px solid #E9ECF2; border-radius: 12px;
 }
 .pw-search-input {
   flex: 1; min-width: 0; height: 36px; border: 0; outline: 0;
-  background: transparent; color: var(--pw-ink); font-size: 12px;
+  background: transparent; color: var(--pw-ink); font-size: 15px;
 }
 .pw-search-cancel {
   flex: none; min-height: 36px; padding: 0 8px; display: flex; align-items: center;
-  color: var(--pw-brand-ink); font-size: 11px; font-weight: 700;
+  color: var(--pw-brand-ink); font-size: 13px; font-weight: 700;
 }
 
 .pw-overview-meta {
   margin-bottom: 8px; padding: 7px 10px; border-radius: 10px;
-  background: rgba(255, 255, 255, .72); border: 1px solid var(--pw-line);
-  color: var(--pw-ink-3); font-size: 10px; line-height: 1.5;
+  background: rgba(255, 255, 255, .72); border: 1px solid #E9ECF2;
+  color: var(--pw-ink-3); font-size: 12px; line-height: 1.5;
 }
 .pw-last-entry {
   min-height: 44px; margin-bottom: 10px; padding: 0 12px;
@@ -1214,6 +1258,7 @@ defineExpose({
   border-radius: 12px; font-size: 12px; font-weight: 700;
 }
 .pw-last-entry-arrow { font-size: 18px; margin-top: -2px; }
+.pw-last-entry { font-size: 13px; }
 
 .pw-group + .pw-group { margin-top: 12px; }
 .pw-group-heading {
@@ -1222,36 +1267,36 @@ defineExpose({
   background: rgba(244, 245, 250, .97); backdrop-filter: blur(8px);
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
 }
-.pw-group-name { font-size: 12px; color: var(--pw-ink-2); letter-spacing: .03em; font-weight: 700; }
-.pw-group-count { color: var(--pw-ink-3); font-size: 10px; font-variant-numeric: tabular-nums; }
+.pw-group-name { font-size: 13px; color: var(--pw-ink-2); letter-spacing: .03em; font-weight: 700; }
+.pw-group-count { color: var(--pw-ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
 
 .pw-cat {
   width: 100%; min-height: 72px; display: flex; align-items: center; gap: 10px;
-  border: 1px solid transparent; border-bottom-color: var(--pw-line); border-radius: 12px;
+  border: 1px solid transparent; border-bottom-color: #E9ECF2; border-radius: 12px;
   background: transparent; padding: 8px 6px; text-align: left;
 }
 .pw-cat:last-child { border-bottom-color: transparent; }
 .pw-cat.is-open { background: var(--pw-brand-soft); border-color: rgba(90, 103, 216, .16); }
 .pw-cat-thumb {
-  width: 48px; height: 48px; flex: none; border-radius: 12px; overflow: hidden;
-  background: var(--pw-surface-2); border: 1px solid var(--pw-line);
+  width: 48px; height: 48px; flex: none; border-radius: 10px; overflow: hidden;
+  background: var(--pw-surface-2); border: 1px solid #E9ECF2;
   display: flex; align-items: center; justify-content: center; position: relative;
   color: var(--pw-ink-3); font-size: 20px;
 }
 .pw-cat-main { flex: 1; min-width: 0; }
 .pw-cat-title-line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-.pw-cat-name { font-size: 14px; font-weight: 700; color: var(--pw-ink); }
-.pw-cat-count { color: var(--pw-ink-3); font-size: 10px; font-variant-numeric: tabular-nums; }
-.pw-cat-chevron { display: inline-block; color: var(--pw-ink-3); font-size: 12px; transition: transform .18s ease; }
+.pw-cat-name { font-size: 15px; font-weight: 700; color: var(--pw-ink); }
+.pw-cat-count { color: var(--pw-ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pw-cat-chevron { display: inline-block; color: var(--pw-ink-3); font-size: 13px; transition: transform .18s ease; }
 .pw-cat-chevron.is-open { transform: rotate(180deg); }
 .pw-cat-current {
-  display: block; margin-top: 4px; color: var(--pw-ink-3); font-size: 11px; line-height: 1.35;
+  display: block; margin-top: 4px; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pw-cat-side { flex: none; text-align: right; max-width: 104px; min-width: 0; }
-.pw-cat-missing { display: block; font-size: 11px; color: var(--pw-ink-2); font-weight: 700; }
+.pw-cat-missing { display: block; font-size: 13px; color: var(--pw-ink-2); font-weight: 700; }
 .pw-cat-hint {
-  display: block; margin-top: 4px; font-size: 10px; color: var(--pw-gold);
+  display: block; margin-top: 4px; font-size: 12px; color: var(--pw-gold);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pw-cat-hint.tone-warning { color: var(--pw-warning); }
@@ -1260,9 +1305,10 @@ defineExpose({
 
 .pw-cat-glyph, .pw-art-fallback { font-size: 20px; color: #a7adbd; }
 
-.pw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+/* W02：固定三段结构 图区 1:0.82 / 名称 14px·2行·40px / 状态 11px 单行省略 / 价格独立行 13px / 按钮 38px·12px */
 .pw-card {
-  min-width: 0; border: 1px solid var(--pw-line); border-radius: 13px;
+  min-width: 0; border: 1px solid #E9ECF2; border-radius: 12px;
   background: var(--pw-surface); overflow: hidden;
   display: flex; flex-direction: column; position: relative;
 }
@@ -1271,7 +1317,7 @@ defineExpose({
 .pw-card.is-hidden { opacity: .66; }
 .pw-card-main { padding: 0; min-width: 0; flex: 1; display: flex; flex-direction: column; }
 .pw-art {
-  height: 78px; margin: 6px 6px 0; border-radius: 9px; background: #f7f6f2;
+  height: auto; aspect-ratio: 1 / 0.82; margin: 6px 6px 0; border-radius: 10px; background: #f7f6f2;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden; position: relative;
 }
@@ -1286,83 +1332,90 @@ defineExpose({
 .pw-art-old-img { position: absolute; display: block; max-width: none; }
 .pw-flag {
   position: absolute; left: 4px; top: 4px; max-width: calc(100% - 8px);
-  min-height: 18px; padding: 2px 5px; border-radius: 6px;
-  background: rgba(255, 255, 255, .92); color: var(--pw-ink-2);
-  font-size: 8px; line-height: 1.25; font-weight: 700;
+  min-height: 18px; padding: 2px 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); color: var(--pw-ink-2);
+  font-size: 11px; line-height: 1.25; font-weight: 700;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pw-flag.is-review, .pw-flag.is-pending { color: var(--pw-warning); background: var(--pw-warning-soft); }
 .pw-flag.is-achievement, .pw-flag.is-suit { color: var(--pw-brand-ink); background: var(--pw-brand-soft); }
 .pw-flag.is-owned, .pw-flag.is-worn { color: var(--pw-success); background: var(--pw-success-soft); }
 .pw-full-only {
-  position: absolute; right: 4px; bottom: 4px; padding: 2px 4px; border-radius: 5px;
-  background: rgba(23, 26, 35, .66); color: #fff; font-size: 8px; line-height: 1.25;
+  position: absolute; right: 4px; bottom: 4px; padding: 2px 5px; border-radius: 999px;
+  background: rgba(23, 26, 35, .66); color: #fff; font-size: 11px; line-height: 1.25;
 }
-.pw-card-info { padding: 6px 7px 5px; width: 100%; min-width: 0; }
+.pw-card-info { padding: 6px 7px 4px; width: 100%; min-width: 0; }
 .pw-card-name {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  min-height: 29px; font-size: 11px; line-height: 1.32; font-weight: 700;
+  min-height: 40px; font-size: 14px; line-height: 20px; font-weight: 700;
   word-break: break-all; color: var(--pw-ink);
 }
 .pw-card-sub {
-  margin-top: 3px; color: var(--pw-ink-3); font-size: 9px; line-height: 1.3;
-  min-height: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block; margin-top: 2px; height: 16px; color: var(--pw-ink-3); font-size: 11px; line-height: 16px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pw-card-sub.tone-warning { color: var(--pw-warning); }
 .pw-card-sub.tone-brand { color: var(--pw-brand-ink); }
-.pw-card-bottom { padding: 0 6px 6px; }
+.pw-card-bottom { padding: 0 6px 6px; margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
 .pw-price {
-  min-height: 17px; display: flex; align-items: baseline; gap: 2px;
-  color: var(--pw-gold); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  height: 18px; min-height: 18px; display: flex; align-items: center; gap: 3px;
+  color: var(--pw-gold); font-size: 13px; line-height: 18px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .pw-price.is-poor { color: var(--pw-ink-3); }
-.pw-price-unit { font-size: 8px; font-weight: 500; }
+.pw-coin-icon { width: 12px; height: 12px; flex: none; color: var(--pw-gold); opacity: .9; }
 .pw-action {
-  width: 100%; min-height: 44px; border-radius: 999px;
+  width: 100%; height: 38px; min-height: 38px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center;
   background: var(--pw-gold-soft); color: var(--pw-gold);
-  font-size: 10px; font-weight: 700; padding: 0 4px; text-align: center;
+  font-size: 12px; font-weight: 700; padding: 0 4px; text-align: center;
+  white-space: nowrap; overflow: hidden;
 }
 .pw-action.is-gold { background: var(--pw-gold-soft); color: var(--pw-gold); }
 .pw-action.is-try { background: var(--pw-brand-soft); color: var(--pw-brand-ink); }
 .pw-action.is-owned, .pw-action.is-worn { background: var(--pw-surface-3); color: var(--pw-brand-ink); }
 .pw-action.is-locked, .pw-action.is-poor { background: var(--pw-surface-2); color: var(--pw-ink-3); }
 
-.pw-grid-note { margin: 12px 2px 0; color: var(--pw-ink-3); font-size: 10px; line-height: 1.6; text-align: center; }
+.pw-grid-note { margin: 12px 2px 0; color: var(--pw-ink-3); font-size: 11px; line-height: 1.6; text-align: center; }
 .pw-more {
   min-height: 44px; margin: 8px auto 0; padding: 0 16px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%;
-  background: var(--pw-brand-soft); color: var(--pw-brand-ink); font-size: 11px; font-weight: 700;
+  background: var(--pw-brand-soft); color: var(--pw-brand-ink); font-size: 13px; font-weight: 700;
 }
 .pw-empty { text-align: center; padding: 42px 20px 24px; color: var(--pw-ink-3); }
-.pw-empty-title { display: block; color: var(--pw-ink-2); font-size: 15px; font-weight: 700; }
-.pw-empty-desc { display: block; font-size: 12px; line-height: 1.6; margin: 8px 0 16px; }
+.pw-empty-title { display: block; color: var(--pw-ink-2); font-size: 17px; font-weight: 700; }
+.pw-empty-desc { display: block; font-size: 13px; line-height: 1.6; margin: 8px 0 16px; }
 .pw-empty-btn {
   min-height: 44px; border-radius: 999px; background: var(--pw-brand); color: #fff;
-  padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
+  padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
 }
 
+/* W01 / W03：底部条固定 64px（安全区另算），主行「已选 N 件」+「合计 X」，按钮 44px 品牌紫实心 */
 .pw-dock {
-  flex: none; min-height: 64px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, .97); border-top: 1px solid var(--pw-line);
+  flex: none; min-height: 64px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .97); border-top: 1px solid #E9ECF2;
   box-shadow: 0 -6px 18px rgba(30, 41, 59, .04);
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 4px;
 }
+/* 试穿模式吸底但不遮挡末项：末项下方保留 24px，滚到底时 dock 回到文档末尾 */
+.pw.is-tryon .pw-dock { position: sticky; bottom: 0; z-index: 25; }
 .pw-dock-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.pw-dock-title { font-size: 12px; line-height: 1.35; font-weight: 700; color: var(--pw-ink); }
+.pw-dock-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.pw-dock-title { font-size: 13px; line-height: 1.35; font-weight: 700; color: var(--pw-ink); white-space: nowrap; }
+.pw-dock-total { font-size: 13px; line-height: 1.35; font-weight: 700; color: var(--pw-gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pw-dock-sub {
-  margin-top: 3px; color: var(--pw-ink-3); font-size: 9px; line-height: 1.35;
+  margin-top: 2px; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pw-dock-btn {
-  min-height: 44px; border-radius: 999px; padding: 0 15px;
+  min-height: 44px; height: 44px; border-radius: 999px; padding: 0 10px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700; white-space: nowrap; flex: none;
+  font-size: 13px; font-weight: 700; white-space: nowrap; flex: none;
 }
 .pw-dock-btn.is-primary { background: var(--pw-brand); color: #fff; }
 .pw-dock-btn.is-gold { background: var(--pw-gold-soft); color: var(--pw-gold); }
-.pw-dock-btn.is-ghost { background: var(--pw-surface-2); color: var(--pw-ink-3); }
-.pw-dock-btn.is-disabled { background: var(--pw-surface-3); color: var(--pw-ink-3); opacity: .72; }
+.pw-dock-btn.is-text { background: transparent; color: var(--pw-ink-2); padding: 0 4px; min-width: 32px; font-size: 12px; }
+.pw-dock-btn.is-ghost { background: var(--pw-surface-2); color: var(--pw-ink-2); }
+.pw-dock-btn.is-disabled { background: var(--pw-surface-3); color: var(--pw-ink-3); }
 .pw-dock-btn.is-locked-preview { background: var(--pw-brand-soft); color: var(--pw-brand-ink); }
 
 /* 详情 / 确认半屏 */
@@ -1381,7 +1434,7 @@ defineExpose({
 .pw-detail-close {
   position: sticky; top: 0; float: right; width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 14px; background: var(--pw-surface-2); color: var(--pw-ink-3); font-size: 18px; z-index: 2;
+  border-radius: 10px; background: var(--pw-surface-2); color: var(--pw-ink-3); font-size: 18px; z-index: 2;
 }
 .pw-detail-head { display: flex; gap: 14px; align-items: center; }
 .pw-detail-art {
@@ -1389,20 +1442,20 @@ defineExpose({
   background: #f7f6f2; display: flex; align-items: center; justify-content: center; position: relative;
 }
 .pw-detail-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.pw-detail-slot { color: var(--pw-ink-3); font-size: 11px; }
+.pw-detail-slot { color: var(--pw-ink-3); font-size: 12px; }
 .pw-detail-name { margin: 4px 0 6px; font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--pw-ink); }
-.pw-detail-price { color: var(--pw-gold); font-weight: 700; font-size: 14px; }
+.pw-detail-price { color: var(--pw-gold); font-weight: 700; font-size: 15px; }
 .pw-detail-price.is-poor { color: var(--pw-ink-3); }
-.pw-detail-owner { color: var(--pw-ink-3); font-size: 12px; }
+.pw-detail-owner { color: var(--pw-ink-3); font-size: 13px; }
 .pw-detail-status {
   margin-top: 10px; padding: 11px 12px; border-radius: 12px;
-  background: var(--pw-surface-2); color: var(--pw-ink-2); font-size: 12px; line-height: 1.65;
+  background: var(--pw-surface-2); color: var(--pw-ink-2); font-size: 13px; line-height: 1.65;
 }
 .pw-detail-status.is-warning { background: var(--pw-warning-soft); color: var(--pw-warning); }
 .pw-detail-status.is-brand { background: var(--pw-brand-soft); color: var(--pw-brand-ink); }
 .pw-detail-actions { display: flex; gap: 8px; margin-top: 16px; }
 .pw-detail-actions .pw-dock-btn { flex: 1; min-width: 0; padding: 0 8px; }
-.pw-confirm-kicker { display: block; color: var(--pw-brand); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.pw-confirm-kicker { display: block; color: var(--pw-brand); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
 .pw-confirm-title { display: block; margin-top: 6px; font-size: 17px; line-height: 1.35; font-weight: 700; color: var(--pw-ink); }
 
 @media (max-width: 359px) {

@@ -1,11 +1,14 @@
 <template>
   <view class="collection-page">
     <view class="collection-body">
+      <!-- K01：头部只留一行收集进度 + 进度条 + 本周新发现，长规则收进「玩法说明」弹层 -->
       <view class="collection-head">
-        <text class="collection-title">旅途收藏</text>
+        <view class="collection-head-row">
+          <text class="collection-title">收集进度</text>
+          <view class="collection-help-btn" data-action="rules" @tap="rulesOpen = true"><text>玩法说明 ?</text></view>
+        </view>
         <text class="collection-sub">已收集 {{ ownedTotal }}/{{ total }} · 通用残片 {{ fragments }}</text>
         <view class="collection-bar"><view class="collection-bar-fill" :style="{ width: overallPercent + '%' }"></view></view>
-        <text class="collection-hint">每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。没出新不会给重复藏品，改为空手带回：通用残片 ×2，定向学科再 +1 片专属残片（优先进度最高的未拥有件）。</text>
         <text class="collection-week">本周新发现 {{ weekly.newCount }} 件</text>
         <view v-if="allReward" class="collection-all">
           <text class="collection-all-title">已集齐全部收藏</text>
@@ -57,7 +60,8 @@
               @unavailable="onImageError"
             />
             <text class="collection-name">{{ isOwned(item.id) ? item.name : '未发现' }}</text>
-            <text class="collection-rarity">{{ rarityLabel(item.rarity) }}</text>
+            <!-- K02：未获得卡不显示稀有度，只显示不进度的专属残片数，避免反推品质 -->
+            <text class="collection-rarity">{{ isOwned(item.id) ? rarityLabel(item.rarity) : ('专属残片 ' + exclusiveCount(item)) }}</text>
           </view>
         </view>
         <view
@@ -69,22 +73,33 @@
         </view>
       </view>
 
-      <view class="collection-foot">
-        <text>专属残片兑换整件：24/42/72/135/270；通用换专属 3:1，通用直接兑换整件按专属需求 ×3。残片不可换金币或经验。</text>
+    </view>
+
+    <!-- K01：长规则收进「玩法说明」弹层（原头部整段规则 + 底部成本说明） -->
+    <view v-if="rulesOpen" class="collection-rules-mask" data-modal="rules" @tap="rulesOpen = false">
+      <view class="collection-rules-panel" @tap.stop>
+        <view class="collection-rules-head">
+          <text class="collection-rules-title">玩法说明</text>
+          <text class="collection-rules-close" data-action="close-rules" @tap="rulesOpen = false">✕</text>
+        </view>
+        <text class="collection-rules-p">每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。没出新不会给重复藏品，改为空手带回：通用残片 ×2，定向学科再 +1 片专属残片（优先进度最高的未拥有件）。</text>
+        <text class="collection-rules-p">未发现藏品可用专属残片或通用残片兑换，所需数量在兑换确认层显示；通用换专属 3:1。残片不可换金币或经验。</text>
       </view>
     </view>
 
     <view v-if="detail" class="collection-mask" @tap="closeDetail">
+      <!-- K04：右上角 44×44 关闭热区，与卡片保持 ≥12px -->
+      <view class="collection-detail-close" role="button" aria-label="关闭详情" data-action="close-detail" @tap.stop="closeDetail"><text>✕</text></view>
       <view
         class="collection-detail"
         :class="[
           { 'is-locked': !isOwned(detail.id) },
           'subject-' + (detail.subject || 'his'),
-          'rarity-' + (detail.rarity || 'common')
+          isOwned(detail.id) ? 'rarity-' + (detail.rarity || 'common') : ''
         ]"
         @tap.stop
       >
-        <!-- 原版厚卡：卡面 440×640rpx，外层预留 572×827rpx；场景透视 2500rpx，固定 rotateX(7deg) rotateY(-22deg)，8 层纸坯 -->
+        <!-- K04：大卡正面展示（原 7°/-22° 透视改为正面），外层收紧到卡面尺寸，8 层纸坯仍保留 -->
         <view class="collection-detail-card">
           <view class="cd-scene">
             <view class="cd-ground-shadow"></view>
@@ -97,7 +112,7 @@
                 <view class="cd-sheen"></view>
                 <view class="cd-top">
                   <text class="cd-subject">{{ detail.subjectName }}</text>
-                  <text class="cd-rarity">◆ {{ rarityLabel(detail.rarity) }}</text>
+                  <text v-if="isOwned(detail.id)" class="cd-rarity">◆ {{ rarityLabel(detail.rarity) }}</text>
                 </view>
                 <view class="cd-window">
                   <view class="cd-win-grid"></view>
@@ -124,16 +139,23 @@
                       aria-hidden="true"
                     ></view>
                   </view>
+                  <!-- K05：3D 状态芯片（加载中 / 可旋转 / 失败重试）与手势提示 -->
+                  <view v-if="detailLiveEligible" class="collection-live-status" :class="'is-' + liveState" data-role="live-status">
+                    <text v-if="liveState === 'loading'" class="collection-live-chip">3D 加载中…</text>
+                    <text v-else-if="liveState === 'ready'" class="collection-live-chip is-ready">3D · 可旋转</text>
+                    <view v-else-if="liveState === 'failed'" class="collection-live-chip is-retry" data-action="retry-live" @tap.stop="retryLive3d"><text>静态图 · 重试 3D</text></view>
+                  </view>
+                  <text v-if="liveState === 'ready'" class="collection-live-gesture">单指旋转 · 双指缩放</text>
                   <view class="cd-win-frame"></view>
                 </view>
                 <view class="cd-copy">
                   <text class="cd-name">{{ isOwned(detail.id) ? detail.name : '未发现' }}</text>
-                  <text class="cd-title-mark">{{ isOwned(detail.id) ? '◆' : '?' }}</text>
+                  <text v-if="isOwned(detail.id)" class="cd-title-mark">◆</text>
                 </view>
                 <view class="cd-foil-stamp"></view>
                 <view class="cd-bottom">
                   <text class="cd-bottom-rarity">{{ isOwned(detail.id) ? rarityLabel(detail.rarity) + '藏品' : '未获得' }}</text>
-                  <text class="cd-serial" aria-hidden="true">{{ isOwned(detail.id) ? 'NO. ' + String(detail.id || '').toUpperCase() : 'NO. ??????' }}</text>
+                  <text v-if="isOwned(detail.id)" class="cd-serial" aria-hidden="true">NO. {{ String(detail.id || '').toUpperCase() }}</text>
                 </view>
               </view>
             </view>
@@ -141,29 +163,37 @@
         </view>
         <text class="collection-detail-intro">{{ isOwned(detail.id) ? detail.intro : '尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。' }}</text>
         <template v-if="!isOwned(detail.id)">
+          <!-- Top10 #7 / K06：未获得详情不显示成本与品质；兑换确认层才显示所需残片 -->
           <view class="collection-detail-frags">
-            <text>专属残片 {{ detailExclusive }}/{{ detailCost }}</text>
+            <text>已攒专属残片 {{ detailExclusive }}</text>
             <text>通用残片 {{ fragments }}</text>
           </view>
           <view class="collection-detail-actions">
-            <view
-              class="collection-detail-btn"
-              :class="{ 'is-disabled': fragments < 3 || detailExclusive >= detailCost }"
-              @tap="doConvert"
-            >通用换专属 3:1</view>
-            <view
-              class="collection-detail-btn is-primary"
-              :class="{ 'is-disabled': detailExclusive < detailCost }"
-              @tap="doExclusive"
-            >专属兑换 {{ detailCost }}</view>
-            <view
-              class="collection-detail-btn"
-              :class="{ 'is-disabled': fragments < detailCost * 3 }"
-              @tap="doGeneric"
-            >通用兑换 {{ detailCost * 3 }}</view>
+            <view class="collection-detail-btn is-primary" data-action="exchange-exclusive" @tap="openExchangeConfirm('exclusive')">兑换藏品</view>
+            <view class="collection-detail-links">
+              <text class="collection-detail-link" data-action="convert" @tap="doConvert">通用换专属 3:1</text>
+              <text class="collection-detail-link" data-action="exchange-generic" @tap="openExchangeConfirm('generic')">通用残片兑换</text>
+            </view>
           </view>
         </template>
         <view v-else class="collection-detail-btn" @tap="closeDetail">知道了</view>
+
+        <!-- K06：兑换确认层，显示所需残片、现有数量与差额；不足态仍是可读灰字 -->
+        <view v-if="exchangeMode && !isOwned(detail.id)" class="exchange-mask" data-role="exchange-confirm" @tap.stop="exchangeMode = ''">
+          <view class="exchange-panel" @tap.stop>
+            <text class="exchange-title">兑换未发现藏品</text>
+            <text class="exchange-desc">{{ exchangeDesc }}</text>
+            <view class="exchange-actions">
+              <view class="collection-detail-btn exchange-cancel" data-action="exchange-cancel" @tap.stop="exchangeMode = ''">再等等</view>
+              <view
+                class="collection-detail-btn exchange-confirm"
+                :class="{ 'is-short': exchangeShort }"
+                data-action="exchange-confirm"
+                @tap.stop="confirmExchange"
+              >{{ exchangeConfirmLabel }}</view>
+            </view>
+          </view>
+        </view>
       </view>
     </view>
   </view>
@@ -242,6 +272,10 @@ const limits = ref(COLLECT_SUBJECTS.reduce((map, item) => {
 const failed = ref({})
 const detail = ref(null)
 const liveReady = ref(false)
+// K05：详情 3D 状态机 idle / loading / ready / failed
+const liveState = ref('idle')
+const rulesOpen = ref(false)
+const exchangeMode = ref('')
 const liveSlotRef = ref(null)
 let liveViewer = null
 let liveApi = null
@@ -304,11 +338,13 @@ const releaseLiveViewer = () => {
 const closeLiveViewer = () => {
   liveRequestSeq += 1
   liveReady.value = false
+  liveState.value = 'idle'
   releaseLiveViewer()
 }
 
 const closeDetail = () => {
   closeLiveViewer()
+  exchangeMode.value = ''
   detail.value = null
 }
 
@@ -318,6 +354,7 @@ const startLive3d = async (itemId) => {
   if (!detail.value || detail.value.id !== itemId || !detailLiveEligible.value) return
   const requestId = ++liveRequestSeq
   liveReady.value = false
+  liveState.value = 'loading'
   await nextTick()
   if (requestId !== liveRequestSeq || !detail.value || detail.value.id !== itemId) return
   let mod = null
@@ -333,7 +370,7 @@ const startLive3d = async (itemId) => {
   const slotEl = liveRef && (liveRef.$el || liveRef)
   if (requestId !== liveRequestSeq) return
   if (!mod || !detail.value || detail.value.id !== itemId || !slotEl) {
-    if (requestId === liveRequestSeq) closeLiveViewer()
+    if (requestId === liveRequestSeq) { closeLiveViewer(); liveState.value = 'failed' }
     return
   }
   liveApi = mod
@@ -341,6 +378,7 @@ const startLive3d = async (itemId) => {
     if (requestId !== liveRequestSeq) return
     console.info('[collection3d] static fallback', reason)
     closeLiveViewer()
+    liveState.value = 'failed'
   }
   try {
     if (!liveViewer) {
@@ -352,7 +390,7 @@ const startLive3d = async (itemId) => {
     }
     const visual = detailVisual.value
     if (!visual || !visual.glbUrl) {
-      if (requestId === liveRequestSeq) closeLiveViewer()
+      if (requestId === liveRequestSeq) { closeLiveViewer(); liveState.value = 'failed' }
       return
     }
     const ok = await liveViewer.open({
@@ -365,26 +403,60 @@ const startLive3d = async (itemId) => {
     if (requestId !== liveRequestSeq) return
     if (ok && detail.value && detail.value.id === itemId) {
       liveReady.value = true
+      liveState.value = 'ready'
       await nextTick()
       if (requestId !== liveRequestSeq || !liveViewer) return
       liveViewer.resize()
       liveViewer.draw()
     } else {
-      // GLB 加载失败/超时：保留静态图占位，释放 canvas 与上下文
+      // GLB 加载失败/超时：保留静态图占位，释放 canvas 与上下文，并给出重试入口
       closeLiveViewer()
+      liveState.value = 'failed'
     }
   } catch (error) {
     if (requestId !== liveRequestSeq) return
     console.info('[collection3d] live failed', error)
     closeLiveViewer()
+    liveState.value = 'failed'
   }
+}
+
+// K05：静态图兜底后点「重试 3D」重新拉取实时 GLB
+const retryLive3d = () => {
+  if (!detail.value || !detailLiveEligible.value) return
+  const id = detail.value.id
+  closeLiveViewer()
+  liveState.value = 'loading'
+  startLive3d(id)
 }
 
 watch(() => (detail.value ? detail.value.id : ''), (id) => {
   // 切换藏品 / 关闭弹层：立即释放旧 canvas 与上下文，再为新藏品自动加载
+  exchangeMode.value = ''
   closeLiveViewer()
   if (id) startLive3d(id)
 })
+
+// K06：兑换确认层（专属 / 通用），在确认层内才展示所需残片与差额
+const exchangeCost = computed(() => detailCost.value * (exchangeMode.value === 'generic' ? 3 : 1))
+const exchangeHave = computed(() => (exchangeMode.value === 'generic' ? fragments.value : detailExclusive.value))
+const exchangeShort = computed(() => exchangeHave.value < exchangeCost.value)
+const exchangeDesc = computed(() => {
+  if (!detail.value || !exchangeMode.value) return ''
+  const unit = exchangeMode.value === 'generic' ? '通用残片' : '专属残片'
+  const gap = exchangeCost.value - exchangeHave.value
+  return `需要${unit} ${exchangeCost.value} 片（现有 ${exchangeHave.value} 片，${gap > 0 ? '还差 ' + gap + ' 片' : '数量足够'}）。`
+})
+const exchangeConfirmLabel = computed(() => (exchangeShort.value ? `还差 ${exchangeCost.value - exchangeHave.value} 片` : '确认兑换'))
+const openExchangeConfirm = (mode) => {
+  if (!detail.value || isOwned(detail.value.id)) return
+  exchangeMode.value = mode
+}
+const confirmExchange = () => {
+  if (exchangeMode.value === 'generic') doGeneric()
+  else doExclusive()
+  if (!detail.value) exchangeMode.value = ''
+}
 
 // 图片/离线占位上的「重试」：清掉失败标记后重新拉静态图，并重启实时 3D（失败仍回退静态/占位）。
 const onDetailImageRetry = (itemId) => {
@@ -480,28 +552,38 @@ const doConvert = () => {
   margin: 0 auto;
   padding: $spr-24 $spr-24 0;
 }
+/* K01：头部压缩到约 132–150px，长规则移入「玩法说明」弹层 */
 .collection-head {
   background: $c-surface;
-  border-radius: $rr-32;
-  padding: $spr-24;
-  margin-bottom: $spr-24;
-  box-shadow: $shadow-1;
+  border-radius: $r-lg;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: $shadow-token;
 }
+.collection-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .collection-title {
   display: block;
-  font-size: $fsr-36;
+  font-size: 17px;
+  line-height: 24px;
   font-weight: bold;
   color: $c-gray-900;
 }
+.collection-help-btn {
+  min-height: 32px; padding: 0 12px; border-radius: $rr-pill;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: $c-brand-soft; color: $c-brand-ink;
+  font-size: 13px; line-height: 18px; font-weight: bold;
+}
 .collection-sub {
   display: block;
-  margin-top: $spr-8;
-  font-size: $fsr-24;
-  color: $c-gray-500;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #596173;
 }
 .collection-bar {
-  height: 12rpx;
-  margin: $spr-16 0;
+  height: 6px;
+  margin: 8px 0;
   background: $c-gray-100;
   border-radius: $rr-pill;
   overflow: hidden;
@@ -512,42 +594,39 @@ const doConvert = () => {
   border-radius: $rr-pill;
   transition: width $motion-base ease-out;
 }
-.collection-hint {
-  display: block;
-  font-size: $fsr-24;
-  color: $c-gray-500;
-  line-height: 1.6;
-}
+.collection-hint { display: none; }
 .collection-week {
   display: block;
-  margin-top: $spr-8;
-  font-size: $fsr-24;
-  color: $c-gray-600;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #596173;
 }
 .collection-all {
-  margin-top: $spr-16;
-  padding: $spr-16;
-  border-radius: $rr-24;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: $r-card;
   background: $c-brand-soft;
 }
 .collection-all-title {
   display: block;
-  font-size: $fsr-28;
+  font-size: 15px;
+  line-height: 21px;
   font-weight: bold;
   color: $c-brand-ink;
 }
 .collection-all-sub {
   display: block;
-  margin-top: 4rpx;
-  font-size: $fsr-24;
-  color: $c-gray-500;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #596173;
 }
 .collection-section {
   background: $c-surface;
-  border-radius: $rr-32;
-  padding: $spr-24;
-  margin-bottom: $spr-24;
-  box-shadow: $shadow-1;
+  border-radius: $r-lg;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: $shadow-token;
 }
 /* 收藏册边框：单科集齐后给分区加边框，不额外发经济奖励 */
 .collection-section.is-complete {
@@ -565,13 +644,13 @@ const doConvert = () => {
 .collection-section.suit-frame-biology { --suit-accent: #477a47; }
 .collection-section.suit-frame-chemistry { --suit-accent: #5e528b; }
 .collection-suit-chip {
-  margin-left: 12rpx;
-  padding: 2rpx 14rpx;
-  font-size: 20rpx;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 11px;
   line-height: 1.6;
-  color: #9aa0a6;
-  border: 2rpx solid #dcdfe3;
-  border-radius: 999rpx;
+  color: #596173;
+  border: 1px solid #D8DCE5;
+  border-radius: $rr-pill;
   white-space: nowrap;
 }
 .collection-suit-chip.is-on {
@@ -587,32 +666,35 @@ const doConvert = () => {
   align-items: baseline;
 }
 .collection-section-title {
-  font-size: $fsr-32;
+  font-size: 17px;
+  line-height: 24px;
   font-weight: bold;
   color: $c-gray-900;
 }
 .collection-section-count {
-  margin-left: $spr-16;
-  font-size: $fsr-24;
-  color: $c-gray-500;
+  margin-left: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #596173;
 }
 .collection-section-state {
-  font-size: $fsr-24;
+  font-size: 13px;
+  line-height: 18px;
   color: $c-brand-ink;
 }
 .collection-reward-hint {
   display: block;
-  margin-top: $spr-8;
-  font-size: $fsr-24;
-  color: $c-gray-500;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #596173;
   line-height: 1.5;
 }
 .collection-reward-done {
-  margin-top: $spr-8;
-  padding: $spr-8 $spr-16;
-  border-radius: $rr-16;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: $r-card;
   background: $c-brand-soft;
-  font-size: $fsr-24;
+  font-size: 13px;
   color: $c-brand-ink;
 }
 /* 五列小厚卡网格：卡宽 124.4rpx，整格（卡 140 + 名称 30 + 品质 28 + 间距）约 206rpx，行距 12rpx。 */
@@ -633,9 +715,9 @@ const doConvert = () => {
 .collection-name {
   display: block;
   width: 100%;
-  margin-top: 6rpx;
-  font-size: 24rpx;
-  line-height: 30rpx;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 15px;
   color: $c-gray-900;
   text-align: center;
   white-space: nowrap;
@@ -643,26 +725,26 @@ const doConvert = () => {
   text-overflow: ellipsis;
 }
 .collection-cell.is-locked .collection-name {
-  color: $c-gray-400;
+  color: #6B7280;
 }
 .collection-rarity {
   display: block;
   width: 100%;
-  margin-top: 2rpx;
-  font-size: 22rpx;
-  line-height: 28rpx;
-  color: $c-gray-500;
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 14px;
+  color: #596173;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
 }
 .collection-more {
-  margin-top: $spr-8;
-  padding: $spr-16;
+  margin-top: 8px;
+  padding: 10px;
   text-align: center;
-  border-radius: $rr-24;
+  border-radius: $r-card;
   background: $c-gray-50;
-  font-size: $fsr-24;
+  font-size: 13px;
   color: $c-brand-ink;
 }
 .collection-foot {
@@ -671,6 +753,7 @@ const doConvert = () => {
   color: $c-gray-500;
   line-height: 1.6;
 }
+/* K04：顶部预留 72px 给 44×44 关闭热区，卡片与按钮间距 ≥12px */
 .collection-mask {
   position: fixed;
   left: 0;
@@ -679,9 +762,28 @@ const doConvert = () => {
   bottom: 0;
   z-index: 1000;
   display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(72px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.55);
+}
+.collection-detail-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  z-index: 1002;
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  background: $c-surface;
+  color: #596173;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(15, 20, 35, 0.18);
 }
 .collection-detail {
   --subject: #b4762a;
@@ -702,20 +804,21 @@ const doConvert = () => {
   --rarity-ink: #6e6e63;
   --foil-lo: #c9c4b8;
   --foil-soft: rgba(201, 196, 184, 0.24);
+  position: relative;
   width: 596rpx;
-  max-width: calc(100vw - 16rpx);
-  max-height: 94vh;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100 * var(--vh1) - 112px);
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
-  padding: 12rpx 12rpx 32rpx;
-  border-radius: 36rpx;
+  padding: 12px 12px 24px;
+  border-radius: $r-sheet;
   background: $c-surface;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
 }
 /* 稀有度与学科变量：正式端预先编译为固定 rgba，不使用 CSS 颜色混合函数。 */
 .rarity-common {
@@ -773,11 +876,11 @@ const doConvert = () => {
   --subject-grid: rgba(122, 90, 248, 0.2); --subject-sun: rgba(122, 90, 248, 0.22);
   --subject-haze: rgba(122, 90, 248, 0.03); --subject-halo: rgba(122, 90, 248, 0.13);
 }
-/* 原版厚卡：外层预留 572×827rpx（卡面 440×640rpx + 右侧纸边/地面投影），避免倾斜后被裁。 */
+/* K04：外层收紧到卡面 + 纸边尺寸（456×668rpx），去掉原 572×827rpx 的大块空白；正面展示不倾斜 */
 .collection-detail-card {
   position: relative;
-  width: 572rpx;
-  height: 827rpx;
+  width: 456rpx;
+  height: 668rpx;
   flex: none;
 }
 .cd-scene {
@@ -787,32 +890,31 @@ const doConvert = () => {
   right: 0;
   bottom: 0;
   perspective: 2500rpx;
-  perspective-origin: 50% 42%;
+  perspective-origin: 50% 50%;
 }
 .cd-ground-shadow {
   position: absolute;
   z-index: 0;
-  left: 17%;
-  right: 3%;
-  bottom: 75rpx;
-  height: 99rpx;
+  left: 5%;
+  right: 5%;
+  bottom: -2rpx;
+  height: 30rpx;
   border-radius: 50%;
-  background: rgba(40, 33, 23, 0.26);
-  filter: blur(33rpx);
-  transform: rotate(-7deg);
+  background: rgba(40, 33, 23, 0.22);
+  filter: blur(22rpx);
   pointer-events: none;
 }
 .cd-rotor {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 46rpx;
+  top: 8rpx;
   width: 440rpx;
   height: 640rpx;
   margin-left: -220rpx;
   -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
-  transform: rotateX(7deg) rotateY(-22deg) rotateZ(0deg);
+  transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
   transform-origin: 50% 50%;
 }
 /* 8 层纸坯：每层 X +1.14rpx、Y +1.58rpx、Z −1.88rpx，总厚约 16rpx。 */
@@ -923,12 +1025,12 @@ const doConvert = () => {
 .cd-subject {
   display: inline-flex;
   align-items: center;
-  gap: 8rpx;
+  gap: 6px;
   color: var(--subject-ink);
-  font-size: 22rpx;
-  line-height: 30rpx;
+  font-size: 12px;
+  line-height: 17px;
   font-weight: 700;
-  letter-spacing: 2rpx;
+  letter-spacing: 1px;
 }
 .cd-subject::before {
   content: "";
@@ -941,16 +1043,16 @@ const doConvert = () => {
 .cd-rarity {
   display: inline-flex;
   align-items: center;
-  gap: 6rpx;
-  padding: 3rpx 12rpx;
-  border-radius: 8rpx;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: $rr-pill;
   background: var(--rarity-chip);
-  border: 1rpx solid var(--rarity-line);
+  border: 1px solid var(--rarity-line);
   color: var(--rarity-ink);
-  font-size: 20rpx;
-  line-height: 28rpx;
+  font-size: 12px;
+  line-height: 17px;
   font-weight: 700;
-  letter-spacing: 1rpx;
+  letter-spacing: 0.5px;
 }
 /* 开窗 386×324rpx，圆角 21rpx；v1.1 已解锁材质：学科色渐变已预编译为固定值。 */
 .cd-window {
@@ -1023,10 +1125,10 @@ const doConvert = () => {
   -webkit-user-select: none;
   user-select: none;
 }
-/* 3D 舞台 236×236rpx：768 静态图与实时 canvas 同尺寸居中。 */
+/* K05：3D 舞台 248×248rpx（430 屏约 142×142 CSS），缓冲按舞台 CSS × DPR(≤3) 动态设置 */
 .collection-detail-img {
-  width: 236rpx;
-  height: 236rpx;
+  width: 248rpx;
+  height: 248rpx;
   flex: none;
 }
 .collection-detail-stage {
@@ -1049,9 +1151,10 @@ const doConvert = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12rpx;
-  padding: 22rpx 32rpx 0;
+  gap: 8px;
+  padding: 12px 18px 0;
 }
+/* K04：卡面名称 20px，不再只有 14px */
 .cd-name {
   display: block;
   min-width: 0;
@@ -1060,18 +1163,18 @@ const doConvert = () => {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
-  font-size: 30rpx;
-  line-height: 44rpx;
+  font-size: 20px;
+  line-height: 28px;
   font-weight: 700;
-  letter-spacing: 1rpx;
+  letter-spacing: 0.5px;
   color: #292c25;
   text-shadow: 0 1rpx 0 #fff;
 }
 .cd-title-mark {
   flex: none;
   color: var(--rarity);
-  font-size: 22rpx;
-  line-height: 44rpx;
+  font-size: 14px;
+  line-height: 28px;
 }
 .cd-foil-stamp {
   position: absolute;
@@ -1103,12 +1206,12 @@ const doConvert = () => {
 .cd-bottom-rarity {
   display: inline-flex;
   align-items: center;
-  gap: 10rpx;
+  gap: 6px;
   color: var(--rarity-ink);
-  font-size: 22rpx;
-  line-height: 30rpx;
+  font-size: 12px;
+  line-height: 17px;
   font-weight: 700;
-  letter-spacing: 2rpx;
+  letter-spacing: 1px;
 }
 .cd-bottom-rarity::before {
   content: "";
@@ -1117,11 +1220,11 @@ const doConvert = () => {
   background: var(--rarity);
 }
 .cd-serial {
-  color: #999080;
+  color: #7d7568;
   font-family: "SFMono-Regular", "Menlo", "Consolas", monospace;
-  font-size: 20rpx;
-  line-height: 28rpx;
-  letter-spacing: 1rpx;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
 }
 /* 未获得：独立灰纸/灰开窗/低对比，不展示真实藏品图、名称、编号与简介。 */
 .is-locked .cd-face {
@@ -1186,6 +1289,43 @@ const doConvert = () => {
 }
 .collection-live-slot.is-ready {
   display: block;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+/* K05：3D 状态芯片与手势提示叠在开窗内，不占舞台尺寸 */
+.collection-live-status {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 6;
+  pointer-events: none;
+}
+.collection-live-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 22px; padding: 2px 8px; border-radius: $rr-pill;
+  background: rgba(255, 255, 255, 0.9); color: #596173;
+  font-size: 11px; line-height: 16px; font-weight: 600;
+}
+.collection-live-chip.is-ready { color: $c-brand-ink; background: rgba(238, 240, 255, 0.94); }
+.collection-live-chip.is-retry {
+  pointer-events: auto; background: #fff; color: $c-brand-ink;
+  border: 1px solid #D8DCE5; min-height: 28px; padding: 2px 10px;
+}
+.collection-live-gesture {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 2px 8px;
+  border-radius: $rr-pill;
+  background: rgba(255, 255, 255, 0.84);
+  color: #596173;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 /* 编译后 uni-app 会把 :deep(canvas) 改写成 uni-canvas，匹配不到 JS 动态创建的
    <canvas class="collection-object-canvas">；这里按类名约束，同时 viewer 内联兜底。 */
@@ -1195,53 +1335,107 @@ const doConvert = () => {
   height: 100% !important;
   pointer-events: none;
 }
+/* K04：卡下间距收紧到 20px，简介正文 15px */
 .collection-detail-intro {
   width: 100%;
-  margin-top: $spr-16;
-  font-size: $fsr-24;
+  margin-top: 20px;
+  font-size: 15px;
   color: $c-gray-900;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 .collection-detail-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 80rpx;
+  min-height: 44px;
   box-sizing: border-box;
-  margin-top: $spr-24;
-  padding: $spr-16 $spr-40;
+  margin-top: 12px;
+  padding: 0 20px;
   border-radius: $rr-pill;
+  border: 1px solid transparent;
   background: $c-brand;
   color: $c-white;
-  font-size: $fsr-28;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.2;
 }
+.collection-detail-btn.is-primary { background: $c-brand; color: $c-white; }
 .collection-detail-frags {
   width: 100%;
-  margin-top: $spr-16;
+  margin-top: 10px;
   display: flex;
   justify-content: space-between;
-  font-size: $fsr-24;
-  color: $c-gray-600;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #596173;
 }
+/* K06：1 个主兑换按钮 + 下方两个文字次操作；不再三枚等宽按钮并排 */
 .collection-detail-actions {
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 2px;
 }
 .collection-detail-actions .collection-detail-btn {
-  margin-top: $spr-16;
-  padding: $spr-16 $spr-24;
-  min-height: 80rpx;
-  font-size: $fsr-24;
-  background: $c-gray-100;
-  color: $c-gray-900;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 15px;
 }
-.collection-detail-actions .collection-detail-btn.is-primary {
-  background: $c-brand;
-  color: $c-white;
+.collection-detail-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 0 2px;
 }
-.collection-detail-btn.is-disabled {
-  opacity: 0.45;
+.collection-detail-link {
+  min-height: 32px; display: inline-flex; align-items: center;
+  font-size: 13px; line-height: 18px; color: $c-brand-ink; font-weight: 600;
 }
+.collection-detail-btn.is-disabled { opacity: 1; background: #F2F4F8; color: #596173; }
+/* K06：兑换确认层 */
+.exchange-mask {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1400;
+  background: rgba(15, 20, 35, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; box-sizing: border-box;
+}
+.exchange-panel {
+  width: 100%; max-width: 340px; box-sizing: border-box;
+  background: $c-surface; border-radius: $r-sheet; padding: 18px;
+  box-shadow: 0 24px 70px rgba(15, 20, 35, 0.28);
+}
+.exchange-title { display: block; font-size: 17px; line-height: 24px; font-weight: bold; color: $c-gray-900; }
+.exchange-desc { display: block; margin-top: 8px; font-size: 15px; line-height: 1.6; color: #596173; }
+.exchange-actions { display: flex; gap: 10px; margin-top: 16px; }
+.exchange-actions .collection-detail-btn { flex: 1; margin-top: 0; padding: 0 10px; min-height: 48px; border-radius: 14px; }
+.exchange-actions .exchange-cancel { background: #F2F4F8; color: #596173; }
+.exchange-actions .exchange-confirm.is-short { background: #F2F4F8; color: #596173; }
+.exchange-actions .exchange-confirm { background: $c-brand; color: #fff; }
+/* K01：玩法说明弹层 */
+.collection-rules-mask {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1300;
+  background: rgba(15, 20, 35, 0.48);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; box-sizing: border-box;
+}
+.collection-rules-panel {
+  width: 100%; max-width: 380px; max-height: 80vh; overflow-y: auto;
+  box-sizing: border-box; background: $c-surface; border-radius: $r-sheet;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 24px 70px rgba(15, 20, 35, 0.28);
+}
+.collection-rules-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.collection-rules-title { font-size: 17px; line-height: 24px; font-weight: bold; color: $c-gray-900; }
+.collection-rules-close {
+  width: 44px; height: 44px; margin-right: -10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #596173;
+}
+.collection-rules-p { display: block; margin-top: 8px; font-size: 15px; line-height: 1.65; color: #596173; }
 </style>

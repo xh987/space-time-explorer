@@ -23,8 +23,8 @@
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
           <view ref="heroHomeRef" class="companion-hero-slot">
             <view ref="heroMoverRef" class="companion-hero-mover">
-              <Xingya3DAvatar v-if="useLayered" :w="previewOpen ? 300 : 327" :h="previewOpen ? 360 : 327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="face3dPick" />
-              <CompanionStage v-else :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
+              <Xingya3DAvatar v-if="useLayered" :w="previewOpen ? 300 : 300" :h="previewOpen ? 360 : 300" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="face3dPick" />
+              <CompanionStage v-else :w="300" :h="300" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
             </view>
           </view>
         </view>
@@ -32,6 +32,23 @@
         <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
         <text class="companion-hero-status">{{ expeditionStatusText }}</text>
       </view>
+
+      <!-- C01：舞台下方固定三入口（衣橱 / 收藏 / 商店），首屏一键直达 -->
+      <view class="companion-quick" data-role="quick-entries">
+        <view class="companion-quick-item is-primary" data-action="wardrobe" @tap="scrollToWardrobe">
+          <image class="companion-quick-ico" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
+          <text class="companion-quick-text">衣橱</text>
+        </view>
+        <view class="companion-quick-item" data-action="collection" @tap="goCollection">
+          <image class="companion-quick-ico" src="/static/companion/icon-card.webp" mode="aspectFit" />
+          <text class="companion-quick-text">收藏</text>
+        </view>
+        <view class="companion-quick-item" data-action="shop" @tap="openShopEntry">
+          <image class="companion-quick-ico" src="/static/companion/icon-coin.webp" mode="aspectFit" />
+          <text class="companion-quick-text">商店</text>
+        </view>
+      </view>
+
       <view v-if="!useLayered" class="companion-faces" :class="{ dim: figureTheme !== 'school' }">
         <text
           v-for="f in faceOptions"
@@ -51,21 +68,23 @@
         >{{ f.label }}</text>
       </view>
 
-      <view class="companion-bars">
-        <view class="companion-bar-row">
-          <image class="companion-bar-icon" src="/static/companion/icon-mood.webp" mode="aspectFit" />
-          <text class="companion-bar-label">心情</text>
-          <view class="companion-bar"><view class="companion-bar-fill mood" :style="{ width: userStore.companionMood.value + '%' }"></view></view>
-          <text class="companion-bar-value">{{ userStore.companionMood.value }}/100</text>
+      <!-- C01：心情与升级合并为一张双行进度卡，等级/经验/还差多少收进标题行 -->
+      <view class="companion-vital" data-role="vital-card">
+        <view class="companion-vital-head">
+          <text class="companion-vital-lv">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }}<text v-if="userStore.companionLevel >= 10"> · 已满级</text></text>
+          <text class="companion-vital-exp">{{ userStore.companionLevel >= COMPANION_MAX_LEVEL ? '累计 ' + userStore.companionExp + ' 经验' : ('经验 ' + userStore.companionExp + '/' + companionNextExp + (companionExpLeft > 0 ? ' · 还差 ' + companionExpLeft : '')) }}</text>
         </view>
-        <view class="companion-bar-row">
-          <image class="companion-bar-icon" src="/static/companion/icon-exp.webp" mode="aspectFit" />
-          <text class="companion-bar-label">升级</text>
-          <view class="companion-bar"><view class="companion-bar-fill exp" :style="{ width: companionLevelPercent + '%' }"></view></view>
-          <text class="companion-bar-value">{{ userStore.companionLevel >= 10 ? '已满级' : userStore.companionExp + '/' + companionNextExp }}</text>
+        <view class="companion-vital-row">
+          <text class="companion-vital-label">升级</text>
+          <view class="companion-vital-bar"><view class="companion-vital-fill exp" :style="{ width: companionLevelPercent + '%' }"></view></view>
+          <text class="companion-vital-val">{{ companionLevelPercent }}%</text>
+        </view>
+        <view class="companion-vital-row">
+          <text class="companion-vital-label">心情</text>
+          <view class="companion-vital-bar"><view class="companion-vital-fill mood" :style="{ width: userStore.companionMood.value + '%' }"></view></view>
+          <text class="companion-vital-val">{{ userStore.companionMood.value }}/100</text>
         </view>
       </view>
-      <text v-if="companionExpLeft > 0" class="companion-exp-hint">距 Lv.{{ userStore.companionLevel + 1 }} 还差 {{ companionExpLeft }} 经验</text>
       <view v-if="userStore.companionMood.value < 40" class="companion-warning">
         <text>心情低于 40：伙伴有点低落，喂饼干或答题可以回补，不影响收藏品产出。</text>
       </view>
@@ -73,21 +92,29 @@
       <view class="companion-actions-wrap">
         <image class="companion-actions-bg" src="/static/companion/scene-expedition.webp" mode="aspectFill" />
         <view class="companion-actions">
-          <view class="companion-action" :class="{ disabled: !canFeed }" @tap="doFeed">
+          <view class="companion-action" :class="{ 'is-disabled': !canFeed }" data-action="feed" @tap="doFeed">
             <image class="companion-action-icon" src="/static/companion/icon-coin.webp" mode="aspectFit" />
-            <text class="companion-action-title">喂饼干</text>
+            <view class="companion-action-head">
+              <text class="companion-action-title">喂饼干</text>
+              <text v-if="feedNeedsStudy" class="companion-action-link" data-action="go-study" @tap.stop="goStudy">去答题 ›</text>
+            </view>
             <text class="companion-action-sub">{{ feedSubText }}</text>
           </view>
-          <view class="companion-action" :class="{ disabled: !canOuting }" @tap="doOuting">
+          <view class="companion-action" :class="{ 'is-disabled': !canOuting }" data-action="outing" @tap="doOuting">
             <image class="companion-action-icon" src="/static/companion/icon-expedition.webp" mode="aspectFit" />
-            <text class="companion-action-title">伙伴出游</text>
+            <view class="companion-action-head">
+              <text class="companion-action-title">伙伴出游</text>
+              <text v-if="outingNeedsStudy" class="companion-action-link" data-action="go-study" @tap.stop="goStudy">去答题 ›</text>
+            </view>
             <text class="companion-action-sub">{{ outingSubText }}</text>
           </view>
         </view>
       </view>
 
-      <view class="companion-tip">
-        <text>当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 {{ outingCostOf(30) }} 金币、第 2 次 {{ outingCostOf(50) }} 金币。</text>
+      <!-- C01：详细规则收进「?」弹层，主界面只保留入口 -->
+      <view class="companion-rule-entry" data-action="rules" @tap="rulesOpen = true">
+        <text class="companion-rule-entry-text">出游次数、喂食与收藏概率规则</text>
+        <text class="companion-rule-q">?</text>
       </view>
       <view class="companion-target">
         <text class="companion-target-label">学科定向</text>
@@ -97,48 +124,8 @@
         <text class="companion-target-pity">本周新发现 {{ weeklyState.newCount }} 件</text>
       </view>
 
-      <view class="companion-section">
-        <view class="companion-section-head">
-          <view class="companion-section-label">
-            <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
-            <text class="companion-section-title">旅途收藏 {{ collectionOwned }}/{{ collectionTotal }}</text>
-          </view>
-          <text class="companion-section-sub" @tap="goCollection">查看收集册 ›</text>
-        </view>
-        <view class="collection-entry">
-          <view v-for="item in collectionRecent" :key="item.id" class="collection-entry-item" @tap="goCollection">
-            <image class="collection-entry-img" :src="collectionFailed[item.id] ? PLACEHOLDER_ASSET : item.asset" mode="aspectFit" @error="collectionImgError(item)" />
-            <text class="collection-entry-name">{{ item.name }}</text>
-          </view>
-          <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
-        </view>
-        <view class="companion-tip">
-          <text>每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片 ×2 与定向学科专属残片 +1。连续 15 次没出新必出一件。</text>
-        </view>
-      </view>
-
-      <view class="companion-section">
-        <view class="companion-section-head">
-          <view class="companion-section-label">
-            <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
-            <text class="companion-section-title">知识卡片收集 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
-          </view>
-          <text class="companion-section-sub">闯关解锁 · 集齐 5 张赠指定单品</text>
-        </view>
-        <view class="companion-groups">
-          <view v-for="group in companionUnlockGroups" :key="group.key" class="companion-group">
-            <text class="companion-group-name">{{ group.short }}</text>
-            <view class="companion-group-bar"><view class="companion-group-fill" :style="{ width: Math.min(100, group.owned * 20) + '%' }"></view></view>
-            <text class="companion-group-count">{{ group.owned }}/5</text>
-            <text class="companion-group-state">{{ group.unlocked ? '赠 ' + group.giftName : '未解锁' }}</text>
-          </view>
-        </view>
-      </view>
-
-      <!-- Lv9 专属外观入口：当前没有对应的可陈列单品，先不渲染空区块 -->
-
-      <!-- 自由搭配：唯一外观路径，点已拥有立即穿，点未拥有先试穿再购买 -->
-      <view class="companion-section partner-wardrobe">
+      <!-- 自由搭配：唯一外观路径，点已拥有立即穿，点未拥有先试穿再购买；C01 上移到首屏/第二屏可达 -->
+      <view ref="wardrobeRef" class="companion-section partner-wardrobe">
         <view class="companion-section-head">
           <view class="companion-section-label">
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
@@ -150,14 +137,14 @@
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '56px', height: '56px' }" />
           </view>
         </view>
-        <!-- 吸顶小预览：只占固定高度，列表从它下方开始，不抢滑动起始点 -->
+        <!-- 吸顶小预览：W03 顶部只显示“试穿中 N 件”，金额汇总留给底部条 -->
         <view class="partner-sticky">
           <view class="partner-sticky-main" @tap="openPreview">
             <XingyaThumb v-if="useLayered" :w="40" :h="56" view="head" :layers="previewLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '44px', height: '44px' }" />
             <view class="partner-sticky-info">
-              <text class="partner-sticky-title">{{ tryOnCount ? '试穿 ' + tryOnCount + ' 件' : '当前形象' }}</text>
-              <text class="partner-sticky-sub">{{ tryOnCount ? '可购 ' + tryOnBuyableCount + ' 件 · 合计 ' + tryOnTotal + ' 金币' : (wornOutfitName || '点下方配饰开始搭配') }}</text>
+              <text class="partner-sticky-title">{{ tryOnCount ? '试穿中 ' + tryOnCount + ' 件' : '当前形象' }}</text>
+              <text class="partner-sticky-sub">{{ tryOnCount ? '预览不保存，购买后自动穿上' : (wornOutfitName || '点下方配饰开始搭配') }}</text>
             </view>
           </view>
           <text class="partner-sticky-btn" @tap="openPreview">放大</text>
@@ -186,6 +173,44 @@
         :try-on="tryOnMap"
         @pick="pickLayer"
       />
+
+      <view class="companion-section">
+        <view class="companion-section-head">
+          <view class="companion-section-label">
+            <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
+            <text class="companion-section-title">旅途收藏 {{ collectionOwned }}/{{ collectionTotal }}</text>
+          </view>
+          <view class="companion-section-right">
+            <text class="companion-help-btn" data-action="rules" @tap="rulesOpen = true">?</text>
+            <text class="companion-section-sub" @tap="goCollection">查看收集册 ›</text>
+          </view>
+        </view>
+        <view class="collection-entry">
+          <view v-for="item in collectionRecent" :key="item.id" class="collection-entry-item" @tap="goCollection">
+            <image class="collection-entry-img" :src="collectionFailed[item.id] ? PLACEHOLDER_ASSET : item.asset" mode="aspectFit" @error="collectionImgError(item)" />
+            <text class="collection-entry-name">{{ item.name }}</text>
+          </view>
+          <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
+        </view>
+      </view>
+
+      <view class="companion-section">
+        <view class="companion-section-head">
+          <view class="companion-section-label">
+            <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
+            <text class="companion-section-title">知识卡片收集 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
+          </view>
+          <text class="companion-section-sub">闯关解锁 · 集齐 5 张赠指定单品</text>
+        </view>
+        <view class="companion-groups">
+          <view v-for="group in companionUnlockGroups" :key="group.key" class="companion-group">
+            <text class="companion-group-name">{{ group.short }}</text>
+            <view class="companion-group-bar"><view class="companion-group-fill" :style="{ width: Math.min(100, group.owned * 20) + '%' }"></view></view>
+            <text class="companion-group-count">{{ group.owned }}/5</text>
+            <text class="companion-group-state">{{ group.unlocked ? '赠 ' + group.giftName : '未解锁' }}</text>
+          </view>
+        </view>
+      </view>
 
       <view class="companion-section">
         <view class="companion-section-head">
@@ -221,8 +246,24 @@
           <PartnerFigure v-if="!useLayered" :w="260" :h="360" :mood="userStore.companionMood.value" :express="facePick" :theme="figureTheme" />
         </view>
         <text v-if="!useLayered" class="partner-preview-model">整体效果示意 · 按当前搭配展示对应整套立绘</text>
-        <text class="partner-preview-meta">{{ tryOnCount ? ('试穿 ' + tryOnCount + ' 件 · 可购 ' + tryOnBuyableCount + ' 件 · 合计 ' + tryOnTotal + ' 金币') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
+        <text class="partner-preview-meta">{{ tryOnCount ? ('已选 ' + tryOnCount + ' 件 · 合计 ' + tryOnTotal + '；预览不保存，购买后自动穿上') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
         <text class="partner-preview-tip">点击空白处或右上角关闭</text>
+      </view>
+    </view>
+
+    <!-- C01：出游/喂食/收藏概率详细规则收进「?」弹层 -->
+    <view v-if="rulesOpen" class="companion-rules-mask" data-modal="rules" @tap="rulesOpen = false">
+      <view class="companion-rules-panel" @tap.stop>
+        <view class="companion-rules-head">
+          <text class="companion-rules-title">玩法与概率说明</text>
+          <text class="companion-rules-close" data-action="close-rules" @tap="rulesOpen = false">✕</text>
+        </view>
+        <view class="companion-rules-body">
+          <text class="companion-rules-h">喂食与出游</text>
+          <text class="companion-rules-p">当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 {{ outingCostOf(30) }} 金币、第 2 次 {{ outingCostOf(50) }} 金币。</text>
+          <text class="companion-rules-h">收藏品概率与保底</text>
+          <text class="companion-rules-p">每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片 ×2 与定向学科专属残片 +1。连续 15 次没出新必出一件。</text>
+        </view>
       </view>
     </view>
 
@@ -451,6 +492,25 @@ const canOuting = computed(() => {
   if (feedsToday.value < 1) return false
   return userStore.coins >= nextOutingCost.value
 })
+// C02：禁用态保留原因可读，可通过答题改善时给出「去答题」入口
+const feedNeedsStudy = computed(() => feedsToday.value < FEED_MAX && userStore.coins < feedCost.value)
+const outingNeedsStudy = computed(() => !canOuting.value && outingUsed.value < outingMax.value && userStore.lastStudyDate !== todayKey())
+const goStudy = () => {
+  uni.switchTab({ url: '/pages/index/index' })
+}
+const rulesOpen = ref(false)
+const scrollToWardrobe = () => {
+  if (typeof document === 'undefined') return
+  const el = document.querySelector('.partner-wardrobe')
+  if (!el) return
+  const top = Math.max(0, el.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0) - 8)
+  if (typeof uni !== 'undefined' && uni.pageScrollTo) uni.pageScrollTo({ scrollTop: top, duration: 240 })
+  else window.scrollTo({ top, behavior: 'smooth' })
+}
+const openShopEntry = () => {
+  try { uni.setStorageSync('ste.pending-open-shop', '1') } catch (error) { /* 忽略存储异常 */ }
+  uni.switchTab({ url: '/pages/profile/profile' })
+}
 const feedSubText = computed(() => {
   const feeds = feedsToday.value
   if (feeds >= FEED_MAX) return `今日已喂完 · ${FEED_MAX}/${FEED_MAX}`
@@ -917,24 +977,25 @@ const doOuting = () => {
 }
 .companion-head {
   display: flex; align-items: center;
-  background: $c-surface; border-radius: $rr-32;
-  padding: $spr-24; margin-bottom: $spr-24;
+  background: $c-surface; border-radius: $r-lg;
+  padding: 14px 16px; margin-bottom: 12px;
+  box-shadow: $shadow-token;
 }
 .companion-head-avatar {
-  width: 80rpx; height: 80rpx; border-radius: $rr-24;
-  margin-right: $spr-24; background: $c-brand-soft;
+  width: 44px; height: 44px; border-radius: $r-card;
+  margin-right: 12px; background: $c-brand-soft;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
 .companion-head-avatar-img { width: 100%; height: 100%; }
 .companion-head-info { flex: 1; min-width: 0; }
-.companion-name { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; display: block; }
-.companion-sub { font-size: $fsr-24; color: $c-gray-500; display: block; margin-top: 4rpx; }
-.companion-sub2 { font-size: $fsr-24; color: $c-warning-text; display: block; margin-top: 4rpx; }
+.companion-name { font-size: 17px; line-height: 24px; font-weight: bold; color: $c-gray-900; display: block; }
+.companion-sub { font-size: 13px; line-height: 18px; color: #596173; display: block; margin-top: 2px; }
+.companion-sub2 { font-size: 13px; line-height: 18px; color: $c-warning-text; display: block; margin-top: 2px; }
 .companion-notice {
   display: flex; align-items: flex-start; justify-content: space-between;
-  background: $c-brand-soft; border-radius: $rr-24; padding: $spr-16 $spr-24;
-  margin-bottom: $spr-24;
+  background: $c-brand-soft; border-radius: $r-card; padding: $spr-16 $spr-24;
+  margin-bottom: 12px;
 }
 .companion-notice-text { flex: 1; font-size: 24rpx; color: $c-brand-ink; line-height: 1.5; }
 .companion-notice-close {
@@ -942,13 +1003,28 @@ const doOuting = () => {
   width: 44px; height: 44px;
   font-size: 24rpx; color: $c-gray-400;
 }
+/* C01：默认首屏 3D 舞台压缩到 300×300（原 360×360），给状态卡与三入口让出首屏 */
 .companion-hero-wrap {
-  position: relative; width: 100%; max-width: 360px;
-  margin: 0 auto $spr-24; padding-top: 100%;
-  border-radius: $rr-24; overflow: hidden;
+  position: relative; width: 100%; max-width: 300px; height: 300px;
+  margin: 0 auto 12px; padding-top: 0;
+  border-radius: $r-lg; overflow: hidden;
   background: radial-gradient(130% 95% at 50% 12%, var(--c-paper-0) 0%, var(--c-paper-2) 55%, var(--c-paper-3) 100%);
   box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
 }
+/* C01：舞台下方固定三入口 */
+.companion-quick {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin-bottom: 12px;
+}
+.companion-quick-item {
+  min-height: 52px; padding: 0 8px; border-radius: $r-card;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: $c-surface; border: $border-token;
+  color: $c-gray-900; box-shadow: $shadow-token;
+}
+.companion-quick-item.is-primary { background: $c-brand-soft; border-color: rgba(90, 103, 216, .18); color: $c-brand-ink; }
+.companion-quick-ico { width: 24px; height: 24px; flex: none; }
+.companion-quick-text { font-size: 15px; font-weight: bold; line-height: 1; }
 .companion-hero {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
@@ -966,24 +1042,26 @@ const doOuting = () => {
   animation: companion-hero-heart 600ms ease-out forwards;
 }
 .companion-hero-status {
-  position: absolute; left: $spr-16; bottom: $spr-16;
+  position: absolute; left: 8px; bottom: 8px; max-width: 54%;
   background: rgba(0, 0, 0, 0.55); color: $c-white;
-  font-size: 24rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
+  font-size: 11px; line-height: 16px; padding: 3px 8px; border-radius: $rr-pill;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .companion-hero-tag {
-  position: absolute; right: $spr-16; bottom: $spr-16;
+  position: absolute; right: 8px; bottom: 8px; max-width: 44%;
   background: rgba(0, 0, 0, 0.55); color: $c-white;
-  font-size: 24rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
+  font-size: 11px; line-height: 16px; padding: 3px 8px; border-radius: $rr-pill;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .companion-faces {
-  display: flex; justify-content: center; gap: $spr-8;
-  width: fit-content; margin: 0 auto $spr-16; padding: 6rpx;
+  display: flex; justify-content: center; gap: 6px;
+  width: fit-content; margin: 0 auto 10px; padding: 3px;
   border-radius: $rr-pill; background: var(--c-paper-2);
   box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.06);
 }
 .companion-face-chip {
-  font-size: 22rpx; color: var(--c-ink-3);
-  padding: 6rpx 18rpx; border-radius: $rr-pill;
+  font-size: 13px; color: var(--c-ink-3);
+  padding: 5px 14px; border-radius: $rr-pill;
   transition: background 0.18s ease, color 0.18s ease;
 }
 .companion-face-chip.on { background: var(--c-brand); color: #fff; }
@@ -1006,61 +1084,94 @@ const doOuting = () => {
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
-.companion-bars { display: flex; flex-direction: column; gap: $spr-16; margin-bottom: $spr-16; }
+/* C01：等级+心情合并为一张双行进度卡 */
+.companion-vital {
+  background: $c-surface; border-radius: $r-lg; padding: 12px 14px;
+  margin-bottom: 12px; box-shadow: $shadow-token;
+}
+.companion-vital-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px;
+}
+.companion-vital-lv { font-size: 15px; line-height: 21px; font-weight: bold; color: $c-gray-900; }
+.companion-vital-exp { font-size: 12px; line-height: 16px; color: #596173; text-align: right; }
+.companion-vital-row { display: flex; align-items: center; gap: 8px; }
+.companion-vital-row + .companion-vital-row { margin-top: 8px; }
+.companion-vital-label { font-size: 12px; line-height: 16px; color: #596173; width: 28px; flex: none; }
+.companion-vital-bar { flex: 1; height: 6px; background: $c-gray-100; border-radius: $rr-pill; overflow: hidden; }
+.companion-vital-fill { height: 100%; border-radius: $rr-pill; transition: width $motion-base; }
+.companion-vital-fill.exp { background: $c-brand; }
+.companion-vital-fill.mood { background: #e9705f; }
+.companion-vital-val { font-size: 12px; line-height: 16px; color: #596173; width: 48px; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
 .companion-warning {
-  background: $c-warning-bg; border-radius: $rr-16; padding: $spr-16 $spr-24;
-  margin-bottom: $spr-24;
+  background: $c-warning-bg; border-radius: $r-card; padding: $spr-16 $spr-24;
+  margin-bottom: 12px;
 }
-.companion-warning text { font-size: 24rpx; color: $c-warning-text; line-height: 1.5; }
-.companion-bar-row { display: flex; align-items: center; gap: $spr-16; }
-.companion-bar-icon { width: 32rpx; height: 32rpx; }
-.companion-bar-label { font-size: $fsr-24; color: $c-gray-500; width: 56rpx; }
-.companion-bar { flex: 1; height: 16rpx; background: $c-gray-100; border-radius: $rr-pill; overflow: hidden; }
-.companion-bar-fill { height: 100%; border-radius: $rr-pill; transition: width $motion-base; }
-.companion-bar-fill.mood { background: $grad-brand; }
-.companion-bar-fill.exp { background: $c-brand; }
-.companion-bar-value { font-size: $fsr-24; color: $c-gray-500; width: 120rpx; text-align: right; }
-.companion-exp-hint {
-  display: block; margin-top: $spr-8;
-  font-size: 24rpx; color: $c-gray-500;
-}
+.companion-warning text { font-size: 13px; color: $c-warning-text; line-height: 1.5; }
+/* C02：喂食/出游 84px 主次按钮；禁用态不整卡降透明度，保留可读原因与「去答题」 */
 .companion-actions-wrap {
-  position: relative; overflow: hidden; border-radius: $rr-24;
+  position: relative; overflow: hidden; border-radius: $r-lg;
   background: $c-gray-50;
 }
 .companion-actions-bg {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   width: 100%; height: 100%; opacity: 0.16;
 }
-.companion-actions { position: relative; display: flex; gap: $spr-24; padding: $spr-16; }
+.companion-actions { position: relative; display: flex; gap: 12px; padding: 8px; }
 .companion-action {
-  flex: 1; background: $c-brand-soft; border-radius: $rr-24;
-  padding: $spr-24; display: flex; flex-direction: column; align-items: center;
+  flex: 1; min-width: 0; min-height: 80px; box-sizing: border-box;
+  background: $c-brand-soft; border: 1px solid rgba(90, 103, 216, 0.14); border-radius: $r-card;
+  padding: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.companion-action.disabled { opacity: 0.5; }
-.companion-action-icon { width: 56rpx; height: 56rpx; margin-bottom: $spr-8; }
-.companion-action-title { font-size: $fsr-28; font-weight: bold; color: $c-brand-ink; }
-.companion-action-sub { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
-.companion-tip { margin-top: $spr-16; }
-.companion-tip text { font-size: 24rpx; color: $c-gray-400; line-height: 1.5; }
+.companion-action-head { display: flex; align-items: baseline; justify-content: center; gap: 4px; max-width: 100%; }
+.companion-action.is-disabled {
+  background: #F2F4F8; border-color: #E2E6EF;
+}
+.companion-action-icon { width: 24px; height: 24px; margin-bottom: 4px; }
+.companion-action.is-disabled .companion-action-icon { opacity: 0.5; filter: grayscale(0.35); }
+.companion-action-title { font-size: 15px; line-height: 21px; font-weight: bold; color: $c-brand-ink; }
+.companion-action.is-disabled .companion-action-title { color: #596173; }
+.companion-action-sub { font-size: 13px; line-height: 18px; color: #596173; margin-top: 2px; text-align: center; }
+/* 报告中 #6B7280 在 #F2F4F8 上实测对比 4.39:1，微调为 #686F7C 达到 4.59:1（验收 ≥4.5） */
+.companion-action.is-disabled .companion-action-sub { color: #686F7C; }
+.companion-action-link { font-size: 12px; line-height: 16px; font-weight: bold; color: $c-brand-ink; white-space: nowrap; }
+.companion-rule-entry {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; margin-top: 10px; padding: 0 8px 0 12px;
+  background: $c-surface; border: $border-token; border-radius: $r-card;
+}
+.companion-rule-entry-text { font-size: 13px; line-height: 18px; color: #596173; }
+.companion-rule-q {
+  width: 28px; height: 28px; flex: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid $c-brand; color: $c-brand-ink; font-size: 14px; font-weight: bold;
+}
+.companion-help-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid $c-line; color: $c-brand-ink; font-size: 15px; font-weight: bold;
+  background: $c-surface;
+}
+.companion-section-right { display: flex; align-items: center; gap: 6px; }
 .companion-target { display: flex; align-items: center; gap: 12rpx; margin-top: $spr-16; padding: $spr-16; background: $c-gray-50; border-radius: $spr-16; }
-.companion-target-label { font-size: 24rpx; color: $c-gray-500; }
+.companion-target { border-radius: $r-card; }
+.companion-target-label { font-size: 13px; line-height: 18px; color: #596173; }
 .companion-target-picker { flex: 1; }
-.companion-target-value { font-size: 24rpx; color: $c-gray-900; font-weight: bold; }
-.companion-target-pity { font-size: 24rpx; color: $c-warning-text; }
-.companion-section { margin-top: $spr-40; }
-.companion-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: $spr-16; }
-.companion-section-label { display: flex; align-items: center; gap: $spr-8; }
-.companion-section-icon { width: 36rpx; height: 36rpx; }
-.companion-section-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
-.companion-section-sub { font-size: 24rpx; color: $c-gray-400; }
-.companion-groups { display: flex; flex-direction: column; gap: $spr-16; }
-.companion-group { display: flex; align-items: center; gap: $spr-16; }
-.companion-group-name { font-size: $fsr-24; color: $c-gray-600; width: 140rpx; }
-.companion-group-bar { flex: 1; height: 12rpx; background: $c-gray-100; border-radius: $rr-pill; overflow: hidden; }
+.companion-target-value { font-size: 15px; line-height: 21px; color: $c-gray-900; font-weight: bold; }
+.companion-target-pity { font-size: 13px; line-height: 18px; color: $c-warning-text; }
+.companion-section { margin-top: 24px; }
+.companion-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.companion-section-label { display: flex; align-items: center; gap: $spr-8; min-width: 0; }
+.companion-section-icon { width: 20px; height: 20px; flex: none; }
+.companion-section-title { font-size: 17px; line-height: 24px; font-weight: bold; color: $c-gray-900; }
+.companion-section-sub { font-size: 13px; line-height: 18px; color: #596173; }
+.companion-groups { display: flex; flex-direction: column; gap: 8px; }
+.companion-group { display: flex; align-items: center; gap: 10px; }
+.companion-group-name { font-size: 13px; line-height: 18px; color: #596173; width: 64px; flex: none; }
+.companion-group-bar { flex: 1; height: 6px; background: $c-gray-100; border-radius: $rr-pill; overflow: hidden; }
 .companion-group-fill { height: 100%; background: $c-brand; border-radius: $rr-pill; }
-.companion-group-count { font-size: 24rpx; color: $c-gray-500; width: 48rpx; text-align: right; }
-.companion-group-state { font-size: 24rpx; color: $c-gray-400; width: 72rpx; text-align: right; }
+.companion-group-count { font-size: 13px; line-height: 18px; color: #596173; width: 28px; text-align: right; flex: none; }
+.companion-group-state { font-size: 13px; line-height: 18px; color: #596173; width: 84px; text-align: right; flex: none; }
 /* 自由搭配：横向 chips + 44×64 小预览 */
 .partner-mini { display: flex; align-items: center; gap: 8rpx; }
 .partner-ai-head { display: block; border-radius: 50%; background: $c-surface; }
@@ -1074,21 +1185,21 @@ const doOuting = () => {
   height: 64px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between;
   padding: 4px 6px 4px 8px; margin-bottom: 8px;
-  background: $c-surface; border-radius: $rr-16;
+  background: $c-surface; border-radius: $r-card;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 .partner-sticky-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; }
 .partner-sticky-info { display: flex; flex-direction: column; min-width: 0; }
-.partner-sticky-title { font-size: 24rpx; font-weight: bold; color: $c-gray-900; }
+.partner-sticky-title { font-size: 15px; line-height: 20px; font-weight: bold; color: $c-gray-900; }
 .partner-sticky-sub {
-  font-size: 24rpx; color: $c-gray-500;
+  font-size: 12px; line-height: 16px; color: #596173;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .partner-sticky-btn {
   flex: none; min-width: 44px; min-height: 44px;
   display: flex; align-items: center; justify-content: center;
   padding: 0 12px; box-sizing: border-box;
-  font-size: 24rpx; color: $c-white; background: $c-brand; border-radius: $rr-pill;
+  font-size: 13px; color: $c-white; background: $c-brand; border-radius: $rr-pill;
 }
 /* 小预览浮层：收起时只占右下 64px 圆钮 */
 .partner-float {
@@ -1114,7 +1225,7 @@ const doOuting = () => {
   position: relative; width: 100%; max-width: 360px; max-height: calc(86 * var(--vh1));
   display: flex; flex-direction: column; align-items: center;
   padding: 16px; box-sizing: border-box; overflow: auto;
-  background: $c-surface; border-radius: $rr-32;
+  background: $c-surface; border-radius: $r-sheet;
 }
 .partner-preview-close {
   position: absolute; top: 2px; right: 2px;
@@ -1122,16 +1233,38 @@ const doOuting = () => {
   display: flex; align-items: center; justify-content: center;
   font-size: 20px; color: $c-gray-500;
 }
-.partner-preview-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
+.partner-preview-title { font-size: 17px; font-weight: bold; color: $c-gray-900; }
 .partner-preview-stage { height: 360px; display: flex; align-items: center; justify-content: center; }
-.partner-preview-meta { font-size: 24rpx; color: $c-gray-600; margin-top: 8px; text-align: center; }
-.partner-preview-tip { font-size: 24rpx; color: $c-gray-400; margin-top: 6px; }
-.partner-preview-model { font-size: 22rpx; color: $c-gray-400; margin-top: 6px; text-align: center; }
-.partner-mini-label { font-size: 24rpx; color: $c-gray-400; }
-.companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
-.companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
-.companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }
-.companion-last-text { font-size: $fsr-28; color: $c-gray-900; }
+.partner-preview-meta { font-size: 13px; line-height: 19px; color: #596173; margin-top: 8px; text-align: center; }
+.partner-preview-tip { font-size: 12px; color: #6B7280; margin-top: 6px; }
+.partner-preview-model { font-size: 12px; color: #6B7280; margin-top: 6px; text-align: center; }
+.partner-mini-label { font-size: 12px; color: #6B7280; }
+.companion-passive { display: block; font-size: 15px; line-height: 1.6; color: #596173; }
+.companion-passive + .companion-passive { margin-top: 4px; }
+.companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $r-lg; padding: $spr-24; }
+.companion-last-title { font-size: 13px; color: #596173; display: block; margin-bottom: 4rpx; }
+.companion-last-text { font-size: 15px; color: $c-gray-900; }
+/* C01：规则「?」弹层 */
+.companion-rules-mask {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1300;
+  background: rgba(15, 20, 35, .48); display: flex; align-items: center; justify-content: center;
+  padding: 20px; box-sizing: border-box;
+}
+.companion-rules-panel {
+  width: 100%; max-width: 380px; max-height: 80vh; overflow-y: auto;
+  background: $c-surface; border-radius: $r-sheet; padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+  box-sizing: border-box; box-shadow: 0 24px 70px rgba(15, 20, 35, .28);
+}
+.companion-rules-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.companion-rules-title { font-size: 17px; font-weight: bold; color: $c-gray-900; }
+.companion-rules-close {
+  width: 44px; height: 44px; margin-right: -10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #596173;
+}
+.companion-rules-body { display: flex; flex-direction: column; gap: 6px; }
+.companion-rules-h { font-size: 15px; font-weight: bold; color: $c-gray-900; margin-top: 8px; }
+.companion-rules-p { font-size: 15px; line-height: 1.65; color: #596173; }
 
 /* 旅途收藏入口：最近 3 件 48px 图标 */
 .collection-entry { display: flex; align-items: center; margin-top: $spr-16; }
@@ -1139,10 +1272,10 @@ const doOuting = () => {
 .collection-entry-img { width: 96rpx; height: 96rpx; }
 .collection-entry-name {
   margin-top: 4rpx; max-width: 100%;
-  font-size: 24rpx; color: $c-gray-500;
+  font-size: 13px; color: #596173;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.collection-entry-empty { font-size: $fsr-24; color: $c-gray-500; line-height: 1.6; }
+.collection-entry-empty { font-size: 13px; color: #596173; line-height: 1.6; }
 
 /* 新藏品庆祝：普通 1.2s / 稀有 1.4s / 史诗 1.7s / 传说 1.9s / 神话 2.1s（--dur 只驱动特效）。
    只做一层透明浮层，pointer-events: none —— 不挡点击、不锁滚动、不压暗页面；

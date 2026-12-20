@@ -2643,13 +2643,14 @@ test('详情实时 3D 常开资格：仅已拥有且有 GLB 映射的详情件�
 test('页面形式 B：详情静态图放大、单 canvas 释放、列表层零实时 3D、厚卡参数不变', () => {
   const page = fs.readFileSync(PAGE, 'utf8')
   const viewer = fs.readFileSync(VIEWER, 'utf8')
-  // 详情舞台按原版厚卡规格为 236×236rpx（> 原 192rpx 列表图），静态图与实时 canvas 同尺寸
+  // beta.14 K05：详情舞台 248×248rpx（> 原 192rpx 列表图），静态图与实时 canvas 同尺寸且按 DPR≤3 设缓冲
   const detailCss = /\.collection-detail-img\s*\{([^}]+)\}/.exec(page)
   assert.ok(detailCss, '详情图样式缺失')
   const size = Number((/width:\s*(\d+)rpx/.exec(detailCss[1]) || [])[1])
   const height = Number((/height:\s*(\d+)rpx/.exec(detailCss[1]) || [])[1])
-  assert.equal(size, 236, `详情舞台宽应为 236rpx（当前 ${size}rpx）`)
-  assert.equal(height, 236, `详情舞台高应为 236rpx（当前 ${height}rpx）`)
+  assert.equal(size, 248, `详情舞台宽应为 248rpx（当前 ${size}rpx）`)
+  assert.equal(height, 248, `详情舞台高应为 248rpx（当前 ${height}rpx）`)
+  assert.ok(viewer.includes('Math.min(Math.max(window.devicePixelRatio || 1, 1), 3)'))
   // 详情实时 3D 常开（无实验开关）：打开详情自动加载，静态图只做加载中/失败占位
   assert.ok(page.includes('const startLive3d = async'))
   assert.equal(page.includes('实时 3D（实验）'), false)

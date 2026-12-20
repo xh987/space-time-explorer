@@ -47,24 +47,23 @@ test('列表小厚卡规格：五列 124.4rpx、正面 136 / 含厚 140rpx、开
   assert.match(win, /height:\s*112rpx/)
   assert.match(win, /border-radius:\s*10rpx/)
 
-  // 网格五列，行距 12rpx，整格 206rpx = 卡 140 + 名称 6+30 + 品质 2+28
+  // 网格五列，行距 12rpx；beta.14 X01：名称/第二行收敛到 12px/15px 与 11px/14px（不小于 11px）
   const grid = block(page, '.collection-grid')
   assert.match(grid, /grid-template-columns:\s*repeat\(5,\s*124\.4rpx\)/)
   assert.match(grid, /row-gap:\s*12rpx/)
   const cell = block(page, '.collection-cell')
   assert.match(cell, /width:\s*124\.4rpx/)
   const name = block(page, '.collection-name')
-  assert.match(name, /margin-top:\s*6rpx/)
-  assert.match(name, /font-size:\s*24rpx/)
-  assert.match(name, /line-height:\s*30rpx/)
+  assert.match(name, /margin-top:\s*3px/)
+  assert.match(name, /font-size:\s*12px/)
+  assert.match(name, /line-height:\s*15px/)
   assert.match(name, /white-space:\s*nowrap/)
   assert.match(name, /overflow:\s*hidden/)
   assert.match(name, /text-overflow:\s*ellipsis/)
   const rarity = block(page, '.collection-rarity')
-  assert.match(rarity, /margin-top:\s*2rpx/)
-  assert.match(rarity, /font-size:\s*22rpx/)
-  assert.match(rarity, /line-height:\s*28rpx/)
-  assert.equal(140 + 6 + 30 + 2 + 28, 206)
+  assert.match(rarity, /margin-top:\s*1px/)
+  assert.match(rarity, /font-size:\s*11px/)
+  assert.match(rarity, /line-height:\s*14px/)
 })
 
 test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒加载；未获得统一星印不泄露', () => {
@@ -80,29 +79,33 @@ test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒�
   assert.ok(objectImage.includes(':lazy-load="context === \'list\' && lazyLoad"'))
   assert.ok(objectImage.includes('IntersectionObserver'))
   assert.ok(objectImage.includes('rootMargin'))
-  // 未获得统一星印：列表不渲染真实名称/编号/轮廓（解析层已保证 locked.webp），组件只给“未获得的藏品”aria
-  assert.ok(small.includes("if (locked.value) return `未获得的${quality}藏品`"))
+  // beta.14 K02：未获得卡不暴露稀有度/名称；读屏只给统一的“未获得的藏品”
+  assert.ok(small.includes("if (locked.value) return '未获得的藏品'"))
   assert.equal(/serial|item\.id|data-card-id/.test(small), false)
+  // K02：未获得卡不渲染 CollectionObjectImage，只留带学科色的空白卡背
+  assert.ok(small.includes('v-if="!locked"'))
+  assert.ok(small.includes('class="sc-window" :class="{ \'is-blank\': locked }"'))
+  // K02：网格第二行未获得时不再显示稀有度，只显示专属残片进度
+  assert.ok(page.includes("'专属残片 ' + exclusiveCount(item)"))
   // 列表模板不含 canvas / 实时查看器
   const listTemplate = page.slice(page.indexOf('class="collection-grid"'), page.indexOf('class="collection-mask"'))
   assert.equal(/canvas|live-slot|toggleLive3d|collection-live-toggle|CollectionObjectImage/.test(listTemplate), false)
-  // 详情卡改回原版倾斜厚卡：外层预留 572×827rpx，卡面 440×640rpx，圆角 40rpx，边框 2rpx
+  // 详情卡 beta.14 K04：外层收紧到 456×668rpx，正面展示（不再 7°/-22° 倾斜），卡面 440×640rpx 不变
   const detail = block(page, '.collection-detail')
   assert.match(detail, /width:\s*596rpx/)
   assert.match(detail, /overflow-y:\s*auto/)
   const cardOuter = block(page, '.collection-detail-card')
-  assert.match(cardOuter, /width:\s*572rpx/)
-  assert.match(cardOuter, /height:\s*827rpx/)
+  assert.match(cardOuter, /width:\s*456rpx/)
+  assert.match(cardOuter, /height:\s*668rpx/)
   const scene = block(page, '.cd-scene')
   assert.match(scene, /perspective:\s*2500rpx/)
-  assert.match(scene, /perspective-origin:\s*50% 42%/)
-  // 固定机位：rotateX(7deg) rotateY(-22deg) rotateZ(0deg)，设在 rotor 上
+  assert.match(scene, /perspective-origin:\s*50% 50%/)
   const rotor = block(page, '.cd-rotor')
   assert.match(rotor, /width:\s*440rpx/)
   assert.match(rotor, /height:\s*640rpx/)
   assert.match(rotor, /margin-left:\s*-220rpx/)
   assert.match(rotor, /transform-style:\s*preserve-3d/)
-  assert.match(rotor, /transform:\s*rotateX\(7deg\) rotateY\(-22deg\) rotateZ\(0deg\)/)
+  assert.match(rotor, /transform:\s*rotateX\(0deg\) rotateY\(0deg\) rotateZ\(0deg\)/)
   const face = block(page, '.cd-face')
   assert.match(face, /width:\s*440rpx/)
   assert.match(face, /height:\s*640rpx/)
@@ -132,19 +135,23 @@ test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒�
   assert.match(lockedWindow, /radial-gradient\(circle at 50% 42%, #e7e3db, #d5d0c6\)/)
   assert.ok(page.includes('.is-locked .cd-face'))
   assert.ok(page.includes('.is-locked .collection-detail-img .collection-object-image'))
-  // 3D 舞台 236×236rpx，768 静态图与 canvas 同尺寸
+  // beta.14 K05：3D 舞台 248×248rpx，768 静态图与 canvas 同尺寸
   const detailStage = block(page, '.collection-detail-img')
-  assert.match(detailStage, /width:\s*236rpx/)
-  assert.match(detailStage, /height:\s*236rpx/)
-  // 名称单行省略；卡内文字不小于 20rpx
+  assert.match(detailStage, /width:\s*248rpx/)
+  assert.match(detailStage, /height:\s*248rpx/)
+  // 名称单行省略；K04 名称 20px，卡内文字不小于 11px（X01 最小辅助字号）
   const detailName = block(page, '.cd-name')
   assert.match(detailName, /white-space:\s*nowrap/)
   assert.match(detailName, /overflow:\s*hidden/)
   assert.match(detailName, /text-overflow:\s*ellipsis/)
+  assert.match(detailName, /font-size:\s*20px/)
   const cardCss = page.slice(page.indexOf('.collection-detail-card {'), page.indexOf('.collection-live-slot {'))
-  const cardFontSizes = [...cardCss.matchAll(/font-size:\s*([\d.]+)rpx/g)].map((m) => Number(m[1]))
+  const cardFontSizes = [...cardCss.matchAll(/font-size:\s*([\d.]+)(rpx|px)/g)].map((m) => {
+    const value = Number(m[1])
+    return m[2] === 'rpx' ? value * 0.5 : value
+  })
   assert.ok(cardFontSizes.length >= 5, `卡内字号数量不足: ${cardFontSizes}`)
-  assert.ok(cardFontSizes.every((n) => n >= 20), `卡内存在小于 20rpx 的字号: ${cardFontSizes.filter((n) => n < 20)}`)
+  assert.ok(cardFontSizes.every((n) => n >= 11), `卡内存在小于 11px 的字号: ${cardFontSizes.filter((n) => n < 11)}`)
   // 正式端预编译固定颜色，不使用 color-mix()
   assert.equal(/color-mix\(/.test(page), false)
   // 旧 702×620 大厚卡规格已移除
@@ -156,9 +163,10 @@ test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒�
   assert.ok(template.includes('detail.subjectName'))
   assert.ok(template.includes('rarityLabel(detail.rarity)'))
   assert.ok(template.includes('detail.name'))
-  assert.ok(template.includes("'NO. ' + String(detail.id || '').toUpperCase()"))
-  assert.ok(template.includes("'NO. ??????'"))
-  assert.ok(template.includes('aria-hidden="true"'))
+  assert.ok(template.includes('NO. {{ String(detail.id || \'\').toUpperCase() }}'))
+  // beta.14 K02：未获得详情不再用 NO. ?????? 模拟编号
+  assert.equal(template.includes("'NO. ??????'"), false)
+  assert.ok(template.includes('v-if="isOwned(detail.id)" class="cd-serial" aria-hidden="true"'))
   assert.ok(page.includes('detailExclusive'))
   assert.ok(page.includes('collection-detail-intro'))
   assert.ok(page.includes('collection-detail-frags'))
@@ -202,7 +210,7 @@ test('详情实时 3D 常开：自动加载、竞态作废、关闭/切换/隐�
   assert.ok(page.includes('liveRequestSeq += 1'))
   assert.ok(page.includes('if (requestId !== liveRequestSeq) return'))
   // 关闭弹层 / 页面隐藏 / 卸载释放 canvas 与上下文
-  assert.ok(page.includes('const closeDetail = () => {\n  closeLiveViewer()\n  detail.value = null\n}'))
+  assert.ok(page.includes('const closeDetail = () => {\n  closeLiveViewer()\n  exchangeMode.value = \'\'\n  detail.value = null\n}'))
   assert.ok(page.includes('onHide(() => {\n  closeDetail()\n})'))
   assert.ok(page.includes('closeDetail()\n})'))
   assert.ok(page.includes('destroySharedCollectionViewer'))

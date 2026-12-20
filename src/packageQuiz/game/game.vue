@@ -11,7 +11,7 @@
       <NavBar :title="gameTitle" @back="requestExit" />
 
       <!-- 占位元素，防止内容被导航栏遮挡 -->
-      <view :style="{ height: (navBarPlaceholderHeight + (showCompanionDock ? 24 : 0)) + 'px' }"></view>
+      <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
       <!-- 剧情引子：本课第 1 关展示，题目已加载但先显示卡片，可跳过 -->
       <view v-if="showStoryOpen" class="story-overlay">
@@ -123,7 +123,7 @@
         />
       </view>
 
-      <!-- 进度条 -->
+      <!-- Q01：进度条右侧预留 48px+ 给 40px 圆形伙伴挂件，不再悬浮压住导航标题 -->
       <view v-if="questions.length > 0" class="progress-section">
         <view class="progress-bar">
           <view class="progress-fill" :style="{ width: progress + '%' }"></view>
@@ -132,18 +132,20 @@
         <text v-if="gameMode === 'exam' || gameMode === 'retry'" class="exam-submit" @tap="confirmSubmitExam">交卷</text>
         <!-- 连击改为进度行内的小标记：不再占一整条横栏，把首屏高度让给伙伴 -->
         <text v-if="!examStyle && combo >= 2" class="combo-pill">{{ combo }} 连击</text>
+        <view v-if="showCompanionDock" class="companion-dock">
+          <CompanionMascot ref="mascotRef" :mood="companionMood" :combo="combo" compact />
+        </view>
+      </view>
+
+      <!-- Q01：伙伴台词限制在题干上方独立一行（预留固定高度，出现/消失不推动题目） -->
+      <view v-if="showCompanionDock" class="companion-line-row" aria-hidden="true">
+        <text v-if="companionLineText" class="companion-line">{{ companionLineText }}</text>
       </view>
 
       <!-- 每日复习：今天额度与积压分开显示，做完今天即可，积压顺延 -->
       <view v-if="gameMode === 'review' && reviewCountsDaily" class="review-quota-hint">
         <text>今天 {{ reviewSessionLimit }} 题 · 积压 {{ reviewBacklog }}</text>
         <text class="review-quota-sub">做完今日额度即可，剩余自动顺延</text>
-      </view>
-
-      <!-- 伙伴：钉在导航栏右侧，答题后页面滚到解析也不掉出视线；台词从左侧浮出 -->
-      <view v-if="showCompanionDock" class="companion-dock">
-        <view v-if="companionLineText" class="companion-line">{{ companionLineText }}</view>
-        <CompanionMascot ref="mascotRef" :mood="companionMood" :combo="combo" />
       </view>
 
       <!-- 限时小卷倒计时：按首进时间折算，退出/切后台不暂停 -->
@@ -2789,7 +2791,8 @@ onUnload(() => {
   min-height: calc(100 * var(--vh1));
   background: $c-bg;
 }
-.game.has-result { padding-bottom: 150px; }
+/* X04：底部白色操作区含主次两按钮，预留高度 + 底部安全区 */
+.game.has-result { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
 
 .loading-section {
   display: flex; justify-content: center; align-items: center;
@@ -2804,24 +2807,23 @@ onUnload(() => {
 /* 进度条 */
 .progress-section {
   position: relative;
-  padding: $sp-16; background: $c-surface;
-  /* 答题页头像 64px 圆 + 8px 右边距，右侧 72px 让给挂件，进度条与计数不被压住 */
-  padding-right: 72px;
+  padding: 12px 56px 12px $sp-16; background: $c-surface;
+  /* Q01：40px 圆形伙伴挂件 + 8px 间距 + 8px 右留白 = 56px，进度条/计数不被压住 */
   display: flex; align-items: center; gap: $sp-12;
 }
-/* 伙伴坞：固定在导航条右侧（56×80 带内居中），滚动时不消失，全程穿透点击 */
+/* Q01：伙伴收进进度行右侧 40×40 圆形挂件，不再悬浮压住导航标题 */
 .companion-dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: calc(4px + env(safe-area-inset-top, 0px));
-  height: 88px;
-  padding-right: 8px;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   pointer-events: none;
-  z-index: 101;
+  z-index: 2;
 }
 .progress-bar {
   flex: 1; height: 8px; background: $c-gray-200;
@@ -2861,37 +2863,30 @@ onUnload(() => {
   font-size: $fs-14; font-weight: 600; color: $c-brand-ink;
 }
 
-/* 伙伴台词：挂在挂件左侧、与挂件同一行（导航带内），只临时盖住标题，不压题干和选项 */
+/* Q01：台词放在题干上方独立一行（预留 34px，不遮挡导航/进度/题干，也不推动题目） */
+.companion-line-row {
+  display: flex; align-items: center; justify-content: flex-end;
+  min-height: 34px; padding: 0 $sp-16; box-sizing: border-box;
+  pointer-events: none;
+}
 .companion-line {
-  position: absolute;
-  right: 72px;
-  top: 50%;
-  transform: translateY(-50%);
-  max-width: 230px;
-  padding: 6px 10px;
+  position: static;
+  max-width: min(100%, 320px);
+  padding: 5px 10px;
   background: rgba(24, 24, 30, 0.94);
   color: $c-white;
-  font-size: $fs-14;
+  font-size: 13px;
   line-height: 1.4;
   font-weight: 600;
-  border-radius: $r-8;
+  border-radius: $r-sm;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   pointer-events: none;
-  z-index: 7;
   animation: companion-line-in 200ms ease-out;
 }
-.companion-line::after {
-  content: '';
-  position: absolute;
-  right: -5px;
-  top: 50%;
-  margin-top: -5px;
-  border: 5px solid transparent;
-  border-left-color: rgba(24, 24, 30, 0.94);
-}
+.companion-line::after { display: none; }
 @keyframes companion-line-in {
-  from { opacity: 0; transform: translateY(-50%) scale(0.94); }
-  to { opacity: 1; transform: translateY(-50%) scale(1); }
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 /* 伙伴台词（答对/答错共用）：贴在反馈区上方，随视线走，不压选项和题干 */
 .companion-tip {
@@ -2979,16 +2974,21 @@ onUnload(() => {
 
 /* 选择题 */
 .options { display: flex; flex-direction: column; gap: $sp-12; }
+/* Q02：选项固定 60px 最小高度、12px 圆角与间距，答前答后同尺寸，不再缩高/缩字母圆 */
 .option-item {
-  display: flex; align-items: center; padding: $sp-16;
-  background: $c-surface; border-radius: $r-12;
+  display: flex; align-items: center; padding: 12px $sp-16;
+  min-height: 60px; box-sizing: border-box;
+  background: $c-surface; border-radius: $r-card;
   border: 1px solid $c-line;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .option-item.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
 .option-item.correct { border-color: $c-green; background: $c-green-soft; }
 .option-item.wrong { border-color: $c-red; background: $c-red-soft; }
-.option-item.dim { opacity: 0.6; }
+/* 未选中项只用浅底/灰字弱化，保持文字对比度与完整换行 */
+.option-item.dim { opacity: 1; background: $c-gray-50; border-color: #E9ECF2; }
+.option-item.dim .option-text { color: #596173; }
+.option-item.dim .option-label { background: #EEF0F4; color: #596173; }
 .option-label {
   width: 32px; height: 32px; background: $c-gray-100;
   border-radius: 50%; display: flex; align-items: center;
@@ -2998,7 +2998,7 @@ onUnload(() => {
 /* 深/浅两套主题下都取「文字级」深色/浅色填充，白/深字对比度均 ≥4.5:1 */
 .option-item.correct .option-label { background: $c-success-text; color: $c-surface; }
 .option-item.wrong .option-label { background: $c-error-text; color: $c-surface; }
-.option-text { flex: 1; font-size: $fs-16; color: $c-gray-900; }
+.option-text { flex: 1; font-size: 15px; line-height: 1.5; color: $c-gray-900; }
 .option-icon { margin-left: $sp-8; flex-shrink: 0; font-size: $fs-16; font-weight: bold; }
 .correct-icon { color: $c-success-text; }
 .wrong-icon { color: $c-error-text; }
@@ -3027,41 +3027,26 @@ onUnload(() => {
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* 答后压缩：只收配图与间距，选项仍保持 ≥44px 可点高度，避免误触与字挤 */
-.has-result .question-section { padding-bottom: 10px; }
-.has-result .question-content,
-.has-result .question-figure { margin-bottom: 14px; }
-/* 带图题答后收图：图仍可点开放大，但不再把解析顶到首屏之外 */
+/* Q02：答后不再压缩选项/字母圆/间距，只对带图题收图（图仍可点开放大），避免题目与按钮跳变 */
 .has-result .question-image { max-height: 132px; }
 .has-result .figure-hint { margin-top: 4px; }
-.has-result .options { gap: 8px; }
-.has-result .option-item { min-height: 44px; padding: 8px 12px; border-radius: 10px; }
-.has-result .option-label { width: 26px; height: 26px; margin-right: 10px; }
-.has-result .option-item.dim .option-text {
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.has-result .judge-section { gap: 8px; }
-.has-result .judge-option {
-  flex-direction: row; gap: 6px;
-  min-height: 44px; padding: 8px 12px;
-}
-.has-result .judge-icon { font-size: 20px; }
 
 /* 判断题 */
 .judge-section { display: flex; gap: $sp-16; }
+/* Q02：判断题卡同样固定高度/尺寸，答前答后不跳变 */
 .judge-option {
   position: relative;
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  gap: $sp-12; padding: $sp-32 $sp-16;
-  background: $c-surface; border-radius: $r-12;
-  border: 1px solid $c-line; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
+  gap: $sp-12; padding: 16px; min-height: 96px; box-sizing: border-box;
+  background: $c-surface; border-radius: $r-card;
+  border: 1px solid $c-line; font-size: 17px; font-weight: bold; color: $c-gray-900;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .judge-option.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
 .judge-option.correct { border-color: $c-green; background: $c-green-soft; color: var(--c-success-text); }
 .judge-option.wrong { border-color: $c-red; background: $c-red-soft; color: var(--c-error-text); }
-.judge-option.dim { opacity: 0.6; }
+.judge-option.dim { opacity: 1; background: $c-gray-50; border-color: #E9ECF2; color: #596173; }
 .judge-icon { font-size: 28px; }
 .judge-state { position: absolute; top: $sp-8; right: 10px; font-size: $fs-16; font-weight: bold; }
 .judge-state.correct { color: var(--c-success-text); }
@@ -3281,7 +3266,7 @@ onUnload(() => {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
   background: $c-surface;
   border-top: 1px solid $c-line;
-  padding: $sp-12 $sp-20 calc(12px + env(safe-area-inset-bottom));
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
   box-shadow: $shadow-1;
 }
 

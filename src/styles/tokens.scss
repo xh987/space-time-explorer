@@ -149,3 +149,11 @@ $c-green: var(--c-green);
 $c-green-soft: var(--c-green-soft);
 $c-red: var(--c-red);
 $c-red-soft: var(--c-red-soft);
+
+/* ===== v4 UI 审查 token（beta.14）：圆角 8–10 / 12 / 18 / 24 / 999 ===== */
+$r-sm: 10px;    // 小行内控件
+$r-card: 12px;  // 商品 / 任务小卡
+$r-lg: 18px;    // 内容大卡
+$r-sheet: 24px; // 底部弹层
+$border-token: 1px solid #E9ECF2;
+$shadow-token: 0 2px 8px rgba(31, 41, 55, 0.05);

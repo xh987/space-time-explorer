@@ -1,0 +1,5114 @@
+{
+ "430x932-dpr2": {
+  "consoleErrors": [
+   {
+    "step": "k05-fail-retry",
+    "text": "Failed to load resource: net::ERR_FAILED"
+   },
+   {
+    "step": "k05-fail-retry",
+    "text": "Failed to load resource: net::ERR_FAILED"
+   }
+  ],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "430x932-dpr2",
+    "step": "home",
+    "ok": true,
+    "ms": 2538,
+    "value": {
+     "doc": {
+      "sw": 430,
+      "inner": 430,
+      "sh": 982
+     },
+     "overflow": 0,
+     "taskTop": 452.5,
+     "collect": {
+      "x": 18.3,
+      "y": 239.5,
+      "w": 393.3,
+      "h": 64
+     },
+     "collectTitle": "16px",
+     "collectDesc": "12px",
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "fourStatusH": 15,
+     "allOpacity": null,
+     "entries": 2
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "companion+wardrobe",
+    "ok": true,
+    "ms": 8151,
+    "value": {
+     "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
+     "comp": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "hero": {
+       "x": 65,
+       "y": 161.8,
+       "w": 300,
+       "h": 300
+      },
+      "heroWrapHeight": "300px",
+      "heroOverlap": false,
+      "quick": {
+       "x": 18.3,
+       "y": 473.8,
+       "w": 393.3,
+       "h": 52
+      },
+      "quickCount": 3,
+      "vital": {
+       "x": 18.3,
+       "y": 583.3,
+       "w": 393.3,
+       "h": 93
+      },
+      "actions": [
+       {
+        "cls": "companion-action",
+        "rect": {
+         "x": 26.3,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(240, 243, 255)",
+        "titleColor": "rgb(30, 58, 138)",
+        "subColor": "rgb(89, 97, 115)",
+        "headOverflow": 0,
+        "linkText": null,
+        "linkVisible": false
+       },
+       {
+        "cls": "companion-action is-disabled",
+        "rect": {
+         "x": 221,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(242, 244, 248)",
+        "titleColor": "rgb(89, 97, 115)",
+        "subColor": "rgb(104, 111, 124)",
+        "headOverflow": 0,
+        "linkText": "去答题 ›",
+        "linkVisible": true
+       }
+      ],
+      "wardrobeTop": 920.8,
+      "tips": 0
+     },
+     "cardsMeta": {
+      "count": 34,
+      "cards": [
+       {
+        "state": "achievement",
+        "name": "全卡王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 3,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "图鉴王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 3,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "五科冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 3,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "coins",
+        "name": "青衿学士冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "经纬宽檐帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "明德贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "萌芽观察帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "元素贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "小纸船航海帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "探索放大镜",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       }
+      ],
+      "heads": [
+       {
+        "rect": {
+         "x": 31.3,
+         "y": -60.2,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 159.3
+       },
+       {
+        "rect": {
+         "x": 156.4,
+         "y": -60.2,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 159.3
+       },
+       {
+        "rect": {
+         "x": 281.5,
+         "y": -60.2,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 159.3
+       },
+       {
+        "rect": {
+         "x": 31.3,
+         "y": 174.3,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 393.9
+       },
+       {
+        "rect": {
+         "x": 156.4,
+         "y": 174.3,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 393.9
+       },
+       {
+        "rect": {
+         "x": 281.5,
+         "y": 174.3,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 393.9
+       }
+      ],
+      "artRatio": 1.22
+     },
+     "picked": {
+      "name": "青衿学士冠",
+      "action": "试穿"
+     },
+     "dock": {
+      "dock": {
+       "x": 19.3,
+       "y": 867,
+       "w": 391.3,
+       "h": 65,
+       "sw": 391,
+       "cw": 391
+      },
+      "title": "已选 1 件",
+      "total": "合计 200",
+      "sub": {
+       "text": "预览不保存，购买后自动穿上",
+       "sw": 210,
+       "cw": 210,
+       "overflow": 0
+      },
+      "btns": [
+       {
+        "text": "清空",
+        "rect": {
+         "x": 243.6,
+         "y": 878,
+         "w": 32,
+         "h": 44,
+         "sw": 32,
+         "cw": 32
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(89, 96, 116)",
+        "dataDisabled": null
+       },
+       {
+        "text": "购买并穿戴·200",
+        "rect": {
+         "x": 279.6,
+         "y": 878,
+         "w": 121,
+         "h": 44,
+         "sw": 121,
+         "cw": 121
+        },
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)",
+        "dataDisabled": "false"
+       }
+      ],
+      "stickyTitle": "试穿中 1 件",
+      "stickySub": "预览不保存，购买后自动穿上",
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "bottom": {
+      "scrollY": 3211,
+      "targetY": 3210.7,
+      "scrollHeight": 6575,
+      "lastCard": {
+       "top": 616.1,
+       "bottom": 842.7,
+       "h": 226.5
+      },
+      "lastAction": {
+       "top": 797.7,
+       "bottom": 835.7,
+       "h": 38
+      },
+      "dock": {
+       "top": 867,
+       "bottom": 932,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "lastCardAboveDock": true,
+      "gapAboveDock": 24.3,
+      "cardInViewport": true,
+      "viewport": 932,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "companion-disabled",
+    "ok": true,
+    "ms": 5134,
+    "value": {
+     "actions": [
+      {
+       "rect": {
+        "w": 182.7,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "喂饼干",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "金币不足 · 差 10",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      },
+      {
+       "rect": {
+        "w": 182.7,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "伙伴出游",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "先完成今日答题",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      }
+     ],
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "profile+shop",
+    "ok": true,
+    "ms": 8958,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 138
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 398,
+       "h": 95
+      },
+      "resourceCard": {
+       "x": 16,
+       "y": 229,
+       "w": 398,
+       "h": 48
+      },
+      "firstMenu": {
+       "x": 16,
+       "y": 289,
+       "w": 398,
+       "h": 457
+      },
+      "headerBlockBottom": 277,
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleOverlap": 16,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       }
+      ],
+      "redZero": false,
+      "menuIcon": {
+       "w": "24px",
+       "h": "24px",
+       "lh": "24px"
+      },
+      "menuText": "16px"
+     },
+     "shopPoor": {
+      "rows": [
+       {
+        "name": "星际旅人",
+        "h": 64,
+        "btnText": "80 金币",
+        "cls": "shop-btn",
+        "bg": "rgb(255, 246, 228)",
+        "border": "rgba(0, 0, 0, 0)",
+        "color": "rgb(180, 83, 9)",
+        "hBtn": 44,
+        "earn": null,
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "博学之士",
+        "h": 74,
+        "btnText": "金币不足·差20",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "知识王者",
+        "h": 74,
+        "btnText": "金币不足·差80",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       }
+      ],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "shopOwnedActive": {
+      "name": "星际旅人",
+      "text": "使用中",
+      "cls": "shop-btn is-owned is-active",
+      "bg": "rgb(236, 253, 245)",
+      "color": "rgb(4, 120, 87)",
+      "earn": false
+     },
+     "shopOwnedIdle": {
+      "name": "星际旅人",
+      "text": "佩戴",
+      "cls": "shop-btn is-owned",
+      "earn": false
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "collection+live3d",
+    "ok": true,
+    "ms": 10187,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "head": {
+       "x": 13.8,
+       "y": 57.8,
+       "w": 402.5,
+       "h": 121
+      },
+      "firstSection": {
+       "x": 13.8,
+       "y": 190.8,
+       "w": 402.5,
+       "h": 367.2
+      },
+      "firstCell": {
+       "x": 27.8,
+       "y": 263,
+       "w": 71.3,
+       "h": 113.3
+      },
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "imgs": 2,
+        "h": 113.3
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "imgs": 0,
+        "h": 113.3
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "imgs": 0,
+        "h": 113.3
+       }
+      ],
+      "hint": false,
+      "foot": false
+     },
+     "liveState": "ready",
+     "ownedDetail": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "card": {
+       "x": 84.3,
+       "y": 84,
+       "w": 261.4,
+       "h": 383
+      },
+      "intro": {
+       "x": 56.1,
+       "y": 487,
+       "w": 317.7,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "nameFont": "20px",
+      "serialFont": "11px",
+      "introFont": "15px",
+      "close": {
+       "x": 374,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "liveStatus": "3D · 可旋转",
+      "liveHint": "单指旋转 · 双指缩放",
+      "dpr": 2,
+      "canvas": {
+       "width": 284,
+       "height": 284,
+       "css": {
+        "w": 142.3,
+        "h": 142.3
+       }
+      },
+      "slotCss": {
+       "w": 142.3,
+       "h": 142.3
+      },
+      "bufferExpected": {
+       "w": 284,
+       "h": 284
+      },
+      "canvasFillsSlot": true
+     },
+     "gesture": {
+      "ran": true,
+      "touchAction": "none",
+      "cursor": "grab"
+     },
+     "lockedDetail": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "btns": [
+       {
+        "text": "兑换藏品",
+        "h": 48,
+        "radius": "14px",
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)"
+       }
+      ],
+      "links": [
+       "通用换专属 3:1",
+       "通用残片兑换"
+      ],
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false,
+      "hasCost": false,
+      "fragmentText": "已攒专属残片 2通用残片 5",
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "bg": "rgb(242, 244, 248)",
+      "color": "rgb(89, 97, 115)",
+      "opacity": "1",
+      "h": 48,
+      "radius": "14px"
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 129.5,
+       "y": 446.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "overlayZ": [
+       1000,
+       1400
+      ],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "confirmEnough": {
+      "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+      "label": "确认兑换",
+      "cls": "collection-detail-btn exchange-confirm",
+      "bg": "rgb(90, 103, 216)"
+     },
+     "qaExchangeSuccess": {
+      "label": "collection-exchange-success",
+      "found": true,
+      "text": "已兑换「彩陶罐」",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 143,
+       "y": 446.5,
+       "w": 144,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "overlayZ": [],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "afterExchange": {
+      "owned": true,
+      "exclusiveLeft": null,
+      "maskOpen": false
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "k05-fail-retry",
+    "ok": true,
+    "ms": 3064,
+    "value": {
+     "failState": "retry-chip",
+     "failInfo": {
+      "chip": "静态图 · 重试 3D",
+      "chipH": 28,
+      "staticImg": true,
+      "staticVisible": true,
+      "canvasHidden": null
+     },
+     "retryState": "ready"
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 11855,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 139.2,
+         "y": 446.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 123.5,
+         "y": 446.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 130,
+         "y": 446.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 123.5,
+        "y": 446.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 130,
+        "y": 446.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 139.2,
+        "y": 446.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "game+achievements",
+    "ok": true,
+    "ms": 10152,
+    "value": {
+     "before": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "navTitle": {
+       "x": 64,
+       "y": 10,
+       "w": 302,
+       "h": 24,
+       "right": 366,
+       "bottom": 34
+      },
+      "progress": {
+       "x": 0,
+       "y": 44,
+       "w": 430,
+       "h": 45,
+       "right": 430,
+       "bottom": 89
+      },
+      "dock": {
+       "x": 382,
+       "y": 46.5,
+       "w": 40,
+       "h": 40,
+       "right": 422,
+       "bottom": 86.5
+      },
+      "lineRow": {
+       "x": 0,
+       "y": 89,
+       "w": 430,
+       "h": 34,
+       "right": 430,
+       "bottom": 123
+      },
+      "options": [
+       {
+        "y": 241,
+        "h": 60,
+        "bottom": 301
+       },
+       {
+        "y": 313,
+        "h": 60,
+        "bottom": 373
+       },
+       {
+        "y": 385,
+        "h": 60,
+        "bottom": 445
+       },
+       {
+        "y": 457,
+        "h": 60,
+        "bottom": 517
+       }
+      ],
+      "optionsRelQ": [
+       118,
+       190,
+       262,
+       334
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "footerPad": null,
+      "gamePadBottom": "0px"
+     },
+     "after": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "options": [
+       {
+        "y": 241,
+        "h": 60,
+        "bottom": 301
+       },
+       {
+        "y": 313,
+        "h": 60,
+        "bottom": 373
+       },
+       {
+        "y": 385,
+        "h": 60,
+        "bottom": 445
+       },
+       {
+        "y": 457,
+        "h": 60,
+        "bottom": 517
+       }
+      ],
+      "optH": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "dimOpacity": "1",
+      "dimBg": "rgb(249, 250, 251)",
+      "result": {
+       "x": 0,
+       "y": 537,
+       "w": 430,
+       "h": 249.4,
+       "right": 430,
+       "bottom": 786.4
+      },
+      "footer": {
+       "x": 0,
+       "y": 807,
+       "w": 430,
+       "h": 125,
+       "right": 430,
+       "bottom": 932
+      },
+      "footerPad": "10px 20px",
+      "gamePadBottom": "140px",
+      "resultBottomVsFooter": -20.6
+     },
+     "ach": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "weeklyRadius": "12px",
+      "panelRadius": "18px",
+      "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+      "seriesRadius": "12px",
+      "tileRadius": null,
+      "fills": [
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "86%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "85%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "82%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "80%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "64%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "20%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "10%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "25%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "430x932-dpr3": {
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "430x932-dpr3",
+    "step": "home",
+    "ok": true,
+    "ms": 2548,
+    "value": {
+     "doc": {
+      "sw": 430,
+      "inner": 430,
+      "sh": 982
+     },
+     "overflow": 0,
+     "taskTop": 452.5,
+     "collect": {
+      "x": 18.3,
+      "y": 239.5,
+      "w": 393.3,
+      "h": 64
+     },
+     "collectTitle": "16px",
+     "collectDesc": "12px",
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "fourStatusH": 15,
+     "allOpacity": null,
+     "entries": 2
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "companion+wardrobe",
+    "ok": true,
+    "ms": 7902,
+    "value": {
+     "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
+     "comp": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "hero": {
+       "x": 65,
+       "y": 161.8,
+       "w": 300,
+       "h": 300
+      },
+      "heroWrapHeight": "300px",
+      "heroOverlap": false,
+      "quick": {
+       "x": 18.3,
+       "y": 473.8,
+       "w": 393.3,
+       "h": 52
+      },
+      "quickCount": 3,
+      "vital": {
+       "x": 18.3,
+       "y": 583.3,
+       "w": 393.3,
+       "h": 93
+      },
+      "actions": [
+       {
+        "cls": "companion-action",
+        "rect": {
+         "x": 26.3,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(240, 243, 255)",
+        "titleColor": "rgb(30, 58, 138)",
+        "subColor": "rgb(89, 97, 115)",
+        "headOverflow": 0,
+        "linkText": null,
+        "linkVisible": false
+       },
+       {
+        "cls": "companion-action is-disabled",
+        "rect": {
+         "x": 221,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(242, 244, 248)",
+        "titleColor": "rgb(89, 97, 115)",
+        "subColor": "rgb(104, 111, 124)",
+        "headOverflow": 0,
+        "linkText": "去答题 ›",
+        "linkVisible": true
+       }
+      ],
+      "wardrobeTop": 920.8,
+      "tips": 0
+     },
+     "cardsMeta": {
+      "count": 34,
+      "cards": [
+       {
+        "state": "achievement",
+        "name": "全卡王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 3,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "图鉴王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 3,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "五科冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 3,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "coins",
+        "name": "青衿学士冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "经纬宽檐帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "明德贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "萌芽观察帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "元素贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "小纸船航海帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "探索放大镜",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       }
+      ],
+      "heads": [
+       {
+        "rect": {
+         "x": 31.3,
+         "y": -60.2,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 159.3
+       },
+       {
+        "rect": {
+         "x": 156.4,
+         "y": -60.2,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 159.3
+       },
+       {
+        "rect": {
+         "x": 281.5,
+         "y": -60.2,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 159.3
+       },
+       {
+        "rect": {
+         "x": 31.3,
+         "y": 174.3,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 393.9
+       },
+       {
+        "rect": {
+         "x": 156.4,
+         "y": 174.3,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 393.9
+       },
+       {
+        "rect": {
+         "x": 281.5,
+         "y": 174.3,
+         "w": 117.1,
+         "h": 226.5
+        },
+        "actionBottom": 393.9
+       }
+      ],
+      "artRatio": 1.22
+     },
+     "picked": {
+      "name": "青衿学士冠",
+      "action": "试穿"
+     },
+     "dock": {
+      "dock": {
+       "x": 19.3,
+       "y": 867,
+       "w": 391.3,
+       "h": 65,
+       "sw": 391,
+       "cw": 391
+      },
+      "title": "已选 1 件",
+      "total": "合计 200",
+      "sub": {
+       "text": "预览不保存，购买后自动穿上",
+       "sw": 210,
+       "cw": 210,
+       "overflow": 0
+      },
+      "btns": [
+       {
+        "text": "清空",
+        "rect": {
+         "x": 243.6,
+         "y": 878,
+         "w": 32,
+         "h": 44,
+         "sw": 32,
+         "cw": 32
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(89, 96, 116)",
+        "dataDisabled": null
+       },
+       {
+        "text": "购买并穿戴·200",
+        "rect": {
+         "x": 279.6,
+         "y": 878,
+         "w": 121,
+         "h": 44,
+         "sw": 121,
+         "cw": 121
+        },
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)",
+        "dataDisabled": "false"
+       }
+      ],
+      "stickyTitle": "试穿中 1 件",
+      "stickySub": "预览不保存，购买后自动穿上",
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "bottom": {
+      "scrollY": 3211,
+      "targetY": 3210.7,
+      "scrollHeight": 6575,
+      "lastCard": {
+       "top": 616.1,
+       "bottom": 842.7,
+       "h": 226.5
+      },
+      "lastAction": {
+       "top": 797.7,
+       "bottom": 835.7,
+       "h": 38
+      },
+      "dock": {
+       "top": 867,
+       "bottom": 932,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "lastCardAboveDock": true,
+      "gapAboveDock": 24.3,
+      "cardInViewport": true,
+      "viewport": 932,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "companion-disabled",
+    "ok": true,
+    "ms": 5193,
+    "value": {
+     "actions": [
+      {
+       "rect": {
+        "w": 182.7,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "喂饼干",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "金币不足 · 差 10",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      },
+      {
+       "rect": {
+        "w": 182.7,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "伙伴出游",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "先完成今日答题",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      }
+     ],
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "profile+shop",
+    "ok": true,
+    "ms": 8856,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 138
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 398,
+       "h": 95
+      },
+      "resourceCard": {
+       "x": 16,
+       "y": 229,
+       "w": 398,
+       "h": 48
+      },
+      "firstMenu": {
+       "x": 16,
+       "y": 289,
+       "w": 398,
+       "h": 457
+      },
+      "headerBlockBottom": 277,
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleOverlap": 16,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       }
+      ],
+      "redZero": false,
+      "menuIcon": {
+       "w": "24px",
+       "h": "24px",
+       "lh": "24px"
+      },
+      "menuText": "16px"
+     },
+     "shopPoor": {
+      "rows": [
+       {
+        "name": "星际旅人",
+        "h": 64,
+        "btnText": "80 金币",
+        "cls": "shop-btn",
+        "bg": "rgb(255, 246, 228)",
+        "border": "rgba(0, 0, 0, 0)",
+        "color": "rgb(180, 83, 9)",
+        "hBtn": 44,
+        "earn": null,
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "博学之士",
+        "h": 74,
+        "btnText": "金币不足·差20",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "知识王者",
+        "h": 74,
+        "btnText": "金币不足·差80",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       }
+      ],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "shopOwnedActive": {
+      "name": "星际旅人",
+      "text": "使用中",
+      "cls": "shop-btn is-owned is-active",
+      "bg": "rgb(236, 253, 245)",
+      "color": "rgb(4, 120, 87)",
+      "earn": false
+     },
+     "shopOwnedIdle": {
+      "name": "星际旅人",
+      "text": "佩戴",
+      "cls": "shop-btn is-owned",
+      "earn": false
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "collection+live3d",
+    "ok": true,
+    "ms": 10249,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "head": {
+       "x": 13.8,
+       "y": 57.8,
+       "w": 402.5,
+       "h": 121
+      },
+      "firstSection": {
+       "x": 13.8,
+       "y": 190.8,
+       "w": 402.5,
+       "h": 367.2
+      },
+      "firstCell": {
+       "x": 27.8,
+       "y": 263,
+       "w": 71.3,
+       "h": 113.3
+      },
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "imgs": 2,
+        "h": 113.3
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "imgs": 0,
+        "h": 113.3
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "imgs": 0,
+        "h": 113.3
+       }
+      ],
+      "hint": false,
+      "foot": false
+     },
+     "liveState": "ready",
+     "ownedDetail": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "card": {
+       "x": 84.3,
+       "y": 84,
+       "w": 261.4,
+       "h": 383
+      },
+      "intro": {
+       "x": 56.1,
+       "y": 487,
+       "w": 317.7,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "nameFont": "20px",
+      "serialFont": "11px",
+      "introFont": "15px",
+      "close": {
+       "x": 374,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "liveStatus": "3D · 可旋转",
+      "liveHint": "单指旋转 · 双指缩放",
+      "dpr": 3,
+      "canvas": {
+       "width": 426,
+       "height": 426,
+       "css": {
+        "w": 142.3,
+        "h": 142.3
+       }
+      },
+      "slotCss": {
+       "w": 142.3,
+       "h": 142.3
+      },
+      "bufferExpected": {
+       "w": 426,
+       "h": 426
+      },
+      "canvasFillsSlot": true
+     },
+     "gesture": {
+      "ran": true,
+      "touchAction": "none",
+      "cursor": "grab"
+     },
+     "lockedDetail": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "btns": [
+       {
+        "text": "兑换藏品",
+        "h": 48,
+        "radius": "14px",
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)"
+       }
+      ],
+      "links": [
+       "通用换专属 3:1",
+       "通用残片兑换"
+      ],
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false,
+      "hasCost": false,
+      "fragmentText": "已攒专属残片 2通用残片 5",
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "bg": "rgb(242, 244, 248)",
+      "color": "rgb(89, 97, 115)",
+      "opacity": "1",
+      "h": 48,
+      "radius": "14px"
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 129.5,
+       "y": 446.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "overlayZ": [
+       1000,
+       1400
+      ],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "confirmEnough": {
+      "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+      "label": "确认兑换",
+      "cls": "collection-detail-btn exchange-confirm",
+      "bg": "rgb(90, 103, 216)"
+     },
+     "qaExchangeSuccess": {
+      "label": "collection-exchange-success",
+      "found": true,
+      "text": "已兑换「彩陶罐」",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 143,
+       "y": 446.5,
+       "w": 144,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "overlayZ": [],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "afterExchange": {
+      "owned": true,
+      "exclusiveLeft": null,
+      "maskOpen": false
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 11526,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 139.2,
+         "y": 446.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 123.5,
+         "y": 446.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 130,
+         "y": 446.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 123.5,
+        "y": 446.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 130,
+        "y": 446.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 139.2,
+        "y": 446.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "game+achievements",
+    "ok": true,
+    "ms": 8470,
+    "value": {
+     "before": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "navTitle": {
+       "x": 64,
+       "y": 10,
+       "w": 302,
+       "h": 24,
+       "right": 366,
+       "bottom": 34
+      },
+      "progress": {
+       "x": 0,
+       "y": 44,
+       "w": 430,
+       "h": 45,
+       "right": 430,
+       "bottom": 89
+      },
+      "dock": {
+       "x": 382,
+       "y": 46.5,
+       "w": 40,
+       "h": 40,
+       "right": 422,
+       "bottom": 86.5
+      },
+      "lineRow": {
+       "x": 0,
+       "y": 89,
+       "w": 430,
+       "h": 34,
+       "right": 430,
+       "bottom": 123
+      },
+      "options": [
+       {
+        "y": 273,
+        "h": 60,
+        "bottom": 333
+       },
+       {
+        "y": 345,
+        "h": 60,
+        "bottom": 405
+       },
+       {
+        "y": 417,
+        "h": 60,
+        "bottom": 477
+       },
+       {
+        "y": 489,
+        "h": 60,
+        "bottom": 549
+       }
+      ],
+      "optionsRelQ": [
+       150,
+       222,
+       294,
+       366
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "footerPad": null,
+      "gamePadBottom": "0px"
+     },
+     "after": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "options": [
+       {
+        "y": 252,
+        "h": 60,
+        "bottom": 312
+       },
+       {
+        "y": 324,
+        "h": 60,
+        "bottom": 384
+       },
+       {
+        "y": 396,
+        "h": 60,
+        "bottom": 456
+       },
+       {
+        "y": 468,
+        "h": 60,
+        "bottom": 528
+       }
+      ],
+      "optH": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "dimOpacity": "1",
+      "dimBg": "rgb(249, 250, 251)",
+      "result": {
+       "x": 0,
+       "y": 548,
+       "w": 430,
+       "h": 275,
+       "right": 430,
+       "bottom": 823
+      },
+      "footer": {
+       "x": 0,
+       "y": 807,
+       "w": 430,
+       "h": 125,
+       "right": 430,
+       "bottom": 932
+      },
+      "footerPad": "10px 20px",
+      "gamePadBottom": "140px",
+      "resultBottomVsFooter": 16
+     },
+     "ach": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "weeklyRadius": "12px",
+      "panelRadius": "18px",
+      "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+      "seriesRadius": "12px",
+      "tileRadius": null,
+      "fills": [
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "86%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "85%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "82%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "80%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "64%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "20%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "10%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "25%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "375x812-dpr2": {
+  "consoleErrors": [
+   {
+    "step": "k05-fail-retry",
+    "text": "Failed to load resource: net::ERR_FAILED"
+   },
+   {
+    "step": "k05-fail-retry",
+    "text": "Failed to load resource: net::ERR_FAILED"
+   }
+  ],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "375x812-dpr2",
+    "step": "home",
+    "ok": true,
+    "ms": 2464,
+    "value": {
+     "doc": {
+      "sw": 375,
+      "inner": 375,
+      "sh": 862
+     },
+     "overflow": 0,
+     "taskTop": 427,
+     "collect": {
+      "x": 16,
+      "y": 233,
+      "w": 343,
+      "h": 64
+     },
+     "collectTitle": "16px",
+     "collectDesc": "12px",
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "fourStatusH": 15,
+     "allOpacity": null,
+     "entries": 2
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "companion+wardrobe",
+    "ok": true,
+    "ms": 7808,
+    "value": {
+     "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
+     "comp": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "hero": {
+       "x": 37.5,
+       "y": 160,
+       "w": 300,
+       "h": 300
+      },
+      "heroWrapHeight": "300px",
+      "heroOverlap": false,
+      "quick": {
+       "x": 16,
+       "y": 472,
+       "w": 343,
+       "h": 52
+      },
+      "quickCount": 3,
+      "vital": {
+       "x": 16,
+       "y": 581.5,
+       "w": 343,
+       "h": 93
+      },
+      "actions": [
+       {
+        "cls": "companion-action",
+        "rect": {
+         "x": 24,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(240, 243, 255)",
+        "titleColor": "rgb(30, 58, 138)",
+        "subColor": "rgb(89, 97, 115)",
+        "headOverflow": 0,
+        "linkText": null,
+        "linkVisible": false
+       },
+       {
+        "cls": "companion-action is-disabled",
+        "rect": {
+         "x": 193.5,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(242, 244, 248)",
+        "titleColor": "rgb(89, 97, 115)",
+        "subColor": "rgb(104, 111, 124)",
+        "headOverflow": 0,
+        "linkText": "去答题 ›",
+        "linkVisible": true
+       }
+      ],
+      "wardrobeTop": 915.5,
+      "tips": 0
+     },
+     "cardsMeta": {
+      "count": 34,
+      "cards": [
+       {
+        "state": "achievement",
+        "name": "全卡王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 20,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "图鉴王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 20,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "五科冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 20,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "coins",
+        "name": "青衿学士冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "经纬宽檐帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "明德贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "萌芽观察帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "元素贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "小纸船航海帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "探索放大镜",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       }
+      ],
+      "heads": [
+       {
+        "rect": {
+         "x": 29,
+         "y": -120.5,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 85.3
+       },
+       {
+        "rect": {
+         "x": 137.3,
+         "y": -120.5,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 85.3
+       },
+       {
+        "rect": {
+         "x": 245.7,
+         "y": -120.5,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 85.3
+       },
+       {
+        "rect": {
+         "x": 29,
+         "y": 100.3,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 306.1
+       },
+       {
+        "rect": {
+         "x": 137.3,
+         "y": 100.3,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 306.1
+       },
+       {
+        "rect": {
+         "x": 245.7,
+         "y": 100.3,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 306.1
+       }
+      ],
+      "artRatio": 1.22
+     },
+     "picked": {
+      "name": "青衿学士冠",
+      "action": "试穿"
+     },
+     "dock": {
+      "dock": {
+       "x": 17,
+       "y": 747,
+       "w": 341,
+       "h": 65,
+       "sw": 341,
+       "cw": 341
+      },
+      "title": "已选 1 件",
+      "total": "合计 200",
+      "sub": {
+       "text": "预览不保存，购买后自动穿上",
+       "sw": 160,
+       "cw": 160,
+       "overflow": 0
+      },
+      "btns": [
+       {
+        "text": "清空",
+        "rect": {
+         "x": 191,
+         "y": 758,
+         "w": 32,
+         "h": 44,
+         "sw": 32,
+         "cw": 32
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(89, 96, 116)",
+        "dataDisabled": null
+       },
+       {
+        "text": "购买并穿戴·200",
+        "rect": {
+         "x": 227,
+         "y": 758,
+         "w": 121,
+         "h": 44,
+         "sw": 121,
+         "cw": 121
+        },
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)",
+        "dataDisabled": "false"
+       }
+      ],
+      "stickyTitle": "试穿中 1 件",
+      "stickySub": "预览不保存，购买后自动穿上",
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "bottom": {
+      "scrollY": 3160,
+      "targetY": 3160.4,
+      "scrollHeight": 6179,
+      "lastCard": {
+       "top": 510.6,
+       "bottom": 723.4,
+       "h": 212.8
+      },
+      "lastAction": {
+       "top": 678.4,
+       "bottom": 716.4,
+       "h": 38
+      },
+      "dock": {
+       "top": 747,
+       "bottom": 812,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "lastCardAboveDock": true,
+      "gapAboveDock": 23.6,
+      "cardInViewport": true,
+      "viewport": 812,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "companion-disabled",
+    "ok": true,
+    "ms": 5117,
+    "value": {
+     "actions": [
+      {
+       "rect": {
+        "w": 157.5,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "喂饼干",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "金币不足 · 差 10",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      },
+      {
+       "rect": {
+        "w": 157.5,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "伙伴出游",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "先完成今日答题",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      }
+     ],
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "profile+shop",
+    "ok": true,
+    "ms": 8813,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 138
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 343,
+       "h": 95
+      },
+      "resourceCard": {
+       "x": 16,
+       "y": 229,
+       "w": 343,
+       "h": 48
+      },
+      "firstMenu": {
+       "x": 16,
+       "y": 289,
+       "w": 343,
+       "h": 457
+      },
+      "headerBlockBottom": 277,
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleOverlap": 16,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       }
+      ],
+      "redZero": false,
+      "menuIcon": {
+       "w": "24px",
+       "h": "24px",
+       "lh": "24px"
+      },
+      "menuText": "16px"
+     },
+     "shopPoor": {
+      "rows": [
+       {
+        "name": "星际旅人",
+        "h": 64,
+        "btnText": "80 金币",
+        "cls": "shop-btn",
+        "bg": "rgb(255, 246, 228)",
+        "border": "rgba(0, 0, 0, 0)",
+        "color": "rgb(180, 83, 9)",
+        "hBtn": 44,
+        "earn": null,
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "博学之士",
+        "h": 74,
+        "btnText": "金币不足·差20",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "知识王者",
+        "h": 74,
+        "btnText": "金币不足·差80",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       }
+      ],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "shopOwnedActive": {
+      "name": "星际旅人",
+      "text": "使用中",
+      "cls": "shop-btn is-owned is-active",
+      "bg": "rgb(236, 253, 245)",
+      "color": "rgb(4, 120, 87)",
+      "earn": false
+     },
+     "shopOwnedIdle": {
+      "name": "星际旅人",
+      "text": "佩戴",
+      "cls": "shop-btn is-owned",
+      "earn": false
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "collection+live3d",
+    "ok": true,
+    "ms": 10230,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "head": {
+       "x": 12,
+       "y": 56,
+       "w": 351,
+       "h": 121
+      },
+      "firstSection": {
+       "x": 12,
+       "y": 189,
+       "w": 351,
+       "h": 344.6
+      },
+      "firstCell": {
+       "x": 26,
+       "y": 260.1,
+       "w": 62.2,
+       "h": 103
+      },
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "imgs": 2,
+        "h": 103
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "imgs": 0,
+        "h": 103
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "imgs": 0,
+        "h": 103
+       }
+      ],
+      "hint": false,
+      "foot": false
+     },
+     "liveState": "ready",
+     "ownedDetail": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "card": {
+       "x": 73.5,
+       "y": 84,
+       "w": 228,
+       "h": 334
+      },
+      "intro": {
+       "x": 50.5,
+       "y": 438,
+       "w": 274,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "nameFont": "20px",
+      "serialFont": "11px",
+      "introFont": "15px",
+      "close": {
+       "x": 319,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "liveStatus": "3D · 可旋转",
+      "liveHint": "单指旋转 · 双指缩放",
+      "dpr": 2,
+      "canvas": {
+       "width": 248,
+       "height": 248,
+       "css": {
+        "w": 124.1,
+        "h": 124.1
+       }
+      },
+      "slotCss": {
+       "w": 124.1,
+       "h": 124.1
+      },
+      "bufferExpected": {
+       "w": 248,
+       "h": 248
+      },
+      "canvasFillsSlot": true
+     },
+     "gesture": {
+      "ran": true,
+      "touchAction": "none",
+      "cursor": "grab"
+     },
+     "lockedDetail": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "btns": [
+       {
+        "text": "兑换藏品",
+        "h": 48,
+        "radius": "14px",
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)"
+       }
+      ],
+      "links": [
+       "通用换专属 3:1",
+       "通用残片兑换"
+      ],
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false,
+      "hasCost": false,
+      "fragmentText": "已攒专属残片 2通用残片 5",
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "bg": "rgb(242, 244, 248)",
+      "color": "rgb(89, 97, 115)",
+      "opacity": "1",
+      "h": 48,
+      "radius": "14px"
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 102,
+       "y": 386.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "overlayZ": [
+       1000,
+       1400
+      ],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "confirmEnough": {
+      "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+      "label": "确认兑换",
+      "cls": "collection-detail-btn exchange-confirm",
+      "bg": "rgb(90, 103, 216)"
+     },
+     "qaExchangeSuccess": {
+      "label": "collection-exchange-success",
+      "found": true,
+      "text": "已兑换「彩陶罐」",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 115.5,
+       "y": 386.5,
+       "w": 144,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "overlayZ": [],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "afterExchange": {
+      "owned": true,
+      "exclusiveLeft": null,
+      "maskOpen": false
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "k05-fail-retry",
+    "ok": true,
+    "ms": 3020,
+    "value": {
+     "failState": "retry-chip",
+     "failInfo": {
+      "chip": "静态图 · 重试 3D",
+      "chipH": 28,
+      "staticImg": true,
+      "staticVisible": true,
+      "canvasHidden": null
+     },
+     "retryState": "ready"
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 11828,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 111.7,
+         "y": 386.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 96,
+         "y": 386.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 102.5,
+         "y": 386.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 96,
+        "y": 386.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 102.5,
+        "y": 386.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 111.7,
+        "y": 386.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "game+achievements",
+    "ok": true,
+    "ms": 8581,
+    "value": {
+     "before": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "navTitle": {
+       "x": 64,
+       "y": 10,
+       "w": 247,
+       "h": 24,
+       "right": 311,
+       "bottom": 34
+      },
+      "progress": {
+       "x": 0,
+       "y": 44,
+       "w": 375,
+       "h": 45,
+       "right": 375,
+       "bottom": 89
+      },
+      "dock": {
+       "x": 327,
+       "y": 46.5,
+       "w": 40,
+       "h": 40,
+       "right": 367,
+       "bottom": 86.5
+      },
+      "lineRow": {
+       "x": 0,
+       "y": 89,
+       "w": 375,
+       "h": 34,
+       "right": 375,
+       "bottom": 123
+      },
+      "options": [
+       {
+        "y": 241,
+        "h": 60,
+        "bottom": 301
+       },
+       {
+        "y": 313,
+        "h": 60,
+        "bottom": 373
+       },
+       {
+        "y": 385,
+        "h": 60,
+        "bottom": 445
+       },
+       {
+        "y": 457,
+        "h": 60,
+        "bottom": 517
+       }
+      ],
+      "optionsRelQ": [
+       118,
+       190,
+       262,
+       334
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "footerPad": null,
+      "gamePadBottom": "0px"
+     },
+     "after": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "options": [
+       {
+        "y": 106,
+        "h": 60,
+        "bottom": 166
+       },
+       {
+        "y": 178,
+        "h": 60,
+        "bottom": 238
+       },
+       {
+        "y": 250,
+        "h": 60,
+        "bottom": 310
+       },
+       {
+        "y": 322,
+        "h": 60,
+        "bottom": 382
+       }
+      ],
+      "optH": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "dimOpacity": "1",
+      "dimBg": "rgb(249, 250, 251)",
+      "result": {
+       "x": 0,
+       "y": 402,
+       "w": 375,
+       "h": 300.6,
+       "right": 375,
+       "bottom": 702.6
+      },
+      "footer": {
+       "x": 0,
+       "y": 687,
+       "w": 375,
+       "h": 125,
+       "right": 375,
+       "bottom": 812
+      },
+      "footerPad": "10px 20px",
+      "gamePadBottom": "140px",
+      "resultBottomVsFooter": 15.6
+     },
+     "ach": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "weeklyRadius": "12px",
+      "panelRadius": "18px",
+      "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+      "seriesRadius": "12px",
+      "tileRadius": null,
+      "fills": [
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "86%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "85%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "82%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "80%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "64%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "20%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "10%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "25%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "375x812-dpr3": {
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "375x812-dpr3",
+    "step": "home",
+    "ok": true,
+    "ms": 2519,
+    "value": {
+     "doc": {
+      "sw": 375,
+      "inner": 375,
+      "sh": 862
+     },
+     "overflow": 0,
+     "taskTop": 427,
+     "collect": {
+      "x": 16,
+      "y": 233,
+      "w": 343,
+      "h": 64
+     },
+     "collectTitle": "16px",
+     "collectDesc": "12px",
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "fourStatusH": 15,
+     "allOpacity": null,
+     "entries": 2
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "companion+wardrobe",
+    "ok": true,
+    "ms": 7857,
+    "value": {
+     "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
+     "comp": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "hero": {
+       "x": 37.5,
+       "y": 160,
+       "w": 300,
+       "h": 300
+      },
+      "heroWrapHeight": "300px",
+      "heroOverlap": false,
+      "quick": {
+       "x": 16,
+       "y": 472,
+       "w": 343,
+       "h": 52
+      },
+      "quickCount": 3,
+      "vital": {
+       "x": 16,
+       "y": 581.5,
+       "w": 343,
+       "h": 93
+      },
+      "actions": [
+       {
+        "cls": "companion-action",
+        "rect": {
+         "x": 24,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(240, 243, 255)",
+        "titleColor": "rgb(30, 58, 138)",
+        "subColor": "rgb(89, 97, 115)",
+        "headOverflow": 0,
+        "linkText": null,
+        "linkVisible": false
+       },
+       {
+        "cls": "companion-action is-disabled",
+        "rect": {
+         "x": 193.5,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1",
+        "bg": "rgb(242, 244, 248)",
+        "titleColor": "rgb(89, 97, 115)",
+        "subColor": "rgb(104, 111, 124)",
+        "headOverflow": 0,
+        "linkText": "去答题 ›",
+        "linkVisible": true
+       }
+      ],
+      "wardrobeTop": 915.5,
+      "tips": 0
+     },
+     "cardsMeta": {
+      "count": 34,
+      "cards": [
+       {
+        "state": "achievement",
+        "name": "全卡王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 20,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "图鉴王冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 20,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "achievement",
+        "name": "五科冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 20,
+        "actionH": 38,
+        "actionText": "成就预览"
+       },
+       {
+        "state": "coins",
+        "name": "青衿学士冠",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "经纬宽檐帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "明德贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "萌芽观察帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "元素贝雷帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "小纸船航海帽",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       },
+       {
+        "state": "coins",
+        "name": "探索放大镜",
+        "nameFont": "14px",
+        "nameLh": "20px",
+        "nameH": 40,
+        "subFont": "11px",
+        "subOverflow": 0,
+        "actionH": 38,
+        "actionText": "试穿"
+       }
+      ],
+      "heads": [
+       {
+        "rect": {
+         "x": 29,
+         "y": -120.5,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 85.3
+       },
+       {
+        "rect": {
+         "x": 137.3,
+         "y": -120.5,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 85.3
+       },
+       {
+        "rect": {
+         "x": 245.7,
+         "y": -120.5,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 85.3
+       },
+       {
+        "rect": {
+         "x": 29,
+         "y": 100.3,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 306.1
+       },
+       {
+        "rect": {
+         "x": 137.3,
+         "y": 100.3,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 306.1
+       },
+       {
+        "rect": {
+         "x": 245.7,
+         "y": 100.3,
+         "w": 100.3,
+         "h": 212.8
+        },
+        "actionBottom": 306.1
+       }
+      ],
+      "artRatio": 1.22
+     },
+     "picked": {
+      "name": "青衿学士冠",
+      "action": "试穿"
+     },
+     "dock": {
+      "dock": {
+       "x": 17,
+       "y": 747,
+       "w": 341,
+       "h": 65,
+       "sw": 341,
+       "cw": 341
+      },
+      "title": "已选 1 件",
+      "total": "合计 200",
+      "sub": {
+       "text": "预览不保存，购买后自动穿上",
+       "sw": 160,
+       "cw": 160,
+       "overflow": 0
+      },
+      "btns": [
+       {
+        "text": "清空",
+        "rect": {
+         "x": 191,
+         "y": 758,
+         "w": 32,
+         "h": 44,
+         "sw": 32,
+         "cw": 32
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(89, 96, 116)",
+        "dataDisabled": null
+       },
+       {
+        "text": "购买并穿戴·200",
+        "rect": {
+         "x": 227,
+         "y": 758,
+         "w": 121,
+         "h": 44,
+         "sw": 121,
+         "cw": 121
+        },
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)",
+        "dataDisabled": "false"
+       }
+      ],
+      "stickyTitle": "试穿中 1 件",
+      "stickySub": "预览不保存，购买后自动穿上",
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "bottom": {
+      "scrollY": 3160,
+      "targetY": 3160.4,
+      "scrollHeight": 6179,
+      "lastCard": {
+       "top": 510.6,
+       "bottom": 723.4,
+       "h": 212.8
+      },
+      "lastAction": {
+       "top": 678.4,
+       "bottom": 716.4,
+       "h": 38
+      },
+      "dock": {
+       "top": 747,
+       "bottom": 812,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "lastCardAboveDock": true,
+      "gapAboveDock": 23.6,
+      "cardInViewport": true,
+      "viewport": 812,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "companion-disabled",
+    "ok": true,
+    "ms": 5128,
+    "value": {
+     "actions": [
+      {
+       "rect": {
+        "w": 157.5,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "喂饼干",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "金币不足 · 差 10",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      },
+      {
+       "rect": {
+        "w": 157.5,
+        "h": 87
+       },
+       "opacity": "1",
+       "bg": "rgb(242, 244, 248)",
+       "border": "rgb(226, 230, 239)",
+       "title": {
+        "text": "伙伴出游",
+        "color": "rgb(89, 97, 115)",
+        "font": "15px"
+       },
+       "sub": {
+        "text": "先完成今日答题",
+        "color": "rgb(104, 111, 124)",
+        "font": "13px"
+       },
+       "icon": {
+        "opacity": "0.5",
+        "filter": "grayscale(0.35)"
+       },
+       "link": {
+        "text": "去答题 ›",
+        "visible": true,
+        "color": "rgb(30, 58, 138)"
+       },
+       "headOverflow": 0
+      }
+     ],
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "profile+shop",
+    "ok": true,
+    "ms": 8978,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 138
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 343,
+       "h": 95
+      },
+      "resourceCard": {
+       "x": 16,
+       "y": 229,
+       "w": 343,
+       "h": 48
+      },
+      "firstMenu": {
+       "x": 16,
+       "y": 289,
+       "w": 343,
+       "h": 457
+      },
+      "headerBlockBottom": 277,
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleOverlap": 16,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)"
+       }
+      ],
+      "redZero": false,
+      "menuIcon": {
+       "w": "24px",
+       "h": "24px",
+       "lh": "24px"
+      },
+      "menuText": "16px"
+     },
+     "shopPoor": {
+      "rows": [
+       {
+        "name": "星际旅人",
+        "h": 64,
+        "btnText": "80 金币",
+        "cls": "shop-btn",
+        "bg": "rgb(255, 246, 228)",
+        "border": "rgba(0, 0, 0, 0)",
+        "color": "rgb(180, 83, 9)",
+        "hBtn": 44,
+        "earn": null,
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "博学之士",
+        "h": 74,
+        "btnText": "金币不足·差20",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       },
+       {
+        "name": "知识王者",
+        "h": 74,
+        "btnText": "金币不足·差80",
+        "cls": "shop-btn is-poor",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(216, 220, 229)",
+        "color": "rgb(89, 97, 115)",
+        "hBtn": 44,
+        "earn": {
+         "text": "去赚金币 ›",
+         "color": "rgb(30, 58, 138)",
+         "font": "12px"
+        },
+        "oldPrice": false,
+        "oldOwned": false
+       }
+      ],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "shopOwnedActive": {
+      "name": "星际旅人",
+      "text": "使用中",
+      "cls": "shop-btn is-owned is-active",
+      "bg": "rgb(236, 253, 245)",
+      "color": "rgb(4, 120, 87)",
+      "earn": false
+     },
+     "shopOwnedIdle": {
+      "name": "星际旅人",
+      "text": "佩戴",
+      "cls": "shop-btn is-owned",
+      "earn": false
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "collection+live3d",
+    "ok": true,
+    "ms": 10083,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "head": {
+       "x": 12,
+       "y": 56,
+       "w": 351,
+       "h": 121
+      },
+      "firstSection": {
+       "x": 12,
+       "y": 189,
+       "w": 351,
+       "h": 344.6
+      },
+      "firstCell": {
+       "x": 26,
+       "y": 260.1,
+       "w": 62.2,
+       "h": 103
+      },
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "imgs": 2,
+        "h": 103
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "imgs": 0,
+        "h": 103
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "imgs": 0,
+        "h": 103
+       }
+      ],
+      "hint": false,
+      "foot": false
+     },
+     "liveState": "ready",
+     "ownedDetail": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "card": {
+       "x": 73.5,
+       "y": 84,
+       "w": 228,
+       "h": 334
+      },
+      "intro": {
+       "x": 50.5,
+       "y": 438,
+       "w": 274,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "nameFont": "20px",
+      "serialFont": "11px",
+      "introFont": "15px",
+      "close": {
+       "x": 319,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "liveStatus": "3D · 可旋转",
+      "liveHint": "单指旋转 · 双指缩放",
+      "dpr": 3,
+      "canvas": {
+       "width": 372,
+       "height": 372,
+       "css": {
+        "w": 124.1,
+        "h": 124.1
+       }
+      },
+      "slotCss": {
+       "w": 124.1,
+       "h": 124.1
+      },
+      "bufferExpected": {
+       "w": 372,
+       "h": 372
+      },
+      "canvasFillsSlot": true
+     },
+     "gesture": {
+      "ran": true,
+      "touchAction": "none",
+      "cursor": "grab"
+     },
+     "lockedDetail": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "btns": [
+       {
+        "text": "兑换藏品",
+        "h": 48,
+        "radius": "14px",
+        "bg": "rgb(90, 103, 216)",
+        "color": "rgb(255, 255, 255)"
+       }
+      ],
+      "links": [
+       "通用换专属 3:1",
+       "通用残片兑换"
+      ],
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false,
+      "hasCost": false,
+      "fragmentText": "已攒专属残片 2通用残片 5",
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "bg": "rgb(242, 244, 248)",
+      "color": "rgb(89, 97, 115)",
+      "opacity": "1",
+      "h": 48,
+      "radius": "14px"
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 102,
+       "y": 386.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "overlayZ": [
+       1000,
+       1400
+      ],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "confirmEnough": {
+      "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+      "label": "确认兑换",
+      "cls": "collection-detail-btn exchange-confirm",
+      "bg": "rgb(90, 103, 216)"
+     },
+     "qaExchangeSuccess": {
+      "label": "collection-exchange-success",
+      "found": true,
+      "text": "已兑换「彩陶罐」",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 115.5,
+       "y": 386.5,
+       "w": 144,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "overlayZ": [],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "afterExchange": {
+      "owned": true,
+      "exclusiveLeft": null,
+      "maskOpen": false
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 11447,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 111.7,
+         "y": 386.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 96,
+         "y": 386.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 102.5,
+         "y": 386.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "overlayZ": [
+         1000,
+         1200
+        ],
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 96,
+        "y": 386.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 102.5,
+        "y": 386.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 111.7,
+        "y": 386.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "overlayZ": [
+        1000,
+        1200
+       ],
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "game+achievements",
+    "ok": true,
+    "ms": 7290,
+    "value": {
+     "before": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "navTitle": {
+       "x": 64,
+       "y": 10,
+       "w": 247,
+       "h": 24,
+       "right": 311,
+       "bottom": 34
+      },
+      "progress": {
+       "x": 0,
+       "y": 44,
+       "w": 375,
+       "h": 45,
+       "right": 375,
+       "bottom": 89
+      },
+      "dock": {
+       "x": 327,
+       "y": 46.5,
+       "w": 40,
+       "h": 40,
+       "right": 367,
+       "bottom": 86.5
+      },
+      "lineRow": {
+       "x": 0,
+       "y": 89,
+       "w": 375,
+       "h": 34,
+       "right": 375,
+       "bottom": 123
+      },
+      "options": [
+       {
+        "y": 273,
+        "h": 60,
+        "bottom": 333
+       },
+       {
+        "y": 345,
+        "h": 60,
+        "bottom": 405
+       },
+       {
+        "y": 417,
+        "h": 60,
+        "bottom": 477
+       },
+       {
+        "y": 489,
+        "h": 60,
+        "bottom": 549
+       }
+      ],
+      "optionsRelQ": [
+       150,
+       222,
+       294,
+       366
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "footerPad": null,
+      "gamePadBottom": "0px"
+     },
+     "after": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "options": [
+       {
+        "y": 132,
+        "h": 60,
+        "bottom": 192
+       },
+       {
+        "y": 204,
+        "h": 60,
+        "bottom": 264
+       },
+       {
+        "y": 276,
+        "h": 60,
+        "bottom": 336
+       },
+       {
+        "y": 348,
+        "h": 60,
+        "bottom": 408
+       }
+      ],
+      "optH": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "gaps": [
+       12,
+       12,
+       12
+      ],
+      "dimOpacity": "1",
+      "dimBg": "rgb(249, 250, 251)",
+      "result": {
+       "x": 0,
+       "y": 428,
+       "w": 375,
+       "h": 275,
+       "right": 375,
+       "bottom": 703
+      },
+      "footer": {
+       "x": 0,
+       "y": 687,
+       "w": 375,
+       "h": 125,
+       "right": 375,
+       "bottom": 812
+      },
+      "footerPad": "10px 20px",
+      "gamePadBottom": "140px",
+      "resultBottomVsFooter": 16
+     },
+     "ach": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "weeklyRadius": "12px",
+      "panelRadius": "18px",
+      "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+      "seriesRadius": "12px",
+      "tileRadius": null,
+      "fills": [
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "86%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "85%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "82%"
+       },
+       {
+        "cls": "fill is-near",
+        "bg": "rgb(242, 169, 59)",
+        "width": "80%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "64%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "20%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "10%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "25%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       },
+       {
+        "cls": "fill",
+        "bg": "rgb(90, 103, 216)",
+        "width": "0%"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,16 +1,18 @@
 <template>
   <view
     class="small-card"
-    :class="[`subject-${subject}`, `rarity-${rarity}`, { 'is-locked': locked, 'is-owned': !locked }]"
+    :class="[`subject-${subject}`, locked ? 'is-locked' : ['is-owned', `rarity-${rarity}`]]"
     :aria-label="ariaLabel"
   >
     <view class="sc-rotor" aria-hidden="true">
       <view v-for="sheet in 3" :key="sheet" class="sc-sheet"></view>
       <view class="sc-face">
-        <view class="sc-window">
+        <!-- K02 / Top10 #7：未获得卡不加载真实物件图、不露稀有度与品质色，只留带学科色的空白卡背 -->
+        <view class="sc-window" :class="{ 'is-blank': locked }">
           <CollectionObjectImage
+            v-if="!locked"
             :item="item"
-            :owned="owned && !locked"
+            :owned="true"
             context="list"
             :root="root"
             :lazy-load="true"
@@ -46,8 +48,9 @@ const locked = computed(() => !props.owned || !!props.item.locked)
 const subject = computed(() => props.item.subject || 'his')
 const rarity = computed(() => props.item.rarity || 'common')
 const ariaLabel = computed(() => {
+  // K02：未获得状态不向读屏暴露稀有度/名称
+  if (locked.value) return '未获得的藏品'
   const quality = RARITY[rarity.value] || '收藏'
-  if (locked.value) return `未获得的${quality}藏品`
   return `${quality}三维卡片，${props.item.name || ''}`
 })
 </script>
@@ -140,16 +143,17 @@ const ariaLabel = computed(() => {
 }
 .is-locked .sc-face {
   border-color: rgba(112, 112, 101, 0.22);
-  background: linear-gradient(145deg, #f0ece4, #e4dfd5 72%, #d8d2c6);
+  background: linear-gradient(145deg, #f8f6f1, #eeece6 72%, #e6e2da);
   box-shadow:
     inset 0 0 0 1rpx rgba(255, 253, 247, 0.5),
-    inset 0 0 0 2rpx rgba(112, 112, 101, 0.2),
+    inset 0 0 0 2rpx rgba(112, 112, 101, 0.18),
     0 2rpx 4rpx rgba(50, 39, 23, 0.1);
 }
-.is-locked .sc-window {
-  background: radial-gradient(circle at 50% 42%, #ebe7df, #d7d2c8);
-  border-color: rgba(112, 112, 101, 0.2);
-  box-shadow: inset 0 2rpx 4rpx rgba(68, 52, 29, 0.1), 0 1rpx 0 rgba(255, 255, 255, 0.62);
+/* K02：空白卡背按学科色轻微区分，不暴露稀有度；尺寸与已获得卡一致 */
+.is-locked .sc-window.is-blank {
+  background: linear-gradient(150deg, #ffffff 0%, var(--subject-soft) 100%);
+  border-color: rgba(91, 72, 45, 0.12);
+  box-shadow: inset 0 2rpx 4rpx rgba(68, 52, 29, 0.06), 0 1rpx 0 rgba(255, 255, 255, 0.72);
 }
 .is-locked .sc-sheet {
   background: #ddd7cb;

@@ -333,6 +333,16 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
 }
 /* #endif */
 
+/* QA-B13-01：详情/商店弹层遮罩 z-index 高于 uni 默认 toast(999)，统一抬到弹层之上。
+   H5 的 icon:'none' toast 实际渲染为 .uni-sample-toast（内层 fixed，z-index:999），
+   带图标 toast 为 .uni-toast，容器为 uni-toast，三者一并提升。 */
+.uni-toast,
+.uni-sample-toast,
+.uni-simple-toast__text,
+uni-toast {
+  z-index: 3000 !important;
+}
+
 /* H5 竖屏锁定：横屏时旋转回竖屏 */
 /* #ifdef H5 */
 @media screen and (orientation: landscape) and (max-width: 900px) {

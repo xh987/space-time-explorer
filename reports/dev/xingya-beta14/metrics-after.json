@@ -1,0 +1,5462 @@
+{
+ "430x932-dpr2": {
+  "consoleErrors": [],
+  "home": {
+   "doc": {
+    "sw": 430,
+    "inner": 430,
+    "sh": 982
+   },
+   "userHeader": {
+    "x": 18.3,
+    "y": 4.6,
+    "w": 393.3,
+    "h": 55.9
+   },
+   "cta": {
+    "x": 18.3,
+    "y": 83.4,
+    "w": 393.3,
+    "h": 50.5
+   },
+   "fourCard": {
+    "x": 18.3,
+    "y": 140.7,
+    "w": 393.3,
+    "h": 71.9
+   },
+   "fourName": {
+    "fontSize": "12px",
+    "lineHeight": "17px",
+    "color": "rgb(31, 41, 55)"
+   },
+   "fourStatus": {
+    "fontSize": "11px",
+    "lineHeight": "15px",
+    "color": "rgb(107, 114, 128)",
+    "whiteSpace": "normal",
+    "overflow": "visible",
+    "textOverflow": "clip",
+    "h": 15,
+    "sh": 15
+   },
+   "allOpacity": "1",
+   "companionEntry": null,
+   "atlasEntry": null,
+   "collectRow": {
+    "x": 18.3,
+    "y": 239.5,
+    "w": 393.3,
+    "h": 64
+   },
+   "collectTitle": {
+    "fontSize": "16px",
+    "lineHeight": "22px",
+    "color": "rgb(47, 50, 56)"
+   },
+   "collectDesc": {
+    "fontSize": "12px",
+    "lineHeight": "17px",
+    "color": "rgb(97, 104, 117)"
+   },
+   "gridSection": {
+    "x": 18.3,
+    "y": 308,
+    "w": 393.3,
+    "h": 135.3
+   },
+   "taskGroup": {
+    "top": 452.5,
+    "h": 323.4
+   },
+   "firstScreenBottom": 932
+  },
+  "companion": {
+   "doc": {
+    "sw": 430,
+    "inner": 430,
+    "sh": 4921
+   },
+   "head": {
+    "x": 18.3,
+    "y": 57.8,
+    "w": 393.3,
+    "h": 92
+   },
+   "hero": {
+    "x": 65,
+    "y": 161.8,
+    "w": 300,
+    "h": 300
+   },
+   "quick": {
+    "x": 18.3,
+    "y": 473.8,
+    "w": 393.3,
+    "h": 52
+   },
+   "vital": {
+    "x": 18.3,
+    "y": 583.3,
+    "w": 393.3,
+    "h": 93
+   },
+   "bars": null,
+   "actions": [
+    {
+     "box": {
+      "x": 26.3,
+      "y": 696.3,
+      "w": 182.7,
+      "h": 87
+     },
+     "opacity": "1",
+     "bg": "rgb(240, 243, 255)",
+     "border": "rgba(90, 103, 216, 0.14)",
+     "title": {
+      "text": "喂饼干",
+      "fontSize": "15px",
+      "color": "rgb(30, 58, 138)"
+     },
+     "sub": {
+      "text": "10 金币 · 今日 0/1",
+      "fontSize": "13px",
+      "color": "rgb(89, 97, 115)"
+     }
+    },
+    {
+     "box": {
+      "x": 221,
+      "y": 696.3,
+      "w": 182.7,
+      "h": 87
+     },
+     "opacity": "1",
+     "bg": "rgb(242, 244, 248)",
+     "border": "rgb(226, 230, 239)",
+     "title": {
+      "text": "伙伴出游",
+      "fontSize": "15px",
+      "color": "rgb(89, 97, 115)"
+     },
+     "sub": {
+      "text": "先喂一次饼干",
+      "fontSize": "13px",
+      "color": "rgb(104, 111, 124)"
+     }
+    }
+   ],
+   "tips": [],
+   "wardrobeTop": 920.8,
+   "collectionTop": 4495,
+   "stickyTitle": "当前形象",
+   "stickySub": "自由搭配"
+  },
+  "wardrobeOverview": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "root": {
+    "x": 18.3,
+    "y": -224.2,
+    "w": 393.3,
+    "h": 1380,
+    "sw": 391,
+    "cw": 391,
+    "sh": 1378,
+    "ch": 1378
+   },
+   "scroll": {
+    "x": 19.3,
+    "y": -170.2,
+    "w": 391.3,
+    "h": 1260,
+    "sw": 391,
+    "cw": 391,
+    "sh": 1260,
+    "ch": 1260
+   },
+   "cats": 14,
+   "dock": {
+    "x": 19.3,
+    "y": 867,
+    "w": 391.3,
+    "h": 65,
+    "sw": 391,
+    "cw": 391,
+    "sh": 64,
+    "ch": 64
+   }
+  },
+  "wardrobeDetail": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "root": {
+    "x": 18.3,
+    "y": -224.2,
+    "w": 393.3,
+    "h": 1265.8,
+    "sw": 391,
+    "cw": 391,
+    "sh": 1264,
+    "ch": 1264
+   },
+   "scroll": {
+    "x": 19.3,
+    "y": -68.2,
+    "w": 391.3,
+    "h": 1043.8,
+    "sw": 391,
+    "cw": 391,
+    "sh": 1044,
+    "ch": 1044
+   },
+   "dock": {
+    "x": 19.3,
+    "y": 867,
+    "w": 391.3,
+    "h": 65,
+    "sw": 391,
+    "cw": 391,
+    "sh": 64,
+    "ch": 64,
+    "padding": "10px",
+    "opacity": "1"
+   },
+   "dockTitle": {
+    "text": "已拥有 2/205 件",
+    "fontSize": "13px"
+   },
+   "dockSub": {
+    "text": "点未拥有的单品可先试穿；金币不足也能预览",
+    "fontSize": "12px",
+    "rect": {
+     "x": 29.3,
+     "y": 901.7,
+     "w": 295.3,
+     "h": 16.2,
+     "sw": 295,
+     "cw": 295,
+     "sh": 16,
+     "ch": 16
+    }
+   },
+   "dockBtns": [
+    {
+     "text": "全部分类",
+     "rect": {
+      "x": 328.6,
+      "y": 878,
+      "w": 72,
+      "h": 44,
+      "sw": 72,
+      "cw": 72,
+      "sh": 44,
+      "ch": 44
+     },
+     "font": "13px",
+     "bg": "rgb(90, 103, 216)",
+     "color": "rgb(255, 255, 255)"
+    }
+   ],
+   "cards": [
+    {
+     "rect": {
+      "x": 31.3,
+      "y": -60.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 38.3,
+      "y": -53.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "全卡王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 101
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 38.3,
+       "y": 99.3,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 38.3,
+       "y": 121.3,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 156.4,
+      "y": -60.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 163.4,
+      "y": -53.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "图鉴王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 101
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 163.4,
+       "y": 99.3,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 163.4,
+       "y": 121.3,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 281.5,
+      "y": -60.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 288.5,
+      "y": -53.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "五科冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 101
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 288.5,
+       "y": 99.3,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 288.5,
+       "y": 121.3,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 31.3,
+      "y": 174.3,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 38.3,
+      "y": 181.3,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "青衿学士冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 38.3,
+       "y": 333.9,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 38.3,
+       "y": 355.9,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 156.4,
+      "y": 174.3,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 163.4,
+      "y": 181.3,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "经纬宽檐帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 163.4,
+       "y": 333.9,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 163.4,
+       "y": 355.9,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 281.5,
+      "y": 174.3,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 288.5,
+      "y": 181.3,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "明德贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "180",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 288.5,
+       "y": 333.9,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "180",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 288.5,
+       "y": 355.9,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 31.3,
+      "y": 408.9,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 38.3,
+      "y": 415.9,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "萌芽观察帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 38.3,
+       "y": 568.4,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 38.3,
+       "y": 590.4,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 156.4,
+      "y": 408.9,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 163.4,
+      "y": 415.9,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "元素贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 163.4,
+       "y": 568.4,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 163.4,
+       "y": 590.4,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 281.5,
+      "y": 408.9,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 288.5,
+      "y": 415.9,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "小纸船航海帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "260",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 288.5,
+       "y": 568.4,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "260",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 288.5,
+       "y": 590.4,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    }
+   ],
+   "actionBottomRows": {
+    "17": [
+     393.9,
+     393.9,
+     393.9
+    ],
+    "41": [
+     628.4,
+     628.4,
+     628.4
+    ],
+    "-6": [
+     159.3,
+     159.3,
+     159.3
+    ]
+   },
+   "cardsTotal": 12,
+   "hasLoadMore": true,
+   "overflowX": false
+  },
+  "wardrobeTryon": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "root": {
+    "x": 18.3,
+    "y": -224.2,
+    "w": 393.3,
+    "h": 1266.1,
+    "sw": 391,
+    "cw": 391,
+    "sh": 1264,
+    "ch": 1264
+   },
+   "scroll": {
+    "x": 19.3,
+    "y": -68.2,
+    "w": 391.3,
+    "h": 1044.1,
+    "sw": 391,
+    "cw": 391,
+    "sh": 1044,
+    "ch": 1044
+   },
+   "dock": {
+    "x": 19.3,
+    "y": 867,
+    "w": 391.3,
+    "h": 65,
+    "sw": 391,
+    "cw": 391,
+    "sh": 64,
+    "ch": 64,
+    "padding": "10px",
+    "opacity": "1"
+   },
+   "dockTitle": {
+    "text": "已选 1 件",
+    "fontSize": "13px"
+   },
+   "dockSub": {
+    "text": "预览不保存，购买后自动穿上",
+    "fontSize": "12px",
+    "rect": {
+     "x": 29.3,
+     "y": 901.7,
+     "w": 210.3,
+     "h": 16.2,
+     "sw": 210,
+     "cw": 210,
+     "sh": 16,
+     "ch": 16
+    }
+   },
+   "dockBtns": [
+    {
+     "text": "清空",
+     "rect": {
+      "x": 243.6,
+      "y": 878,
+      "w": 32,
+      "h": 44,
+      "sw": 32,
+      "cw": 32,
+      "sh": 44,
+      "ch": 44
+     },
+     "font": "12px",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(89, 96, 116)"
+    },
+    {
+     "text": "购买并穿戴·200",
+     "rect": {
+      "x": 279.6,
+      "y": 878,
+      "w": 121,
+      "h": 44,
+      "sw": 121,
+      "cw": 121,
+      "sh": 44,
+      "ch": 44
+     },
+     "font": "13px",
+     "bg": "rgb(90, 103, 216)",
+     "color": "rgb(255, 255, 255)"
+    }
+   ],
+   "cards": [
+    {
+     "rect": {
+      "x": 31.3,
+      "y": -60.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 38.3,
+      "y": -53.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "全卡王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 101
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 38.3,
+       "y": 99.3,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 38.3,
+       "y": 121.3,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 156.4,
+      "y": -60.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 163.4,
+      "y": -53.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "图鉴王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 101
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 163.4,
+       "y": 99.3,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 163.4,
+       "y": 121.3,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 281.5,
+      "y": -60.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 288.5,
+      "y": -53.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "五科冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 101
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 288.5,
+       "y": 99.3,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 288.5,
+       "y": 121.3,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 31.3,
+      "y": 174.3,
+      "w": 117.1,
+      "h": 226.9
+     },
+     "mainH": 156.9,
+     "art": {
+      "x": 39.3,
+      "y": 182.3,
+      "w": 101.1,
+      "h": 82.9,
+      "sw": 101,
+      "cw": 101,
+      "sh": 83,
+      "ch": 83
+     },
+     "name": {
+      "text": "青衿学士冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "预览不保存",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(30, 58, 138)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 99,
+      "cw": 99
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 39.3,
+       "y": 333.2,
+       "w": 101.1,
+       "h": 18,
+       "sw": 101,
+       "cw": 101,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "取消试穿",
+      "rect": {
+       "x": 39.3,
+       "y": 355.2,
+       "w": 101.1,
+       "h": 38,
+       "sw": 101,
+       "cw": 101,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 156.4,
+      "y": 174.3,
+      "w": 117.1,
+      "h": 226.9
+     },
+     "mainH": 158.9,
+     "art": {
+      "x": 163.4,
+      "y": 181.3,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "经纬宽檐帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 163.4,
+       "y": 334.2,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 163.4,
+       "y": 356.2,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 281.5,
+      "y": 174.3,
+      "w": 117.1,
+      "h": 226.9
+     },
+     "mainH": 158.9,
+     "art": {
+      "x": 288.5,
+      "y": 181.3,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "明德贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "180",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 288.5,
+       "y": 334.2,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "180",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 288.5,
+       "y": 356.2,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 31.3,
+      "y": 409.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 38.3,
+      "y": 416.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "萌芽观察帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 38.3,
+       "y": 568.8,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 38.3,
+       "y": 590.8,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 156.4,
+      "y": 409.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 163.4,
+      "y": 416.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "元素贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 163.4,
+       "y": 568.8,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 163.4,
+       "y": 590.8,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 281.5,
+      "y": 409.2,
+      "w": 117.1,
+      "h": 226.5
+     },
+     "mainH": 158.5,
+     "art": {
+      "x": 288.5,
+      "y": 416.2,
+      "w": 103.1,
+      "h": 84.5,
+      "sw": 103,
+      "cw": 103,
+      "sh": 85,
+      "ch": 85
+     },
+     "name": {
+      "text": "小纸船航海帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 101,
+      "cw": 101
+     },
+     "price": {
+      "text": "260",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 288.5,
+       "y": 568.8,
+       "w": 103.1,
+       "h": 18,
+       "sw": 103,
+       "cw": 103,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "260",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 288.5,
+       "y": 590.8,
+       "w": 103.1,
+       "h": 38,
+       "sw": 103,
+       "cw": 103,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    }
+   ],
+   "actionBottomRows": {
+    "17": [
+     393.2,
+     394.2,
+     394.2
+    ],
+    "41": [
+     628.8,
+     628.8,
+     628.8
+    ],
+    "-6": [
+     159.3,
+     159.3,
+     159.3
+    ]
+   },
+   "cardsTotal": 12,
+   "hasLoadMore": true,
+   "overflowX": false
+  },
+  "wardrobeTryonPreview": {
+   "stickyTitle": "试穿中 1 件",
+   "stickySub": "预览不保存，购买后自动穿上",
+   "previewMeta": null,
+   "previewTitle": null
+  },
+  "wardrobeShop": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "root": {
+    "x": 6.9,
+    "y": 209.6,
+    "w": 416.3,
+    "h": 722.4,
+    "sw": 416,
+    "cw": 416
+   },
+   "scroll": {
+    "x": 6.9,
+    "y": 408.6,
+    "w": 416.3,
+    "h": 458.4,
+    "sw": 416,
+    "cw": 416,
+    "sh": 1071,
+    "ch": 458,
+    "oy": "auto"
+   },
+   "cards": [
+    {
+     "w": 125.4,
+     "actionBottom": 643,
+     "sub": "成就奖励 · 不可购买"
+    },
+    {
+     "w": 125.4,
+     "actionBottom": 643,
+     "sub": "成就奖励 · 不可购买"
+    },
+    {
+     "w": 125.4,
+     "actionBottom": 643,
+     "sub": "成就奖励 · 不可购买"
+    },
+    {
+     "w": 125.4,
+     "actionBottom": 884.3,
+     "sub": "可金币购买"
+    },
+    {
+     "w": 125.4,
+     "actionBottom": 884.3,
+     "sub": "可金币购买"
+    },
+    {
+     "w": 125.4,
+     "actionBottom": 884.3,
+     "sub": "可金币购买"
+    }
+   ]
+  },
+  "companionDisabled": [
+   {
+    "cls": "companion-action is-disabled",
+    "opacity": "1",
+    "bg": "rgb(242, 244, 248)",
+    "border": "rgb(226, 230, 239)",
+    "title": {
+     "text": "喂饼干",
+     "fontSize": "15px",
+     "color": "rgb(89, 97, 115)"
+    },
+    "sub": {
+     "text": "金币不足 · 差 10",
+     "fontSize": "13px",
+     "color": "rgb(104, 111, 124)"
+    },
+    "icon": {
+     "opacity": "0.5",
+     "filter": "grayscale(0.35)"
+    },
+    "hasStudyLink": true
+   },
+   {
+    "cls": "companion-action is-disabled",
+    "opacity": "1",
+    "bg": "rgb(242, 244, 248)",
+    "border": "rgb(226, 230, 239)",
+    "title": {
+     "text": "伙伴出游",
+     "fontSize": "15px",
+     "color": "rgb(89, 97, 115)"
+    },
+    "sub": {
+     "text": "先完成今日答题",
+     "fontSize": "13px",
+     "color": "rgb(104, 111, 124)"
+    },
+    "icon": {
+     "opacity": "0.5",
+     "filter": "grayscale(0.35)"
+    },
+    "hasStudyLink": true
+   }
+  ],
+  "profile": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "userCard": {
+    "x": 0,
+    "y": 0,
+    "w": 430,
+    "h": 138
+   },
+   "avatar": {
+    "x": 20,
+    "y": 20,
+    "w": 68,
+    "h": 68
+   },
+   "titleCard": {
+    "x": 16,
+    "y": 122,
+    "w": 398,
+    "h": 95
+   },
+   "resourceCard": {
+    "x": 16,
+    "y": 229,
+    "w": 398,
+    "h": 48
+   },
+   "firstMenu": {
+    "x": 16,
+    "y": 289,
+    "w": 398,
+    "h": 457
+   },
+   "badges": [
+    {
+     "cls": "menu-badge atlas-badge",
+     "text": "本周 0/8",
+     "bg": "rgb(240, 243, 255)",
+     "color": "rgb(30, 58, 138)",
+     "w": 60,
+     "h": 22
+    },
+    {
+     "cls": "menu-badge atlas-badge",
+     "text": "已收录 0/299",
+     "bg": "rgb(240, 243, 255)",
+     "color": "rgb(30, 58, 138)",
+     "w": 85.4,
+     "h": 22
+    }
+   ],
+   "iconSlot": {
+    "width": "24px",
+    "height": "24px",
+    "fontSize": "18px",
+    "lineHeight": "24px",
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "menuText": {
+    "fontSize": "16px"
+   }
+  },
+  "shop": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "rows": [
+    {
+     "name": "星际旅人",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "80 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 70.1,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "博学之士",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "知识王者",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "180 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 纸飞机",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 罗盘",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 沙漏",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 书页",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 月牙",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 云朵",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 铅笔",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 橡皮",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    },
+    {
+     "name": "普通 · 直尺",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 430
+    }
+   ]
+  },
+  "collection": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "head": {
+    "x": 13.8,
+    "y": 57.8,
+    "w": 402.5,
+    "h": 121
+   },
+   "help": {
+    "x": 312.7,
+    "y": 71.8,
+    "w": 87.6,
+    "h": 32
+   },
+   "firstSection": {
+    "x": 13.8,
+    "y": 190.8,
+    "w": 402.5,
+    "h": 367.2
+   },
+   "firstCell": {
+    "x": 27.8,
+    "y": 263,
+    "w": 71.3,
+    "h": 113.3
+   },
+   "cellH": 113.3,
+   "cells": [
+    {
+     "locked": false,
+     "name": "燧石火种",
+     "rarity": "普通",
+     "h": 113.3,
+     "images": 2
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 2",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 113.3,
+     "images": 0
+    }
+   ],
+   "hintVisible": false,
+   "foot": null
+  },
+  "collectionOwnedDetail": {
+   "mask": {
+    "x": 0,
+    "y": 0,
+    "w": 430,
+    "h": 932
+   },
+   "detail": {
+    "x": 44.1,
+    "y": 72,
+    "w": 341.7,
+    "h": 543
+   },
+   "card": {
+    "x": 84.3,
+    "y": 84,
+    "w": 261.4,
+    "h": 383
+   },
+   "intro": {
+    "x": 56.1,
+    "y": 487,
+    "w": 317.7,
+    "h": 48
+   },
+   "gap": 20,
+   "rotor": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)"
+   },
+   "name": {
+    "fontSize": "20px",
+    "lineHeight": "28px"
+   },
+   "serial": {
+    "fontSize": "11px",
+    "lineHeight": "16px"
+   },
+   "introStyle": {
+    "fontSize": "15px",
+    "lineHeight": "24px"
+   },
+   "close": {
+    "x": 374,
+    "y": 12,
+    "w": 44,
+    "h": 44
+   },
+   "liveStatus": "3D · 可旋转",
+   "liveHint": "单指旋转 · 双指缩放"
+  },
+  "collectionLockedDetail": {
+   "className": "collection-detail is-locked subject-his",
+   "cardClass": "collection-detail-card",
+   "topText": "历史",
+   "name": "未发现",
+   "bottomText": "未获得",
+   "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+   "frags": "已攒专属残片 2通用残片 5",
+   "fullText": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+   "buttons": [
+    {
+     "text": "兑换藏品",
+     "bg": "rgb(90, 103, 216)",
+     "color": "rgb(255, 255, 255)",
+     "opacity": "1",
+     "h": 48,
+     "rect": {
+      "x": 56.1,
+      "y": 577,
+      "w": 317.7,
+      "h": 48
+     }
+    }
+   ],
+   "links": [
+    {
+     "text": "通用换专属 3:1",
+     "color": "rgb(30, 58, 138)"
+    },
+    {
+     "text": "通用残片兑换",
+     "color": "rgb(30, 58, 138)"
+    }
+   ],
+   "close": {
+    "x": 374,
+    "y": 12,
+    "w": 44,
+    "h": 44
+   },
+   "confirmPanel": false
+  },
+  "gameQuestion": {
+   "doc": {
+    "sw": 430,
+    "inner": 430,
+    "sh": 932
+   },
+   "navTitle": {
+    "x": 64,
+    "y": 10,
+    "w": 302,
+    "h": 24,
+    "right": 366
+   },
+   "progress": {
+    "x": 0,
+    "y": 44,
+    "w": 430,
+    "h": 45,
+    "right": 430,
+    "bottom": 89
+   },
+   "dock": {
+    "x": 382,
+    "y": 46.5,
+    "w": 40,
+    "h": 40,
+    "right": 422,
+    "bottom": 86.5
+   },
+   "line": {
+    "x": 303,
+    "y": 91.9,
+    "w": 111,
+    "h": 28.2,
+    "right": 414,
+    "bottom": 120.1
+   },
+   "lineRow": {
+    "x": 0,
+    "y": 89,
+    "w": 430,
+    "h": 34,
+    "right": 430,
+    "bottom": 123
+   },
+   "question": {
+    "x": 0,
+    "y": 123,
+    "w": 430,
+    "h": 446,
+    "right": 430,
+    "bottom": 569
+   },
+   "options": [
+    {
+     "rect": {
+      "x": 20,
+      "y": 273,
+      "w": 390,
+      "h": 60,
+      "bottom": 333
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 345,
+      "w": 390,
+      "h": 60,
+      "bottom": 405
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 417,
+      "w": 390,
+      "h": 60,
+      "bottom": 477
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 489,
+      "w": 390,
+      "h": 60,
+      "bottom": 549
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    }
+   ],
+   "gaps": [
+    12,
+    12,
+    12
+   ],
+   "result": null,
+   "footer": null,
+   "footerPad": null,
+   "gamePadBottom": "0px"
+  },
+  "gameFeedback": {
+   "doc": {
+    "sw": 430,
+    "inner": 430,
+    "sh": 984
+   },
+   "navTitle": {
+    "x": 64,
+    "y": 10,
+    "w": 302,
+    "h": 24,
+    "right": 366
+   },
+   "progress": {
+    "x": 0,
+    "y": 23,
+    "w": 430,
+    "h": 45,
+    "right": 430,
+    "bottom": 68
+   },
+   "dock": {
+    "x": 382,
+    "y": 25.5,
+    "w": 40,
+    "h": 40,
+    "right": 422,
+    "bottom": 65.5
+   },
+   "line": {
+    "x": 303,
+    "y": 70.9,
+    "w": 111,
+    "h": 28.2,
+    "right": 414,
+    "bottom": 99.1
+   },
+   "lineRow": {
+    "x": 0,
+    "y": 68,
+    "w": 430,
+    "h": 34,
+    "right": 430,
+    "bottom": 102
+   },
+   "question": {
+    "x": 0,
+    "y": 102,
+    "w": 430,
+    "h": 446,
+    "right": 430,
+    "bottom": 548
+   },
+   "options": [
+    {
+     "rect": {
+      "x": 20,
+      "y": 252,
+      "w": 390,
+      "h": 60,
+      "bottom": 312
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(253, 237, 238)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 324,
+      "w": 390,
+      "h": 60,
+      "bottom": 384
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(249, 250, 251)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 396,
+      "w": 390,
+      "h": 60,
+      "bottom": 456
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(235, 247, 239)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 468,
+      "w": 390,
+      "h": 60,
+      "bottom": 528
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(249, 250, 251)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    }
+   ],
+   "gaps": [
+    12,
+    12,
+    12
+   ],
+   "result": {
+    "x": 0,
+    "y": 548,
+    "w": 430,
+    "h": 275,
+    "right": 430,
+    "bottom": 823
+   },
+   "footer": {
+    "x": 0,
+    "y": 807,
+    "w": 430,
+    "h": 125,
+    "right": 430,
+    "bottom": 932
+   },
+   "footerPad": "10px 20px",
+   "gamePadBottom": "140px"
+  },
+  "achievements": {
+   "doc": {
+    "sw": 430,
+    "inner": 430
+   },
+   "weekly": {
+    "borderRadius": "12px"
+   },
+   "panel": {
+    "borderRadius": "18px",
+    "boxShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+    "borderTopWidth": "0px"
+   },
+   "seriesCard": {
+    "borderRadius": "12px"
+   },
+   "tile": null,
+   "filter": null,
+   "focusItem": {
+    "borderRadius": "0px"
+   },
+   "fills": [
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "299.859px",
+     "cls": "fill is-near",
+     "inline": "width: 86%;"
+    },
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "296.375px",
+     "cls": "fill is-near",
+     "inline": "width: 85%;"
+    },
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "285.922px",
+     "cls": "fill is-near",
+     "inline": "width: 82%;"
+    },
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "278.938px",
+     "cls": "fill is-near",
+     "inline": "width: 80%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "223.156px",
+     "cls": "fill",
+     "inline": "width: 64%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "34.4531px",
+     "cls": "fill",
+     "inline": "width: 20%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "17.2188px",
+     "cls": "fill",
+     "inline": "width: 10%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "43.0625px",
+     "cls": "fill",
+     "inline": "width: 25%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    }
+   ]
+  }
+ },
+ "375x812-dpr2": {
+  "consoleErrors": [],
+  "home": {
+   "doc": {
+    "sw": 375,
+    "inner": 375,
+    "sh": 862
+   },
+   "userHeader": {
+    "x": 16,
+    "y": 4,
+    "w": 343,
+    "h": 49
+   },
+   "cta": {
+    "x": 16,
+    "y": 73,
+    "w": 343,
+    "h": 44
+   },
+   "fourCard": {
+    "x": 16,
+    "y": 123,
+    "w": 343,
+    "h": 84
+   },
+   "fourName": {
+    "fontSize": "12px",
+    "lineHeight": "17px",
+    "color": "rgb(31, 41, 55)"
+   },
+   "fourStatus": {
+    "fontSize": "11px",
+    "lineHeight": "15px",
+    "color": "rgb(107, 114, 128)",
+    "whiteSpace": "normal",
+    "overflow": "visible",
+    "textOverflow": "clip",
+    "h": 15,
+    "sh": 15
+   },
+   "allOpacity": "1",
+   "companionEntry": null,
+   "atlasEntry": null,
+   "collectRow": {
+    "x": 16,
+    "y": 233,
+    "w": 343,
+    "h": 64
+   },
+   "collectTitle": {
+    "fontSize": "16px",
+    "lineHeight": "22px",
+    "color": "rgb(47, 50, 56)"
+   },
+   "collectDesc": {
+    "fontSize": "12px",
+    "lineHeight": "17px",
+    "color": "rgb(97, 104, 117)"
+   },
+   "gridSection": {
+    "x": 16,
+    "y": 301,
+    "w": 343,
+    "h": 118
+   },
+   "taskGroup": {
+    "top": 427,
+    "h": 282.1
+   },
+   "firstScreenBottom": 812
+  },
+  "companion": {
+   "doc": {
+    "sw": 375,
+    "inner": 375,
+    "sh": 4683
+   },
+   "head": {
+    "x": 16,
+    "y": 56,
+    "w": 343,
+    "h": 92
+   },
+   "hero": {
+    "x": 37.5,
+    "y": 160,
+    "w": 300,
+    "h": 300
+   },
+   "quick": {
+    "x": 16,
+    "y": 472,
+    "w": 343,
+    "h": 52
+   },
+   "vital": {
+    "x": 16,
+    "y": 581.5,
+    "w": 343,
+    "h": 93
+   },
+   "bars": null,
+   "actions": [
+    {
+     "box": {
+      "x": 24,
+      "y": 694.5,
+      "w": 157.5,
+      "h": 87
+     },
+     "opacity": "1",
+     "bg": "rgb(240, 243, 255)",
+     "border": "rgba(90, 103, 216, 0.14)",
+     "title": {
+      "text": "喂饼干",
+      "fontSize": "15px",
+      "color": "rgb(30, 58, 138)"
+     },
+     "sub": {
+      "text": "10 金币 · 今日 0/1",
+      "fontSize": "13px",
+      "color": "rgb(89, 97, 115)"
+     }
+    },
+    {
+     "box": {
+      "x": 193.5,
+      "y": 694.5,
+      "w": 157.5,
+      "h": 87
+     },
+     "opacity": "1",
+     "bg": "rgb(242, 244, 248)",
+     "border": "rgb(226, 230, 239)",
+     "title": {
+      "text": "伙伴出游",
+      "fontSize": "15px",
+      "color": "rgb(89, 97, 115)"
+     },
+     "sub": {
+      "text": "先喂一次饼干",
+      "fontSize": "13px",
+      "color": "rgb(104, 111, 124)"
+     }
+    }
+   ],
+   "tips": [],
+   "wardrobeTop": 915.5,
+   "collectionTop": 4245.2,
+   "stickyTitle": "当前形象",
+   "stickySub": "自由搭配"
+  },
+  "wardrobeOverview": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "root": {
+    "x": 16,
+    "y": -284.5,
+    "w": 343,
+    "h": 1380,
+    "sw": 341,
+    "cw": 341,
+    "sh": 1378,
+    "ch": 1378
+   },
+   "scroll": {
+    "x": 17,
+    "y": -230.5,
+    "w": 341,
+    "h": 1260,
+    "sw": 341,
+    "cw": 341,
+    "sh": 1260,
+    "ch": 1260
+   },
+   "cats": 14,
+   "dock": {
+    "x": 17,
+    "y": 747,
+    "w": 341,
+    "h": 65,
+    "sw": 341,
+    "cw": 341,
+    "sh": 64,
+    "ch": 64
+   }
+  },
+  "wardrobeDetail": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "root": {
+    "x": 16,
+    "y": -284.5,
+    "w": 343,
+    "h": 1210.8,
+    "sw": 341,
+    "cw": 341,
+    "sh": 1209,
+    "ch": 1209
+   },
+   "scroll": {
+    "x": 17,
+    "y": -128.5,
+    "w": 341,
+    "h": 988.8,
+    "sw": 341,
+    "cw": 341,
+    "sh": 989,
+    "ch": 989
+   },
+   "dock": {
+    "x": 17,
+    "y": 747,
+    "w": 341,
+    "h": 65,
+    "sw": 341,
+    "cw": 341,
+    "sh": 64,
+    "ch": 64,
+    "padding": "10px",
+    "opacity": "1"
+   },
+   "dockTitle": {
+    "text": "已拥有 2/205 件",
+    "fontSize": "13px"
+   },
+   "dockSub": {
+    "text": "点未拥有的单品可先试穿；金币不足也能预览",
+    "fontSize": "12px",
+    "rect": {
+     "x": 27,
+     "y": 781.7,
+     "w": 245,
+     "h": 16.2,
+     "sw": 245,
+     "cw": 245,
+     "sh": 16,
+     "ch": 16
+    }
+   },
+   "dockBtns": [
+    {
+     "text": "全部分类",
+     "rect": {
+      "x": 276,
+      "y": 758,
+      "w": 72,
+      "h": 44,
+      "sw": 72,
+      "cw": 72,
+      "sh": 44,
+      "ch": 44
+     },
+     "font": "13px",
+     "bg": "rgb(90, 103, 216)",
+     "color": "rgb(255, 255, 255)"
+    }
+   ],
+   "cards": [
+    {
+     "rect": {
+      "x": 29,
+      "y": -120.5,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 36,
+      "y": -113.5,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "全卡王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 84
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 36,
+       "y": 25.3,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 36,
+       "y": 47.3,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 137.3,
+      "y": -120.5,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 144.3,
+      "y": -113.5,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "图鉴王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 84
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 144.3,
+       "y": 25.3,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 144.3,
+       "y": 47.3,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 245.7,
+      "y": -120.5,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 252.7,
+      "y": -113.5,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "五科冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 84
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 252.7,
+       "y": 25.3,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 252.7,
+       "y": 47.3,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 29,
+      "y": 100.3,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 36,
+      "y": 107.3,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "青衿学士冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 36,
+       "y": 246.1,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 36,
+       "y": 268.1,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 137.3,
+      "y": 100.3,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 144.3,
+      "y": 107.3,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "经纬宽檐帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 144.3,
+       "y": 246.1,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 144.3,
+       "y": 268.1,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 245.7,
+      "y": 100.3,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 252.7,
+      "y": 107.3,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "明德贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "180",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 252.7,
+       "y": 246.1,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "180",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 252.7,
+       "y": 268.1,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 29,
+      "y": 321.1,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 36,
+      "y": 328.1,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "萌芽观察帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 36,
+       "y": 466.9,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 36,
+       "y": 488.9,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 137.3,
+      "y": 321.1,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 144.3,
+      "y": 328.1,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "元素贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 144.3,
+       "y": 466.9,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 144.3,
+       "y": 488.9,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 245.7,
+      "y": 321.1,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 252.7,
+      "y": 328.1,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "小纸船航海帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "260",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 252.7,
+       "y": 466.9,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "260",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 252.7,
+       "y": 488.9,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    }
+   ],
+   "actionBottomRows": {
+    "10": [
+     306.1,
+     306.1,
+     306.1
+    ],
+    "32": [
+     526.9,
+     526.9,
+     526.9
+    ],
+    "-12": [
+     85.3,
+     85.3,
+     85.3
+    ]
+   },
+   "cardsTotal": 12,
+   "hasLoadMore": true,
+   "overflowX": false
+  },
+  "wardrobeTryon": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "root": {
+    "x": 16,
+    "y": -284.5,
+    "w": 343,
+    "h": 1211.1,
+    "sw": 341,
+    "cw": 341,
+    "sh": 1209,
+    "ch": 1209
+   },
+   "scroll": {
+    "x": 17,
+    "y": -128.5,
+    "w": 341,
+    "h": 989.1,
+    "sw": 341,
+    "cw": 341,
+    "sh": 989,
+    "ch": 989
+   },
+   "dock": {
+    "x": 17,
+    "y": 747,
+    "w": 341,
+    "h": 65,
+    "sw": 341,
+    "cw": 341,
+    "sh": 64,
+    "ch": 64,
+    "padding": "10px",
+    "opacity": "1"
+   },
+   "dockTitle": {
+    "text": "已选 1 件",
+    "fontSize": "13px"
+   },
+   "dockSub": {
+    "text": "预览不保存，购买后自动穿上",
+    "fontSize": "12px",
+    "rect": {
+     "x": 27,
+     "y": 781.7,
+     "w": 160,
+     "h": 16.2,
+     "sw": 160,
+     "cw": 160,
+     "sh": 16,
+     "ch": 16
+    }
+   },
+   "dockBtns": [
+    {
+     "text": "清空",
+     "rect": {
+      "x": 191,
+      "y": 758,
+      "w": 32,
+      "h": 44,
+      "sw": 32,
+      "cw": 32,
+      "sh": 44,
+      "ch": 44
+     },
+     "font": "12px",
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(89, 96, 116)"
+    },
+    {
+     "text": "购买并穿戴·200",
+     "rect": {
+      "x": 227,
+      "y": 758,
+      "w": 121,
+      "h": 44,
+      "sw": 121,
+      "cw": 121,
+      "sh": 44,
+      "ch": 44
+     },
+     "font": "13px",
+     "bg": "rgb(90, 103, 216)",
+     "color": "rgb(255, 255, 255)"
+    }
+   ],
+   "cards": [
+    {
+     "rect": {
+      "x": 29,
+      "y": -120.5,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 36,
+      "y": -113.5,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "全卡王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 84
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 36,
+       "y": 25.3,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 36,
+       "y": 47.3,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 137.3,
+      "y": -120.5,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 144.3,
+      "y": -113.5,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "图鉴王冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 84
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 144.3,
+       "y": 25.3,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 144.3,
+       "y": 47.3,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 245.7,
+      "y": -120.5,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 252.7,
+      "y": -113.5,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "五科冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "成就奖励 · 不可购买",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 104,
+      "cw": 84
+     },
+     "price": {
+      "text": "",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 252.7,
+       "y": 25.3,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "",
+     "action": {
+      "text": "成就预览",
+      "rect": {
+       "x": 252.7,
+       "y": 47.3,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(247, 248, 252)",
+      "color": "rgb(101, 108, 126)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 29,
+      "y": 100.3,
+      "w": 100.3,
+      "h": 213.1
+     },
+     "mainH": 143.1,
+     "art": {
+      "x": 37,
+      "y": 108.3,
+      "w": 84.3,
+      "h": 69.1,
+      "sw": 84,
+      "cw": 84,
+      "sh": 69,
+      "ch": 69
+     },
+     "name": {
+      "text": "青衿学士冠",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "预览不保存",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(30, 58, 138)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 82,
+      "cw": 82
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 37,
+       "y": 245.4,
+       "w": 84.3,
+       "h": 18,
+       "sw": 84,
+       "cw": 84,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "取消试穿",
+      "rect": {
+       "x": 37,
+       "y": 267.4,
+       "w": 84.3,
+       "h": 38,
+       "sw": 84,
+       "cw": 84,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 137.3,
+      "y": 100.3,
+      "w": 100.3,
+      "h": 213.1
+     },
+     "mainH": 145.1,
+     "art": {
+      "x": 144.3,
+      "y": 107.3,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "经纬宽檐帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 144.3,
+       "y": 246.4,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 144.3,
+       "y": 268.4,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 245.7,
+      "y": 100.3,
+      "w": 100.3,
+      "h": 213.1
+     },
+     "mainH": 145.1,
+     "art": {
+      "x": 252.7,
+      "y": 107.3,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "明德贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "180",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 252.7,
+       "y": 246.4,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "180",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 252.7,
+       "y": 268.4,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 29,
+      "y": 321.4,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 36,
+      "y": 328.4,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "萌芽观察帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "200",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 36,
+       "y": 467.2,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "200",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 36,
+       "y": 489.2,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 137.3,
+      "y": 321.4,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 144.3,
+      "y": 328.4,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "元素贝雷帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "220",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 144.3,
+       "y": 467.2,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "220",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 144.3,
+       "y": 489.2,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    },
+    {
+     "rect": {
+      "x": 245.7,
+      "y": 321.4,
+      "w": 100.3,
+      "h": 212.8
+     },
+     "mainH": 144.8,
+     "art": {
+      "x": 252.7,
+      "y": 328.4,
+      "w": 86.3,
+      "h": 70.8,
+      "sw": 86,
+      "cw": 86,
+      "sh": 71,
+      "ch": 71
+     },
+     "name": {
+      "text": "小纸船航海帽",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": "700",
+      "webkitLineClamp": "2",
+      "h": 40,
+      "sh": 40
+     },
+     "sub": {
+      "text": "",
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "color": "rgb(101, 108, 126)",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden",
+      "h": 16,
+      "sh": 16,
+      "sw": 84,
+      "cw": 84
+     },
+     "price": {
+      "text": "260",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(154, 106, 18)",
+      "rect": {
+       "x": 252.7,
+       "y": 467.2,
+       "w": 86.3,
+       "h": 18,
+       "sw": 86,
+       "cw": 86,
+       "sh": 18,
+       "ch": 18
+      }
+     },
+     "priceText": "260",
+     "action": {
+      "text": "试穿",
+      "rect": {
+       "x": 252.7,
+       "y": 489.2,
+       "w": 86.3,
+       "h": 38,
+       "sw": 86,
+       "cw": 86,
+       "sh": 38,
+       "ch": 38
+      },
+      "backgroundColor": "rgb(240, 243, 255)",
+      "color": "rgb(30, 58, 138)",
+      "fontSize": "12px"
+     },
+     "pressFont": null
+    }
+   ],
+   "actionBottomRows": {
+    "10": [
+     305.4,
+     306.4,
+     306.4
+    ],
+    "32": [
+     527.2,
+     527.2,
+     527.2
+    ],
+    "-12": [
+     85.3,
+     85.3,
+     85.3
+    ]
+   },
+   "cardsTotal": 12,
+   "hasLoadMore": true,
+   "overflowX": false
+  },
+  "wardrobeTryonPreview": {
+   "stickyTitle": "试穿中 1 件",
+   "stickySub": "预览不保存，购买后自动穿上",
+   "previewMeta": null,
+   "previewTitle": null
+  },
+  "wardrobeShop": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "root": {
+    "x": 6,
+    "y": 182.6,
+    "w": 363,
+    "h": 629.4,
+    "sw": 363,
+    "cw": 363
+   },
+   "scroll": {
+    "x": 6,
+    "y": 381.6,
+    "w": 363,
+    "h": 365.4,
+    "sw": 363,
+    "cw": 363,
+    "sh": 1013,
+    "ch": 365,
+    "oy": "auto"
+   },
+   "cards": [
+    {
+     "w": 107.7,
+     "actionBottom": 601.4,
+     "sub": "成就奖励 · 不可购买"
+    },
+    {
+     "w": 107.7,
+     "actionBottom": 601.4,
+     "sub": "成就奖励 · 不可购买"
+    },
+    {
+     "w": 107.7,
+     "actionBottom": 601.4,
+     "sub": "成就奖励 · 不可购买"
+    },
+    {
+     "w": 107.7,
+     "actionBottom": 828.2,
+     "sub": "可金币购买"
+    },
+    {
+     "w": 107.7,
+     "actionBottom": 828.2,
+     "sub": "可金币购买"
+    },
+    {
+     "w": 107.7,
+     "actionBottom": 828.2,
+     "sub": "可金币购买"
+    }
+   ]
+  },
+  "companionDisabled": [
+   {
+    "cls": "companion-action is-disabled",
+    "opacity": "1",
+    "bg": "rgb(242, 244, 248)",
+    "border": "rgb(226, 230, 239)",
+    "title": {
+     "text": "喂饼干",
+     "fontSize": "15px",
+     "color": "rgb(89, 97, 115)"
+    },
+    "sub": {
+     "text": "金币不足 · 差 10",
+     "fontSize": "13px",
+     "color": "rgb(104, 111, 124)"
+    },
+    "icon": {
+     "opacity": "0.5",
+     "filter": "grayscale(0.35)"
+    },
+    "hasStudyLink": true
+   },
+   {
+    "cls": "companion-action is-disabled",
+    "opacity": "1",
+    "bg": "rgb(242, 244, 248)",
+    "border": "rgb(226, 230, 239)",
+    "title": {
+     "text": "伙伴出游",
+     "fontSize": "15px",
+     "color": "rgb(89, 97, 115)"
+    },
+    "sub": {
+     "text": "先完成今日答题",
+     "fontSize": "13px",
+     "color": "rgb(104, 111, 124)"
+    },
+    "icon": {
+     "opacity": "0.5",
+     "filter": "grayscale(0.35)"
+    },
+    "hasStudyLink": true
+   }
+  ],
+  "profile": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "userCard": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 138
+   },
+   "avatar": {
+    "x": 20,
+    "y": 20,
+    "w": 68,
+    "h": 68
+   },
+   "titleCard": {
+    "x": 16,
+    "y": 122,
+    "w": 343,
+    "h": 95
+   },
+   "resourceCard": {
+    "x": 16,
+    "y": 229,
+    "w": 343,
+    "h": 48
+   },
+   "firstMenu": {
+    "x": 16,
+    "y": 289,
+    "w": 343,
+    "h": 457
+   },
+   "badges": [
+    {
+     "cls": "menu-badge atlas-badge",
+     "text": "本周 0/8",
+     "bg": "rgb(240, 243, 255)",
+     "color": "rgb(30, 58, 138)",
+     "w": 60,
+     "h": 22
+    },
+    {
+     "cls": "menu-badge atlas-badge",
+     "text": "已收录 0/299",
+     "bg": "rgb(240, 243, 255)",
+     "color": "rgb(30, 58, 138)",
+     "w": 85.4,
+     "h": 22
+    }
+   ],
+   "iconSlot": {
+    "width": "24px",
+    "height": "24px",
+    "fontSize": "18px",
+    "lineHeight": "24px",
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "menuText": {
+    "fontSize": "16px"
+   }
+  },
+  "shop": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "rows": [
+    {
+     "name": "星际旅人",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "80 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 70.1,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "博学之士",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "知识王者",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "180 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 纸飞机",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 罗盘",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 沙漏",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 书页",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 月牙",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 云朵",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 铅笔",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 橡皮",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    },
+    {
+     "name": "普通 · 直尺",
+     "h": 64,
+     "priceText": null,
+     "ownedText": null,
+     "btnText": "120 金币",
+     "btnBg": "rgb(255, 246, 228)",
+     "btnColor": "rgb(180, 83, 9)",
+     "btnBorder": "rgba(0, 0, 0, 0)",
+     "btnW": 77.3,
+     "btnH": 44,
+     "btnFont": "13px",
+     "earn": null,
+     "docSw": 375
+    }
+   ]
+  },
+  "collection": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "head": {
+    "x": 12,
+    "y": 56,
+    "w": 351,
+    "h": 121
+   },
+   "help": {
+    "x": 259.4,
+    "y": 70,
+    "w": 87.6,
+    "h": 32
+   },
+   "firstSection": {
+    "x": 12,
+    "y": 189,
+    "w": 351,
+    "h": 344.6
+   },
+   "firstCell": {
+    "x": 26,
+    "y": 260.1,
+    "w": 62.2,
+    "h": 103
+   },
+   "cellH": 103,
+   "cells": [
+    {
+     "locked": false,
+     "name": "燧石火种",
+     "rarity": "普通",
+     "h": 103,
+     "images": 2
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 2",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    },
+    {
+     "locked": true,
+     "name": "未发现",
+     "rarity": "专属残片 0",
+     "h": 103,
+     "images": 0
+    }
+   ],
+   "hintVisible": false,
+   "foot": null
+  },
+  "collectionOwnedDetail": {
+   "mask": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 812
+   },
+   "detail": {
+    "x": 38.5,
+    "y": 72,
+    "w": 298,
+    "h": 494
+   },
+   "card": {
+    "x": 73.5,
+    "y": 84,
+    "w": 228,
+    "h": 334
+   },
+   "intro": {
+    "x": 50.5,
+    "y": 438,
+    "w": 274,
+    "h": 48
+   },
+   "gap": 20,
+   "rotor": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)"
+   },
+   "name": {
+    "fontSize": "20px",
+    "lineHeight": "28px"
+   },
+   "serial": {
+    "fontSize": "11px",
+    "lineHeight": "16px"
+   },
+   "introStyle": {
+    "fontSize": "15px",
+    "lineHeight": "24px"
+   },
+   "close": {
+    "x": 319,
+    "y": 12,
+    "w": 44,
+    "h": 44
+   },
+   "liveStatus": "3D · 可旋转",
+   "liveHint": "单指旋转 · 双指缩放"
+  },
+  "collectionLockedDetail": {
+   "className": "collection-detail is-locked subject-his",
+   "cardClass": "collection-detail-card",
+   "topText": "历史",
+   "name": "未发现",
+   "bottomText": "未获得",
+   "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+   "frags": "已攒专属残片 2通用残片 5",
+   "fullText": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+   "buttons": [
+    {
+     "text": "兑换藏品",
+     "bg": "rgb(90, 103, 216)",
+     "color": "rgb(255, 255, 255)",
+     "opacity": "1",
+     "h": 48,
+     "rect": {
+      "x": 50.5,
+      "y": 528,
+      "w": 274,
+      "h": 48
+     }
+    }
+   ],
+   "links": [
+    {
+     "text": "通用换专属 3:1",
+     "color": "rgb(30, 58, 138)"
+    },
+    {
+     "text": "通用残片兑换",
+     "color": "rgb(30, 58, 138)"
+    }
+   ],
+   "close": {
+    "x": 319,
+    "y": 12,
+    "w": 44,
+    "h": 44
+   },
+   "confirmPanel": false
+  },
+  "gameQuestion": {
+   "doc": {
+    "sw": 375,
+    "inner": 375,
+    "sh": 812
+   },
+   "navTitle": {
+    "x": 64,
+    "y": 10,
+    "w": 247,
+    "h": 24,
+    "right": 311
+   },
+   "progress": {
+    "x": 0,
+    "y": 44,
+    "w": 375,
+    "h": 45,
+    "right": 375,
+    "bottom": 89
+   },
+   "dock": {
+    "x": 327,
+    "y": 46.5,
+    "w": 40,
+    "h": 40,
+    "right": 367,
+    "bottom": 86.5
+   },
+   "line": {
+    "x": 248,
+    "y": 91.9,
+    "w": 111,
+    "h": 28.2,
+    "right": 359,
+    "bottom": 120.1
+   },
+   "lineRow": {
+    "x": 0,
+    "y": 89,
+    "w": 375,
+    "h": 34,
+    "right": 375,
+    "bottom": 123
+   },
+   "question": {
+    "x": 0,
+    "y": 123,
+    "w": 375,
+    "h": 414,
+    "right": 375,
+    "bottom": 537
+   },
+   "options": [
+    {
+     "rect": {
+      "x": 20,
+      "y": 241,
+      "w": 335,
+      "h": 60,
+      "bottom": 301
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 313,
+      "w": 335,
+      "h": 60,
+      "bottom": 373
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 385,
+      "w": 335,
+      "h": 60,
+      "bottom": 445
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 457,
+      "w": 335,
+      "h": 60,
+      "bottom": 517
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(255, 255, 255)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    }
+   ],
+   "gaps": [
+    12,
+    12,
+    12
+   ],
+   "result": null,
+   "footer": null,
+   "footerPad": null,
+   "gamePadBottom": "0px"
+  },
+  "gameFeedback": {
+   "doc": {
+    "sw": 375,
+    "inner": 375,
+    "sh": 926
+   },
+   "navTitle": {
+    "x": 64,
+    "y": 10,
+    "w": 247,
+    "h": 24,
+    "right": 311
+   },
+   "progress": {
+    "x": 0,
+    "y": -39,
+    "w": 375,
+    "h": 45,
+    "right": 375,
+    "bottom": 6
+   },
+   "dock": {
+    "x": 327,
+    "y": -36.5,
+    "w": 40,
+    "h": 40,
+    "right": 367,
+    "bottom": 3.5
+   },
+   "line": {
+    "x": 248,
+    "y": 8.9,
+    "w": 111,
+    "h": 28.2,
+    "right": 359,
+    "bottom": 37.1
+   },
+   "lineRow": {
+    "x": 0,
+    "y": 6,
+    "w": 375,
+    "h": 34,
+    "right": 375,
+    "bottom": 40
+   },
+   "question": {
+    "x": 0,
+    "y": 40,
+    "w": 375,
+    "h": 414,
+    "right": 375,
+    "bottom": 454
+   },
+   "options": [
+    {
+     "rect": {
+      "x": 20,
+      "y": 158,
+      "w": 335,
+      "h": 60,
+      "bottom": 218
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(253, 237, 238)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 230,
+      "w": 335,
+      "h": 60,
+      "bottom": 290
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(249, 250, 251)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 302,
+      "w": 335,
+      "h": 60,
+      "bottom": 362
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(249, 250, 251)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    },
+    {
+     "rect": {
+      "x": 20,
+      "y": 374,
+      "w": 335,
+      "h": 60,
+      "bottom": 434
+     },
+     "radius": "12px",
+     "opacity": "1",
+     "bg": "rgb(235, 247, 239)",
+     "label": {
+      "w": 32,
+      "h": 32
+     },
+     "text": {
+      "fontSize": "15px",
+      "whiteSpace": "pre-line",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "h": 22.5,
+      "sh": 23
+     }
+    }
+   ],
+   "gaps": [
+    12,
+    12,
+    12
+   ],
+   "result": {
+    "x": 0,
+    "y": 454,
+    "w": 375,
+    "h": 249.4,
+    "right": 375,
+    "bottom": 703.4
+   },
+   "footer": {
+    "x": 0,
+    "y": 687,
+    "w": 375,
+    "h": 125,
+    "right": 375,
+    "bottom": 812
+   },
+   "footerPad": "10px 20px",
+   "gamePadBottom": "140px"
+  },
+  "achievements": {
+   "doc": {
+    "sw": 375,
+    "inner": 375
+   },
+   "weekly": {
+    "borderRadius": "12px"
+   },
+   "panel": {
+    "borderRadius": "18px",
+    "boxShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+    "borderTopWidth": "0px"
+   },
+   "seriesCard": {
+    "borderRadius": "12px"
+   },
+   "tile": null,
+   "filter": null,
+   "focusItem": {
+    "borderRadius": "0px"
+   },
+   "fills": [
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "261.453px",
+     "cls": "fill is-near",
+     "inline": "width: 86%;"
+    },
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "258.422px",
+     "cls": "fill is-near",
+     "inline": "width: 85%;"
+    },
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "249.297px",
+     "cls": "fill is-near",
+     "inline": "width: 82%;"
+    },
+    {
+     "bg": "rgb(242, 169, 59)",
+     "w": "243.219px",
+     "cls": "fill is-near",
+     "inline": "width: 80%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "194.578px",
+     "cls": "fill",
+     "inline": "width: 64%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "30.0469px",
+     "cls": "fill",
+     "inline": "width: 20%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "15.0156px",
+     "cls": "fill",
+     "inline": "width: 10%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "37.5469px",
+     "cls": "fill",
+     "inline": "width: 25%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    },
+    {
+     "bg": "rgb(90, 103, 216)",
+     "w": "0px",
+     "cls": "fill",
+     "inline": "width: 0%;"
+    }
+   ]
+  }
+ }
+}

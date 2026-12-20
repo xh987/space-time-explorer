@@ -1,26 +1,32 @@
 <template>
   <view class="profile" :class="themeSkinClass">
-    <!-- 用户信息卡片 -->
+    <!-- P01：用户头部压缩，左上 68px 头像 + 右侧姓名/等级/EXP，编辑入口右上 -->
     <view class="user-card">
-      <view class="avatar-section">
+      <view class="user-head">
         <view class="avatar-frame" :class="levelFrameClass">
           <view class="avatar">
-            <UserAvatar :font="64" />
+            <UserAvatar :font="52" />
           </view>
         </view>
-      </view>
-      <text class="user-name">{{ store.user.nickname }}</text>
-      <text class="profile-edit-entry" @tap="openProfileEditor">编辑资料 ›</text>
-      <text class="user-level">Lv.{{ store.user.level }}{{ levelMaxed ? ' · 满级' : '' }}</text>
-      <text v-if="activeBadgeItem" class="user-badge">{{ activeBadgeItem.icon }} {{ activeBadgeItem.name }}</text>
-      <view v-if="collectionBadges.length" class="user-collection-badges">
-        <text v-for="badge in collectionBadges" :key="badge.key" class="user-collection-badge">🗿 {{ badge.text }}</text>
-      </view>
-      <view class="exp-section">
-        <view class="exp-bar">
-          <view class="exp-fill" :style="{ width: expPercent + '%' }"></view>
+        <view class="user-info">
+          <view class="user-name-row">
+            <text class="user-name">{{ store.user.nickname }}</text>
+            <text class="profile-edit-entry" data-action="edit-profile" @tap="openProfileEditor">编辑 ›</text>
+          </view>
+          <view class="user-meta-row">
+            <text class="user-level">Lv.{{ store.user.level }}{{ levelMaxed ? ' · 满级' : '' }}</text>
+            <text v-if="activeBadgeItem" class="user-badge">{{ activeBadgeItem.icon }} {{ activeBadgeItem.name }}</text>
+          </view>
+          <view class="exp-section">
+            <view class="exp-bar">
+              <view class="exp-fill" :style="{ width: expPercent + '%' }"></view>
+            </view>
+            <text class="exp-text">{{ levelMaxed ? ('已满级 · 累计 ' + store.user.exp + ' EXP') : (store.user.exp - store.expAtCurrentLevel(store.user.level) + ' / ' + store.expNeededForNextLevel(store.user.level) + ' EXP') }}</text>
+          </view>
+          <view v-if="collectionBadges.length" class="user-collection-badges">
+            <text v-for="badge in collectionBadges" :key="badge.key" class="user-collection-badge">🗿 {{ badge.text }}</text>
+          </view>
         </view>
-        <text class="exp-text">{{ levelMaxed ? ('已满级 · 累计 ' + store.user.exp + ' EXP') : (store.user.exp - store.expAtCurrentLevel(store.user.level) + ' / ' + store.expNeededForNextLevel(store.user.level) + ' EXP') }}</text>
       </view>
     </view>
 
@@ -179,7 +185,7 @@
       <view class="menu-item" @tap="showNotes = true">
         <text class="menu-icon-text">📝</text>
         <text class="menu-text">我的摘录</text>
-        <text class="menu-badge">{{ noteTotal }}</text>
+        <text v-if="noteTotal > 0" class="menu-badge is-neutral">{{ noteTotal }}</text>
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" @tap="showWrongQuestions">
@@ -191,7 +197,7 @@
       <view class="menu-item" @tap="openWrongBook">
         <text class="menu-icon-text">🗂️</text>
         <text class="menu-text">错题复习</text>
-        <text class="menu-badge atlas-badge" v-if="store.reviewBookCounts.due > 0">待复习 {{ store.reviewBookCounts.due }}</text>
+        <text class="menu-badge" v-if="store.reviewBookCounts.due > 0">待复习 {{ store.reviewBookCounts.due }}</text>
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="startWrongPractice">
@@ -496,19 +502,14 @@
                 <view class="shop-row-info">
                   <text class="shop-row-name">{{ item.name }}</text>
                   <text class="shop-row-sub">{{ item.desc }}</text>
+                  <text v-if="canEarnCoins(item.price, isOwned(item.id))" class="shop-row-earn" @tap.stop="goEarnCoins">去赚金币 ›</text>
                 </view>
-                <view v-if="!isOwned(item.id)" class="shop-row-price" :class="{ poor: store.user.coins < item.price }">
-                  <text class="shop-row-price-num">{{ item.price }}</text>
-                  <text class="shop-row-price-unit">金币</text>
-                </view>
-                <text v-else class="shop-row-owned">已拥有</text>
                 <view
                   class="shop-btn"
-                  :class="{ active: userStore.activeBadge === item.id, disabled: !isOwned(item.id) && store.user.coins < item.price }"
+                  :class="shopBtnClass(item.price, isOwned(item.id), userStore.activeBadge === item.id)"
                   @tap="isOwned(item.id) ? equip(item.id) : buy(item)"
                 >
-                  <text v-if="isOwned(item.id)" class="shop-btn-state">{{ userStore.activeBadge === item.id ? '使用中' : '佩戴' }}</text>
-                  <text v-else class="shop-btn-state" :class="{ poor: store.user.coins < item.price }">{{ store.user.coins < item.price ? '金币不足' : '购买' }}</text>
+                  <text class="shop-btn-state">{{ shopBtnState(item.price, isOwned(item.id), userStore.activeBadge === item.id, '使用中', '佩戴') }}</text>
                 </view>
               </view>
             </view>
@@ -550,19 +551,14 @@
                 <view class="shop-row-info">
                   <text class="shop-row-name">{{ tierName(item.tier) }} · {{ item.name }}</text>
                   <text class="shop-row-sub">{{ avatarSourceText(item) }}</text>
+                  <text v-if="canEarnCoins(item.price, avatarItemOwned(item))" class="shop-row-earn" @tap.stop="goEarnCoins">去赚金币 ›</text>
                 </view>
-                <view v-if="!avatarItemOwned(item)" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
-                  <text class="shop-row-price-num">{{ item.price }}</text>
-                  <text class="shop-row-price-unit">金币</text>
-                </view>
-                <text v-else class="shop-row-owned">已拥有</text>
                 <view
                   class="shop-btn"
-                  :class="{ active: userStore.avatar === item.id, disabled: !avatarItemOwned(item) && userStore.coins < item.price }"
+                  :class="shopBtnClass(item.price, avatarItemOwned(item), userStore.avatar === item.id)"
                   @tap="avatarItemOwned(item) ? useAvatarItem(item) : buyAvatarItem(item)"
                 >
-                  <text v-if="avatarItemOwned(item)" class="shop-btn-state">{{ userStore.avatar === item.id ? '使用中' : '使用' }}</text>
-                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
+                  <text class="shop-btn-state">{{ shopBtnState(item.price, avatarItemOwned(item), userStore.avatar === item.id, '使用中', '使用') }}</text>
                 </view>
               </view>
             </view>
@@ -600,19 +596,14 @@
                 <view class="shop-row-info">
                   <text class="shop-row-name">{{ item.name }}</text>
                   <text class="shop-row-sub">{{ item.available ? item.desc : ('第 ' + item.season + ' 季上架') }}</text>
+                  <text v-if="canEarnCoins(item.price, item.owned, item.available)" class="shop-row-earn" @tap.stop="goEarnCoins">去赚金币 ›</text>
                 </view>
-                <view v-if="!item.owned && item.available" class="shop-row-price" :class="{ poor: store.user.coins < item.price }">
-                  <text class="shop-row-price-num">{{ item.price }}</text>
-                  <text class="shop-row-price-unit">金币</text>
-                </view>
-                <text v-else-if="item.owned" class="shop-row-owned">已拥有</text>
-                <text v-else class="shop-row-owned">未上架</text>
                 <view
                   class="shop-btn"
-                  :class="{ active: isShopActive(item), disabled: (!item.owned && (!item.available || store.user.coins < item.price)) }"
+                  :class="shopBtnClass(item.price, item.owned, isShopActive(item), item.available)"
                   @tap="onShopTap(item)"
                 >
-                  <text class="shop-btn-state" :class="{ poor: !item.owned && item.available && store.user.coins < item.price }">{{ shopBtnText(item) }}</text>
+                  <text class="shop-btn-state">{{ shopBtnState(item.price, item.owned, isShopActive(item), '使用中', '使用', item.available) }}</text>
                 </view>
               </view>
             </view>
@@ -1000,6 +991,13 @@ onShow(() => {
   if (cardUnlock && cardUnlock.count > 0) {
     uni.showToast({ title: `答题解锁 ${cardUnlock.count} 张知识卡`, icon: 'none' })
   }
+  // C01：伙伴页「商店」快捷入口跳转后自动打开金币商店
+  try {
+    if (uni.getStorageSync('ste.pending-open-shop')) {
+      uni.removeStorageSync('ste.pending-open-shop')
+      openShop()
+    }
+  } catch (error) { /* 忽略存储异常 */ }
 })
 
 // 知识图鉴：已收录按实际拥有计数，与首页、图鉴页同一口径
@@ -1166,6 +1164,25 @@ const closeShop = () => {
   shopPartnerOpen.value = false
   showShop.value = false
   unlockPageScroll()
+}
+// S01：价格与购买动作合并成一个按钮；不足态白底描边 + 可读灰字，并给「去赚金币」入口
+const shopBtnState = (price, ownedFlag, activeFlag, activeWord = '使用中', useWord = '使用', availableFlag = true) => {
+  if (!availableFlag) return '未上架'
+  if (ownedFlag || !price) return activeFlag ? activeWord : useWord
+  if (userStore.coins < price) return `金币不足·差${price - userStore.coins}`
+  return `${price} 金币`
+}
+const shopBtnClass = (price, ownedFlag, activeFlag, availableFlag = true) => ({
+  'is-owned': Boolean(ownedFlag) || !availableFlag,
+  'is-active': Boolean(ownedFlag) && Boolean(activeFlag),
+  'is-poor': Boolean(availableFlag) && !ownedFlag && price > 0 && userStore.coins < price
+})
+const canEarnCoins = (price, ownedFlag, availableFlag = true) => (
+  Boolean(availableFlag) && !ownedFlag && price > 0 && userStore.coins < price
+)
+const goEarnCoins = () => {
+  closeShop()
+  uni.switchTab({ url: '/pages/index/index' })
 }
 // 商店分组汇总：入口与组头统一展示「已拥有/总数」
 const ownedBadgeCount = computed(() => shopItems.filter((i) => isOwned(i.id)).length)
@@ -2031,17 +2048,23 @@ const showDataStats = () => {
 <style lang="scss" scoped>
 .profile { min-height: calc(100 * var(--vh1)); background: $c-page; padding-bottom: $spr-64; }
 
+/* P01：头部压缩，头像 68px 左上，信息右侧，编辑入口右上；底部留出称号卡 16px 重叠位 */
 .user-card {
   background: $c-brand;
-  padding: $spr-64 $spr-40; text-align: center; color: $c-white;
+  padding: 16px 16px 28px; text-align: left; color: $c-white;
+  border-radius: 0 0 $r-lg $r-lg;
 }
-.avatar-section { display: flex; justify-content: center; margin-bottom: $spr-32; }
+.user-head { display: flex; align-items: flex-start; gap: 12px; }
+.user-info { flex: 1; min-width: 0; }
+.user-name-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.user-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.avatar-frame { flex: none; }
 .avatar {
   position: relative;
-  width: 160rpx;
-  height: 160rpx;
+  width: 68px;
+  height: 68px;
   box-sizing: border-box;
-  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.22);
   overflow: hidden;
@@ -2049,8 +2072,8 @@ const showDataStats = () => {
 /* 等级头像框：8 档纯 CSS 外环，不引入图片；未到 Lv4 时不加档位 class */
 .avatar-frame {
   display: inline-flex;
-  padding: 6rpx;
-  border: 4rpx solid transparent;
+  padding: 2px;
+  border: 2px solid transparent;
   border-radius: 50%;
   box-sizing: border-box;
 }
@@ -2082,21 +2105,22 @@ const showDataStats = () => {
   border-radius: 54rpx 54rpx 10rpx 10rpx;
   background: $c-surface;
 }
-.user-name { font-size: $fsr-48; font-weight: bold; display: block; margin-bottom: $spr-16; }
-.user-level { font-size: $fsr-32; color: $c-white; display: block; margin-bottom: $spr-40; }
-.user-badge { font-size: $fsr-24; color: $c-white; display: block; margin-top: -$spr-24; margin-bottom: $spr-32; }
-.user-collection-badges { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -$spr-24; margin-bottom: $spr-32; }
+.user-name { font-size: 20px; line-height: 27px; font-weight: bold; display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-level { font-size: 15px; line-height: 21px; color: $c-white; display: block; font-weight: bold; }
+.user-badge { font-size: 13px; line-height: 18px; color: $c-white; display: inline-block; }
+.user-collection-badges { display: flex; flex-wrap: wrap; margin-top: 6px; }
 .user-collection-badge {
-  font-size: 24rpx; color: $c-white;
-  padding: 4rpx 16rpx; margin: 4rpx;
+  font-size: 12px; line-height: 16px; color: $c-white;
+  padding: 3px 10px; margin: 2px 4px 2px 0;
   border-radius: $rr-pill;
   background: rgba(255, 255, 255, 0.18);
 }
-.user-badge + .user-collection-badges { margin-top: 0; }
 .profile-edit-entry {
-  display: inline-block; font-size: $fsr-24; color: rgba(255, 255, 255, 0.88);
-  padding: 4rpx 20rpx; margin-bottom: $spr-16;
-  border: 2rpx solid rgba(255, 255, 255, 0.4); border-radius: $rr-pill;
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; font-size: 13px; line-height: 18px; color: #fff;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.44); border-radius: $rr-pill;
+  background: rgba(255, 255, 255, 0.12);
 }
 /* 编辑资料：底部面板，头像网格只在打开时挂载图片 */
 .profile-editor-mask {
@@ -2107,7 +2131,7 @@ const showDataStats = () => {
 }
 .profile-editor {
   width: 100%; max-height: calc(84 * var(--vh1)); box-sizing: border-box;
-  background: $c-surface; border-radius: $rr-card $rr-card 0 0;
+  background: $c-surface; border-radius: $r-sheet $r-sheet 0 0;
   /* 底部留出 tabbar 高度，否则「取消/保存」会被底栏盖住 */
   padding: $spr-32 $spr-32 calc(120rpx + env(safe-area-inset-bottom));
   display: flex; flex-direction: column;
@@ -2160,27 +2184,29 @@ const showDataStats = () => {
 }
 .profile-editor-cancel { background: $c-bg; color: $c-ink-2; }
 .profile-editor-save { background: $c-brand; color: $c-white; font-weight: bold; }
-.exp-section { max-width: 300rpx; margin: 0 auto; }
-.exp-bar { height: 20rpx; background: rgba(255,255,255,0.3); border-radius: $rr-pill; overflow: hidden; margin-bottom: $spr-16; }
-.exp-fill { height: 100%; background: $grad-brand; border-radius: $rr-pill; transition: width $motion-slow ease; }
-.exp-text { font-size: $fsr-28; color: $c-white; }
+.exp-section { margin-top: 6px; }
+.exp-bar { height: 6px; background: rgba(255,255,255,0.3); border-radius: $rr-pill; overflow: hidden; margin-bottom: 3px; }
+.exp-fill { height: 100%; background: #fff; border-radius: $rr-pill; transition: width $motion-slow ease; }
+.exp-text { font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.92); }
 
+/* P01：称号卡上移，与头部底部重叠 16px，减少独立行 */
 .title-card {
-  background: $c-surface; margin: $spr-40; padding: $spr-32;
-  border-radius: $rr-card; box-shadow: $shadow-card;
+  position: relative; z-index: 2;
+  background: $c-surface; margin: -16px 16px 12px; padding: 12px 14px;
+  border-radius: $r-lg; box-shadow: $shadow-token;
 }
-.title-head { display: flex; align-items: center; justify-content: space-between; }
-.title-switch { font-size: 24rpx; color: $c-ink-3; }
-.title-main { display: flex; align-items: center; justify-content: space-between; }
-.title-name-row { display: flex; align-items: center; gap: 8rpx; min-width: 0; }
+.title-head { display: flex; align-items: center; justify-content: space-between; min-height: 20px; }
+.title-switch { font-size: 12px; line-height: 18px; color: #596173; }
+.title-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.title-name-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .title-flag {
-  font-size: 24rpx; color: $c-gold-ink; background: $c-gold-soft;
-  border-radius: 8rpx; padding: 2rpx 10rpx; flex: none;
+  font-size: 11px; line-height: 16px; color: $c-gold-ink; background: $c-gold-soft;
+  border-radius: $rr-pill; padding: 1px 8px; flex: none;
 }
-.title-name { font-size: $fsr-40; font-weight: bold; color: $c-brand-ink; }
-.title-meta { display: flex; flex-direction: column; align-items: flex-end; gap: $spr-8; }
-.title-book { font-size: $fsr-28; color: $c-ink-3; }
-.title-stars { font-size: $fsr-24; color: $c-ink-3; }
+.title-name { font-size: 20px; line-height: 26px; font-weight: bold; color: $c-brand-ink; }
+.title-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 0; }
+.title-book { font-size: 13px; line-height: 18px; color: #596173; }
+.title-stars { font-size: 12px; line-height: 16px; color: $c-ink-3; }
 
 /* 称号半屏：30 枚两列，内部滚动 */
 .title-mask {
@@ -2190,7 +2216,7 @@ const showDataStats = () => {
 }
 .title-sheet {
   width: 100%; max-height: calc(70 * var(--vh1)); background: $c-surface;
-  border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
+  border-radius: $r-sheet $r-sheet 0 0; display: flex; flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom);
 }
 .title-sheet-head { display: flex; align-items: center; padding: $spr-24 $spr-32 8rpx; }
@@ -2210,8 +2236,8 @@ const showDataStats = () => {
 .ts-group-title { display: block; font-size: 24rpx; font-weight: 600; color: $c-ink; margin: 8rpx 8rpx 10rpx; }
 .ts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; }
 .ts-item {
-  min-height: 44px; box-sizing: border-box; padding: 10rpx 16rpx;
-  border: 1rpx solid $c-gray-200; border-radius: $rr-16; background: $c-surface-2;
+  min-height: 44px; box-sizing: border-box; padding: 8px 12px;
+  border: 1rpx solid $c-gray-200; border-radius: $r-card; background: $c-surface-2;
   display: flex; flex-direction: column; justify-content: center;
 }
 .ts-item.on { border-color: var(--ts-accent); background: var(--ts-tint); }
@@ -2224,31 +2250,31 @@ const showDataStats = () => {
 /* 资源卡：一行摘要，大数字 + 小单位 */
 .resources-card {
   display: flex; align-items: center; justify-content: space-between;
-  background: $c-surface; margin: $spr-40; padding: $spr-24 $spr-32;
-  border-radius: $rr-card; box-shadow: $shadow-card;
+  background: $c-surface; margin: 0 16px 12px; padding: 12px 16px;
+  border-radius: $r-lg; box-shadow: $shadow-token;
 }
 .resource-item { display: flex; align-items: baseline; gap: 6rpx; }
-.resource-icon { font-size: 28rpx; display: inline-block; width: 32rpx; height: 32rpx; line-height: 32rpx; color: $c-gold-ink; align-self: center; }
+.resource-icon { font-size: 20px; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: $c-gold-ink; align-self: center; }
 .resource-icon-star { color: $c-warning; }
 .resource-value {
-  font-size: $fsr-40; font-weight: bold; color: $c-ink;
+  font-size: 20px; font-weight: bold; color: $c-ink;
   font-variant-numeric: tabular-nums; line-height: 1.1;
 }
-.resource-label { font-size: 24rpx; color: $c-ink-3; }
-.resource-divider { width: 1rpx; height: 32rpx; background: $c-line; }
+.resource-label { font-size: 13px; color: #596173; }
+.resource-divider { width: 1px; height: 18px; background: #E9ECF2; }
 
 /* 金币商店：个人页入口卡 */
 .shop-entry {
   display: flex; align-items: center;
-  background: $c-surface; margin: $spr-40; padding: $spr-32;
-  border-radius: $rr-card; box-shadow: $shadow-card;
+  background: $c-surface; margin: 0 16px 12px; padding: 14px 16px;
+  border-radius: $r-lg; box-shadow: $shadow-token;
 }
-.shop-entry-icon { font-size: $fsr-48; margin-right: $spr-24; }
+.shop-entry-icon { font-size: 24px; margin-right: 12px; }
 .shop-entry-info { flex: 1; min-width: 0; }
-.shop-entry-title { margin-bottom: $spr-8; }
-.shop-entry-sub { display: block; font-size: 24rpx; color: $c-gray-500; line-height: 1.45; }
-.shop-entry-coins { flex: none; margin-left: $spr-16; font-size: $fsr-24; color: $c-warning-text; }
-.shop-entry-arrow { flex: none; margin-left: $spr-16; font-size: $fsr-32; color: $c-gray-400; }
+.shop-entry-title { margin-bottom: 4px; }
+.shop-entry-sub { display: block; font-size: 13px; color: #596173; line-height: 1.45; }
+.shop-entry-coins { flex: none; margin-left: 8px; font-size: 13px; color: $c-warning-text; }
+.shop-entry-arrow { flex: none; margin-left: 8px; font-size: 17px; color: #6B7280; }
 
 /* 金币商店：独立展示层 */
 .shop-layer-mask {
@@ -2259,7 +2285,7 @@ const showDataStats = () => {
 }
 .shop-layer {
   width: 100%; max-height: calc(92 * var(--vh1)); min-height: 0; background: $c-surface;
-  border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
+  border-radius: $r-sheet $r-sheet 0 0; display: flex; flex-direction: column;
 }
 .shop-layer-head {
   display: flex; align-items: center;
@@ -2294,9 +2320,9 @@ const showDataStats = () => {
   overflow: hidden;
 }
 .shop-partner-entry {
-  display: flex; align-items: center; gap: $spr-16;
-  padding: 16rpx $spr-16; box-sizing: border-box;
-  background: $c-surface-2; border-radius: $rr-16;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px; box-sizing: border-box;
+  background: $c-surface-2; border-radius: $r-card;
 }
 .shop-partner-entry-icon {
   width: 64rpx; height: 64rpx; flex: none; border-radius: $rr-16;
@@ -2320,19 +2346,19 @@ const showDataStats = () => {
 .shop-group-title { font-size: 26rpx; font-weight: bold; color: $c-ink; }
 .shop-group-meta { font-size: 24rpx; color: $c-ink-3; }
 
-/* 商品行：图标 + 名称副题 + 价格 + 按钮，横向排布 */
-.shop-list { display: flex; flex-direction: column; gap: $spr-8; }
+/* 商品行：图标 + 名称/来源 + 单一动作按钮；价格与购买动作合并，不再左右重复 */
+.shop-list { display: flex; flex-direction: column; gap: 8px; }
 .shop-row {
-  display: flex; align-items: center; gap: $spr-16;
-  min-height: 80rpx; padding: 6rpx $spr-16; box-sizing: border-box;
-  background: $c-surface-2; border-radius: $rr-16;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 64px; padding: 8px 10px; box-sizing: border-box;
+  background: $c-surface-2; border-radius: $r-card;
 }
 .shop-row-thumb {
-  width: 56rpx; height: 56rpx; flex: none;
+  width: 32px; height: 32px; flex: none;
   display: flex; align-items: center; justify-content: center;
 }
-.shop-row-emoji { font-size: 32rpx; line-height: 1; }
-.shop-row-img { width: 56rpx; height: 56rpx; }
+.shop-row-emoji { font-size: 20px; line-height: 1; }
+.shop-row-img { width: 32px; height: 32px; }
 /* 个人头像商品缩略图：圆形裁切，图片走运行时路径 */
 .avatar-thumb { overflow: hidden; border-radius: 50%; }
 .avatar-thumb-img { width: 56rpx; height: 56rpx; display: block; }
@@ -2355,40 +2381,36 @@ const showDataStats = () => {
 .layer-thumb-img { position: absolute; display: block; }
 .layer-thumb-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 .layer-swatch { width: 100%; height: 100%; }
-.shop-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rpx; }
-.shop-row-name { font-size: 26rpx; font-weight: bold; color: $c-ink; line-height: 1.25; }
+.shop-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.shop-row-name { font-size: 15px; line-height: 20px; font-weight: bold; color: $c-ink; }
 .shop-row-sub {
-  font-size: 24rpx; color: $c-ink-3; line-height: 1.25;
+  font-size: 12px; color: #596173; line-height: 16px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.shop-row-price { display: flex; align-items: baseline; gap: 2rpx; flex: none; }
-.shop-row-price-num {
-  font-size: 28rpx; font-weight: bold; color: $c-gold-ink;
-  font-variant-numeric: tabular-nums; line-height: 1.2;
-}
-.shop-row-price-unit { font-size: 24rpx; color: $c-gold-ink; line-height: 1.2; }
-/* 金币不足：价格仍可读，只降到次级灰，与禁用态按钮区分 */
-.shop-row-price.poor .shop-row-price-num,
-.shop-row-price.poor .shop-row-price-unit { color: $c-gray-500; }
-.shop-row-owned { flex: none; font-size: 24rpx; color: $c-ink-3; }
+.shop-row-earn { display: inline-block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: bold; color: $c-brand-ink; }
+.shop-row-price { display: none; }
+.shop-row-owned { display: none; }
 
+/* S01：可购买 = 琥珀按钮含价格；不足 = 白底 + #D8DCE5 描边 + #596173 文字（对比 ≥4.5:1）；已拥有 = 浅紫「使用中」 */
 .shop-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 108rpx; padding: 0 16rpx; border-radius: $rr-pill;
+  min-height: 44px; padding: 0 12px; border-radius: $rr-pill;
+  border: 1px solid transparent;
   background: $c-gold-soft; flex: none; box-sizing: border-box;
 }
-.shop-btn.active { background: $c-gray-100; }
-.shop-btn.disabled { background: $c-gray-200; }
-/* 价格已独立成列，按钮只承担状态字 */
-.shop-btn-state { font-size: 24rpx; font-weight: bold; color: $c-warning-text; line-height: 1.2; }
-.shop-btn-state.poor { color: var(--c-ink-3); font-weight: normal; }
-.shop-btn.active .shop-btn-state { color: $c-brand-ink; }
+.shop-btn.is-owned { background: $c-brand-soft; border-color: rgba(90, 103, 216, 0.16); }
+.shop-btn.is-active { background: #ecfdf5; border-color: rgba(4, 120, 87, 0.18); }
+.shop-btn.is-poor { background: #fff; border-color: #D8DCE5; }
+.shop-btn-state { font-size: 13px; font-weight: bold; color: #B45309; line-height: 1.2; white-space: nowrap; }
+.shop-btn.is-poor .shop-btn-state { color: #596173; font-weight: 600; }
+.shop-btn.is-owned .shop-btn-state { color: $c-brand-ink; }
+.shop-btn.is-active .shop-btn-state { color: #047857; }
 
 /* 学习伙伴：入口卡 */
 .companion-card {
   display: flex; align-items: center;
-  background: $c-surface; margin: $spr-40; padding: $spr-32;
-  border-radius: $rr-card; box-shadow: $shadow-card;
+  background: $c-surface; margin: 0 16px 12px; padding: 14px 16px;
+  border-radius: $r-lg; box-shadow: $shadow-token;
 }
 /* 圆形头像自带浅色底与裁剪，外层只保留展示位尺寸 */
 .companion-entry-avatar {
@@ -2411,10 +2433,10 @@ const showDataStats = () => {
 /* 学习伙伴详情已迁移到 /packageQuiz/companion/companion（页面级滚动） */
 
 .settings-card {
-  background: $c-surface; margin: $spr-40; padding: $spr-32;
-  border-radius: $rr-card; box-shadow: $shadow-card;
+  background: $c-surface; margin: 0 16px 12px; padding: 14px 16px;
+  border-radius: $r-lg; box-shadow: $shadow-token;
 }
-.card-title { font-size: $fsr-32; font-weight: bold; color: $c-ink; margin-bottom: $spr-24; display: block; }
+.card-title { font-size: 17px; line-height: 24px; font-weight: bold; color: $c-ink; margin-bottom: 10px; display: block; }
 /* 外观三档：分段控件 */
 .theme-seg {
   display: flex; gap: $sp-8; background: $c-surface-2; border-radius: $r-12; padding: 4px;
@@ -2471,24 +2493,31 @@ const showDataStats = () => {
 .setting-hint { font-size: $fsr-24; color: $c-gray-500; margin-left: 44rpx; }
 
 .menu-section {
-  background: $c-surface; margin: $spr-40; padding: $spr-24 $spr-32;
-  border-radius: $rr-32; box-shadow: $shadow-1;
+  background: $c-surface; margin: 0 16px 12px; padding: 12px 14px;
+  border-radius: $r-lg; box-shadow: $shadow-token;
 }
-.section-title { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; margin-bottom: $spr-16; display: block; }
+.section-title { font-size: 17px; line-height: 24px; font-weight: bold; color: $c-gray-900; margin-bottom: 6px; display: block; }
 .menu-item {
-  display: flex; align-items: center; padding: $spr-24 0;
+  display: flex; align-items: center; padding: 12px 0;
   border-bottom: 1rpx solid $c-gray-100;
 }
 .menu-item:last-child { border-bottom: none; }
 .menu-item.disabled { opacity: 0.4; }
-.menu-icon-text { font-size: $fsr-36; margin-right: $spr-40; width: 48rpx; height: 48rpx; text-align: center; color: $c-gray-600; }
-.menu-text { flex: 1; font-size: $fsr-32; color: $c-gray-900; }
-.menu-badge {
-  background: $c-error-text; color: $c-surface; font-size: $fsr-24;
-  padding: 4rpx 14rpx; border-radius: $rr-pill; margin-right: $spr-16;
+/* X03：emoji / 定制图标统一 24×24 居中槽位、无底色 */
+.menu-icon-text {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; font-size: 18px; line-height: 24px;
+  margin-right: 14px; flex: none; text-align: center; color: $c-gray-600;
 }
-.atlas-badge { background: $c-brand; color: $c-white; }
-.menu-arrow { font-size: $fsr-28; color: $c-gray-300; }
+.menu-text { flex: 1; font-size: 16px; line-height: 22px; color: $c-gray-900; }
+.menu-badge {
+  background: $c-error-text; color: $c-surface; font-size: 12px; line-height: 18px;
+  padding: 2px 8px; border-radius: $rr-pill; margin-right: 8px; white-space: nowrap;
+}
+.menu-badge.is-neutral { background: #EEF0F4; color: #6B7280; }
+/* P02：进度型角标统一浅紫底深紫字，不再与操作提醒共用红色/实心蓝 */
+.atlas-badge { background: $c-brand-soft; color: $c-brand-ink; }
+.menu-arrow { font-size: 17px; color: #6B7280; }
 
 .about-row {
   display: flex; justify-content: space-between; align-items: center;
