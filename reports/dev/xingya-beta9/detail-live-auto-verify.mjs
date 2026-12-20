@@ -4,7 +4,7 @@
  * B. 自动出图：H5 已拥有有映射藏品打开详情即自动创建 canvas + 加载 GLB；无开关；
  *    768 静态图只在加载中占位（用请求闸门截取 placeholder 截图）→ 实时渲染后隐藏
  * C. 释放：关闭弹层释放 canvas 与 WebGL 上下文（created === lost）
- * D. 失败回退：GLB HTTP 500 / 超时 4s → 保留静态图、无 canvas、不白屏、上下文已释放
+ * D. 失败回退：GLB HTTP 500 / 超时 18s → 保留静态图、无 canvas、不白屏、上下文已释放
  * E. 竞态：快速连续切换藏品 + 快速开/关 → 始终最多 1 个 canvas、仅最新藏品渲染、结束后全部释放
  * F. 未获得：保持静态灰卡 + 通用星印，无 canvas/slot/GLB
  */
@@ -438,7 +438,7 @@ async function runProfile(browser, vp) {
           canvases: placeholder.totalCanvases,
           toggleCount: placeholder.toggleCount
         }
-        // 闸门持有期间用弹层裁剪 + CSS 分辨率 JPEG，几百毫秒内完成，避免触发 4s 加载超时
+        // 闸门持有期间用弹层裁剪 + CSS 分辨率 JPEG，几百毫秒内完成，避免触发 18s 加载超时
         const modalBox = await page.evaluate(() => {
           const r = document.querySelector('.collection-detail').getBoundingClientRect()
           return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: r.width, height: r.height }
@@ -491,7 +491,8 @@ async function runProfile(browser, vp) {
         if (!render || render.calls <= 0 || render.triangles <= 0) rowFail(`渲染统计异常 ${JSON.stringify(render)}`)
         if (canvases !== 1) rowFail(`debug canvas=${canvases}`)
       }
-      if (!live.sample || live.sample.glError !== 0 || !live.sample.content || live.sample.content.touchesEdge || live.sample.nonEmptyRatio < 0.02 || live.sample.avgLuminance < 14) rowFail(`画面采样异常 ${JSON.stringify(live.sample && { glError: live.sample.glError, nonEmptyRatio: live.sample.nonEmptyRatio, avg: live.sample.avgLuminance, content: live.sample.content })}`)
+      // 加地面投影后 content 包围盒含投影（his-005 投影与原 768 静态一样抵到舞台右缘），模型本体以 model 包围盒判定不裁切
+      if (!live.sample || live.sample.glError !== 0 || !live.sample.content || !live.sample.model || live.sample.model.touchesEdge || live.sample.nonEmptyRatio < 0.02 || live.sample.avgLuminance < 14) rowFail(`画面采样异常 ${JSON.stringify(live.sample && { glError: live.sample.glError, nonEmptyRatio: live.sample.nonEmptyRatio, avg: live.sample.avgLuminance, content: live.sample.content, model: live.sample.model })}`)
       if (first) await page.screenshot({ path: shot('detail-live') })
 
       const lostBefore = await page.evaluate(() => window.__ctxStats.lost)
@@ -592,13 +593,13 @@ async function runProfile(browser, vp) {
       await page.unroute('**/models/geo-001.glb', failHandler).catch(() => {})
     }
 
-    // ---------- D2. GLB 超时（4s）：保留静态图，不白屏 ----------
+    // ---------- D2. GLB 超时（18s）：保留静态图，不白屏 ----------
     {
       let timeoutHitResolve
       const timeoutHit = new Promise((resolve) => { timeoutHitResolve = resolve })
       const timeoutHandler = async (route) => {
         timeoutHitResolve()
-        await sleep(4600)
+        await sleep(18600)
         await route.abort().catch(() => {})
       }
       await page.route('**/models/geo-002.glb', timeoutHandler)
@@ -613,13 +614,13 @@ async function runProfile(browser, vp) {
         const slot = modal.querySelector('.collection-live-slot')
         const wrap = modal.querySelector('.collection-detail-stage > .collection-object-image')
         return Boolean(slot && !slot.classList.contains('is-ready') && modal.querySelectorAll('canvas').length === 0 && wrap && getComputedStyle(wrap).display !== 'none')
-      }, null, { timeout: 9000, polling: 100 })
+      }, null, { timeout: 26000, polling: 100 })
       const elapsed = Date.now() - t0
       await sleep(250)
       const state = await readCard()
       const fails = checkCardGeometry(state)
       const tCheck = (ok, msg) => { if (!ok) fails.push(msg) }
-      tCheck(elapsed >= 3800, `超时回退过快 elapsed=${elapsed}ms`)
+      tCheck(elapsed >= 17800, `超时回退过快 elapsed=${elapsed}ms`)
       tCheck(state.name === ITEM_BY_ID['geo-002'].name, `超时后藏品名称=${state.name}`)
       tCheck(state.img && state.img.wrapDisplay !== 'none', `超时后静态图未显示 display=${state.img && state.img.wrapDisplay}`)
       tCheck(state.img && state.img.complete && state.img.nw === 768 && state.img.src.includes('/images/detail-768/geo-002.webp'), `超时后静态图异常 ${JSON.stringify(state.img && { nw: state.img.nw, src: state.img.src })}`)

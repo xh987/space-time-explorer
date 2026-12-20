@@ -56,7 +56,7 @@ function withTimeout(signal, timeoutMs) {
 export function createGLBFetcher(options = {}) {
   const {
     cacheName = GLB_CACHE_NAME,
-    timeoutMs = 4000,
+    timeoutMs = 18000,
     usePersistentCache = true,
     useMemoryCache = true,
     fetchImpl = (...args) => fetch(...args)

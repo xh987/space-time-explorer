@@ -28,6 +28,23 @@ export const DESIGN_LIGHTING = Object.freeze({
   exposure: 1.04
 })
 
+/**
+ * 详情实时 3D 地面投影参数（参考 768 静态渲染的烘焙阴影：暖褐近黑、核心约 15–20% 透明度、柔和边缘）。
+ * 主光（key）作为唯一投影光源，方向沿用 DESIGN_LIGHTING.key 的相对位置；地面接收 ShadowMaterial。
+ */
+export const DESIGN_SHADOW = Object.freeze({
+  enabled: true,
+  color: 0x3b2f22,
+  opacity: 0.16,
+  mapSize: 512,
+  radius: 4,
+  bias: -0.0005,
+  boundsScale: 1.8,
+  groundSpanScale: 8,
+  groundOffsetScale: 0.002,
+  farScale: 4
+})
+
 function finiteOr(value, fallback) {
   if (value === null || value === undefined || value === '' || typeof value === 'boolean') return fallback
   const n = Number(value)

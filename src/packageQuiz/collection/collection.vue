@@ -186,6 +186,9 @@ const userStore = useUserStore()
 const gameStore = useGameStore()
 const H5 = process.env.UNI_PLATFORM === 'h5'
 const OBJECT_IMAGE_ROOT = '/static/collection-3d/v1.1'
+// GLB 首开需经移动网络拉取（实测 480kbps 弱网下 277KB 的 his-001 首帧约 14s，旧 4s 阈值直接回退静态），
+// 给到 18s；等待期间展示 768 静态图，只有真正失败/超时才回退静态。
+const LIVE_3D_TIMEOUT_MS = 18000
 
 // 五学科外观套装进度：收藏册学科 id（his/geo/mor/bio/che）通过 collectionSubjectId 桥接
 const suitStateByCollectionId = computed(() => {
@@ -341,7 +344,7 @@ const startLive3d = async (itemId) => {
   try {
     if (!liveViewer) {
       liveViewer = mod.getSharedCollectionViewer({
-        fetchTimeoutMs: 4000,
+        fetchTimeoutMs: LIVE_3D_TIMEOUT_MS,
         onFallback: fallbackToStatic,
         onContextLost: () => fallbackToStatic('context-lost')
       })
@@ -356,7 +359,7 @@ const startLive3d = async (itemId) => {
       container: slotEl,
       model: visual.model,
       camera: visual.camera,
-      timeoutMs: 4000
+      timeoutMs: LIVE_3D_TIMEOUT_MS
     })
     if (requestId !== liveRequestSeq) return
     if (ok && detail.value && detail.value.id === itemId) {

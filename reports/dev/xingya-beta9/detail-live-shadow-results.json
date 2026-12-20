@@ -1,0 +1,4152 @@
+{
+  "generatedAt": "2026-12-20T02:08:21.140Z",
+  "site": "/workspace/space-time-explorer-rbcsle3h/dist/build/h5",
+  "branch": "feat/xingya-beta9",
+  "baseCommit": "951c614",
+  "shadow": {
+    "opacity": 0.16,
+    "mapSize": 512,
+    "radius": 4,
+    "pcfType": 1
+  },
+  "results": [
+    {
+      "profile": "430x932-dpr2",
+      "viewport": "430x932",
+      "dpr": 2,
+      "rpxPx": 0.57,
+      "items": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 0,
+              "lost": 0
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 16192,
+              "ratio": 0.0275,
+              "alphaAvg": 39.4,
+              "alphaMax": 199,
+              "bbox": {
+                "minX": 0.24348958333333334,
+                "maxX": 0.8489583333333334,
+                "minY": 0.59375,
+                "maxY": 0.8411458333333334
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 889,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 1,
+              "lost": 1
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "燧石火种",
+            "serial": "NO. HIS-001",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.794,
+                  1.1483,
+                  5.6491
+                ],
+                "target": [
+                  -0.03156,
+                  0,
+                  0.03056
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.01821,
+                "poseDistance": 6.0182
+              },
+              "ndc": {
+                "minX": -0.6675,
+                "maxX": 0.6312,
+                "minY": -0.78,
+                "maxY": 0.6501,
+                "width": 1.2987,
+                "height": 1.43
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1071,
+                  -1.2,
+                  -0.4919
+                ],
+                "max": [
+                  1.044,
+                  1.2,
+                  0.553
+                ],
+                "size": [
+                  2.1512,
+                  2.4,
+                  1.045
+                ],
+                "center": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "render": {
+                "calls": 8,
+                "triangles": 2806
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 7,
+                "halfExtent": 3.0493,
+                "lightPosition": [
+                  -2.2316,
+                  6.5,
+                  4.2306
+                ],
+                "lightTarget": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.1968,
+              "avgLuminance": 115.1631,
+              "content": {
+                "minX": 0.2444,
+                "maxX": 0.8556,
+                "minY": 0.1778,
+                "maxY": 0.8444,
+                "centerX": 0.55,
+                "centerY": 0.5111,
+                "widthRatio": 0.6111,
+                "heightRatio": 0.6667,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2444,
+                "maxX": 0.7815,
+                "minY": 0.1778,
+                "maxY": 0.8037,
+                "centerX": 0.513,
+                "centerY": 0.4907,
+                "widthRatio": 0.537,
+                "heightRatio": 0.6259,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1921,
+                "ratio": 0.0264,
+                "lowerRightRatio": 0.7788,
+                "alphaAvg": 36.8584,
+                "alphaMax": 95,
+                "minX": 0.2889,
+                "maxX": 0.8519,
+                "minY": 0.6815,
+                "maxY": 0.8407,
+                "centerX": 0.5704,
+                "centerY": 0.7611,
+                "widthRatio": 0.563,
+                "heightRatio": 0.1593,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0264,
+              "ratioStatic": 0.0275,
+              "ratioRel": 0.96,
+              "alphaAvgLive": 36.8584,
+              "alphaAvgStatic": 39.4,
+              "lowerRightRatio": 0.7788
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "id": "his-005",
+          "name": "竹简",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 2,
+              "lost": 2
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 15562,
+              "ratio": 0.0264,
+              "alphaAvg": 37.7,
+              "alphaMax": 192,
+              "bbox": {
+                "minX": 0.19921875,
+                "maxX": 0.9986979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8736979166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 551,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 4,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 3,
+              "lost": 3
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "竹简",
+            "serial": "NO. HIS-005",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6841,
+                  1.0593,
+                  5.1831
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.55184,
+                "poseDistance": 5.5518
+              },
+              "ndc": {
+                "minX": -0.6644,
+                "maxX": 0.6978,
+                "minY": -0.78,
+                "maxY": 0.7118,
+                "width": 1.3622,
+                "height": 1.4918
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1276,
+                  -1.2,
+                  -0.2266
+                ],
+                "max": [
+                  1.1276,
+                  1.2,
+                  0.2266
+                ],
+                "size": [
+                  2.2552,
+                  2.4,
+                  0.4531
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4170
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 5,
+                "halfExtent": 2.9919,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.4264,
+              "avgLuminance": 144.724,
+              "content": {
+                "minX": 0.2,
+                "maxX": 1,
+                "minY": 0.1481,
+                "maxY": 0.8741,
+                "centerX": 0.6,
+                "centerY": 0.5111,
+                "widthRatio": 0.8,
+                "heightRatio": 0.7259,
+                "touchesEdge": true
+              },
+              "model": {
+                "minX": 0.2,
+                "maxX": 0.8333,
+                "minY": 0.1481,
+                "maxY": 0.8667,
+                "centerX": 0.5167,
+                "centerY": 0.5074,
+                "widthRatio": 0.6333,
+                "heightRatio": 0.7185,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1819,
+                "ratio": 0.025,
+                "lowerRightRatio": 0.8846,
+                "alphaAvg": 36.3766,
+                "alphaMax": 95,
+                "minX": 0.2333,
+                "maxX": 1,
+                "minY": 0.7037,
+                "maxY": 0.8704,
+                "centerX": 0.6167,
+                "centerY": 0.787,
+                "widthRatio": 0.7667,
+                "heightRatio": 0.1667,
+                "touchesEdge": true
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.025,
+              "ratioStatic": 0.0264,
+              "ratioRel": 0.947,
+              "alphaAvgLive": 36.3766,
+              "alphaAvgStatic": 37.7,
+              "lowerRightRatio": 0.8846
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "id": "his-009",
+          "name": "指南针",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 4,
+              "lost": 4
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17916,
+              "ratio": 0.0304,
+              "alphaAvg": 39.6,
+              "alphaMax": 196,
+              "bbox": {
+                "minX": 0.234375,
+                "maxX": 0.9361979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8424479166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 1048,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 6,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 5,
+              "lost": 5
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "指南针",
+            "serial": "NO. HIS-009",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6409,
+                  1.0322,
+                  5.0502
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.40949,
+                "poseDistance": 5.4095
+              },
+              "ndc": {
+                "minX": -0.6161,
+                "maxX": 0.6535,
+                "minY": -0.78,
+                "maxY": 0.7317,
+                "width": 1.2696,
+                "height": 1.5117
+              },
+              "modelBounds": {
+                "min": [
+                  -1.0334,
+                  -1.2,
+                  -0.172
+                ],
+                "max": [
+                  1.0334,
+                  1.2,
+                  0.172
+                ],
+                "size": [
+                  2.0667,
+                  2.4,
+                  0.344
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 9,
+                "triangles": 6130
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 8,
+                "halfExtent": 2.8673,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.3068,
+              "avgLuminance": 139.3385,
+              "content": {
+                "minX": 0.2333,
+                "maxX": 0.9407,
+                "minY": 0.1407,
+                "maxY": 0.8444,
+                "centerX": 0.587,
+                "centerY": 0.4926,
+                "widthRatio": 0.7074,
+                "heightRatio": 0.7037,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2333,
+                "maxX": 0.8074,
+                "minY": 0.1407,
+                "maxY": 0.8296,
+                "centerX": 0.5204,
+                "centerY": 0.4852,
+                "widthRatio": 0.5741,
+                "heightRatio": 0.6889,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 2128,
+                "ratio": 0.0292,
+                "lowerRightRatio": 0.9337,
+                "alphaAvg": 37.1748,
+                "alphaMax": 128,
+                "minX": 0.3519,
+                "maxX": 0.9407,
+                "minY": 0.1741,
+                "maxY": 0.8444,
+                "centerX": 0.6463,
+                "centerY": 0.5093,
+                "widthRatio": 0.5889,
+                "heightRatio": 0.6704,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0292,
+              "ratioStatic": 0.0304,
+              "ratioRel": 0.9605,
+              "alphaAvgLive": 37.1748,
+              "alphaAvgStatic": 39.6,
+              "lowerRightRatio": 0.9337
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "id": "che-020",
+          "name": "炼金瓶",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 6,
+              "lost": 6
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17588,
+              "ratio": 0.0298,
+              "alphaAvg": 39.9,
+              "alphaMax": 197,
+              "bbox": {
+                "minX": 0.3203125,
+                "maxX": 0.8059895833333334,
+                "minY": 0.21354166666666666,
+                "maxY": 0.8385416666666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 1104,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 8,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 7,
+              "lost": 7
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "炼金瓶",
+            "serial": "NO. CHE-020",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.8495,
+                  1.1661,
+                  5.6923
+                ],
+                "target": [
+                  0,
+                  0.00269,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.09726,
+                "poseDistance": 6.0973
+              },
+              "ndc": {
+                "minX": -0.5141,
+                "maxX": 0.4424,
+                "minY": -0.78,
+                "maxY": 0.6384,
+                "width": 0.9566,
+                "height": 1.4184
+              },
+              "modelBounds": {
+                "min": [
+                  -0.6984,
+                  -1.1946,
+                  -0.6984
+                ],
+                "max": [
+                  0.6984,
+                  1.2,
+                  0.6984
+                ],
+                "size": [
+                  1.3969,
+                  2.3946,
+                  1.3969
+                ],
+                "center": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4782
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.1994,
+                "groundVisible": true,
+                "casters": 4,
+                "halfExtent": 2.7939,
+                "lightPosition": [
+                  -2.2,
+                  6.5027,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.1635,
+              "avgLuminance": 76.7492,
+              "content": {
+                "minX": 0.3148,
+                "maxX": 0.8111,
+                "minY": 0.1815,
+                "maxY": 0.8407,
+                "centerX": 0.563,
+                "centerY": 0.5111,
+                "widthRatio": 0.4963,
+                "heightRatio": 0.6593,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.3148,
+                "maxX": 0.6815,
+                "minY": 0.1815,
+                "maxY": 0.8296,
+                "centerX": 0.4981,
+                "centerY": 0.5056,
+                "widthRatio": 0.3667,
+                "heightRatio": 0.6481,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 2069,
+                "ratio": 0.0284,
+                "lowerRightRatio": 0.8584,
+                "alphaAvg": 37.9386,
+                "alphaMax": 95,
+                "minX": 0.3963,
+                "maxX": 0.8074,
+                "minY": 0.6852,
+                "maxY": 0.837,
+                "centerX": 0.6019,
+                "centerY": 0.7611,
+                "widthRatio": 0.4111,
+                "heightRatio": 0.1519,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0284,
+              "ratioStatic": 0.0298,
+              "ratioRel": 0.953,
+              "alphaAvgLive": 37.9386,
+              "alphaAvgStatic": 39.9,
+              "lowerRightRatio": 0.8584
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            }
+          }
+        }
+      ],
+      "slowShadowRef": null,
+      "checks": {
+        "allStatic": true,
+        "allLive": true,
+        "allReleased": true,
+        "noConsoleErrors": true
+      },
+      "consoleErrors": [],
+      "failures": [],
+      "requests": {
+        "glb": {
+          "his-001": 2,
+          "his-005": 2,
+          "his-009": 2,
+          "che-020": 2
+        },
+        "glbUrls": [
+          "his-001.glb",
+          "his-005.glb",
+          "his-009.glb",
+          "che-020.glb"
+        ]
+      },
+      "firstFrame": {
+        "perItem": {
+          "his-001": 889,
+          "his-005": 551,
+          "his-009": 1048,
+          "che-020": 1104
+        },
+        "min": 551,
+        "max": 1104,
+        "avg": 898
+      }
+    },
+    {
+      "profile": "430x932-dpr3",
+      "viewport": "430x932",
+      "dpr": 3,
+      "rpxPx": 0.57,
+      "items": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 0,
+              "lost": 0
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 16192,
+              "ratio": 0.0275,
+              "alphaAvg": 39.4,
+              "alphaMax": 199,
+              "bbox": {
+                "minX": 0.24348958333333334,
+                "maxX": 0.8489583333333334,
+                "minY": 0.59375,
+                "maxY": 0.8411458333333334
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 2405,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 1,
+              "lost": 1
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "燧石火种",
+            "serial": "NO. HIS-001",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.794,
+                  1.1483,
+                  5.6491
+                ],
+                "target": [
+                  -0.03156,
+                  0,
+                  0.03056
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.01821,
+                "poseDistance": 6.0182
+              },
+              "ndc": {
+                "minX": -0.6675,
+                "maxX": 0.6312,
+                "minY": -0.78,
+                "maxY": 0.6501,
+                "width": 1.2987,
+                "height": 1.43
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1071,
+                  -1.2,
+                  -0.4919
+                ],
+                "max": [
+                  1.044,
+                  1.2,
+                  0.553
+                ],
+                "size": [
+                  2.1512,
+                  2.4,
+                  1.045
+                ],
+                "center": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "render": {
+                "calls": 8,
+                "triangles": 2806
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 7,
+                "halfExtent": 3.0493,
+                "lightPosition": [
+                  -2.2316,
+                  6.5,
+                  4.2306
+                ],
+                "lightTarget": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.1968,
+              "avgLuminance": 115.1631,
+              "content": {
+                "minX": 0.2444,
+                "maxX": 0.8556,
+                "minY": 0.1778,
+                "maxY": 0.8444,
+                "centerX": 0.55,
+                "centerY": 0.5111,
+                "widthRatio": 0.6111,
+                "heightRatio": 0.6667,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2444,
+                "maxX": 0.7815,
+                "minY": 0.1778,
+                "maxY": 0.8037,
+                "centerX": 0.513,
+                "centerY": 0.4907,
+                "widthRatio": 0.537,
+                "heightRatio": 0.6259,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1921,
+                "ratio": 0.0264,
+                "lowerRightRatio": 0.7788,
+                "alphaAvg": 36.8584,
+                "alphaMax": 95,
+                "minX": 0.2889,
+                "maxX": 0.8519,
+                "minY": 0.6815,
+                "maxY": 0.8407,
+                "centerX": 0.5704,
+                "centerY": 0.7611,
+                "widthRatio": 0.563,
+                "heightRatio": 0.1593,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0264,
+              "ratioStatic": 0.0275,
+              "ratioRel": 0.96,
+              "alphaAvgLive": 36.8584,
+              "alphaAvgStatic": 39.4,
+              "lowerRightRatio": 0.7788
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "id": "his-005",
+          "name": "竹简",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 2,
+              "lost": 2
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 15562,
+              "ratio": 0.0264,
+              "alphaAvg": 37.7,
+              "alphaMax": 192,
+              "bbox": {
+                "minX": 0.19921875,
+                "maxX": 0.9986979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8736979166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 966,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 4,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 3,
+              "lost": 3
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 257.75,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "竹简",
+            "serial": "NO. HIS-005",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6841,
+                  1.0593,
+                  5.1831
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.55184,
+                "poseDistance": 5.5518
+              },
+              "ndc": {
+                "minX": -0.6644,
+                "maxX": 0.6978,
+                "minY": -0.78,
+                "maxY": 0.7118,
+                "width": 1.3622,
+                "height": 1.4918
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1276,
+                  -1.2,
+                  -0.2266
+                ],
+                "max": [
+                  1.1276,
+                  1.2,
+                  0.2266
+                ],
+                "size": [
+                  2.2552,
+                  2.4,
+                  0.4531
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4170
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 5,
+                "halfExtent": 2.9919,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.4264,
+              "avgLuminance": 144.724,
+              "content": {
+                "minX": 0.2,
+                "maxX": 1,
+                "minY": 0.1481,
+                "maxY": 0.8741,
+                "centerX": 0.6,
+                "centerY": 0.5111,
+                "widthRatio": 0.8,
+                "heightRatio": 0.7259,
+                "touchesEdge": true
+              },
+              "model": {
+                "minX": 0.2,
+                "maxX": 0.8333,
+                "minY": 0.1481,
+                "maxY": 0.8667,
+                "centerX": 0.5167,
+                "centerY": 0.5074,
+                "widthRatio": 0.6333,
+                "heightRatio": 0.7185,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1819,
+                "ratio": 0.025,
+                "lowerRightRatio": 0.8846,
+                "alphaAvg": 36.3766,
+                "alphaMax": 95,
+                "minX": 0.2333,
+                "maxX": 1,
+                "minY": 0.7037,
+                "maxY": 0.8704,
+                "centerX": 0.6167,
+                "centerY": 0.787,
+                "widthRatio": 0.7667,
+                "heightRatio": 0.1667,
+                "touchesEdge": true
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.025,
+              "ratioStatic": 0.0264,
+              "ratioRel": 0.947,
+              "alphaAvgLive": 36.3766,
+              "alphaAvgStatic": 37.7,
+              "lowerRightRatio": 0.8846
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "id": "his-009",
+          "name": "指南针",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 4,
+              "lost": 4
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17916,
+              "ratio": 0.0304,
+              "alphaAvg": 39.6,
+              "alphaMax": 196,
+              "bbox": {
+                "minX": 0.234375,
+                "maxX": 0.9361979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8424479166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 1227,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 6,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 5,
+              "lost": 5
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "指南针",
+            "serial": "NO. HIS-009",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6409,
+                  1.0322,
+                  5.0502
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.40949,
+                "poseDistance": 5.4095
+              },
+              "ndc": {
+                "minX": -0.6161,
+                "maxX": 0.6535,
+                "minY": -0.78,
+                "maxY": 0.7317,
+                "width": 1.2696,
+                "height": 1.5117
+              },
+              "modelBounds": {
+                "min": [
+                  -1.0334,
+                  -1.2,
+                  -0.172
+                ],
+                "max": [
+                  1.0334,
+                  1.2,
+                  0.172
+                ],
+                "size": [
+                  2.0667,
+                  2.4,
+                  0.344
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 9,
+                "triangles": 6130
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 8,
+                "halfExtent": 2.8673,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.3068,
+              "avgLuminance": 139.3385,
+              "content": {
+                "minX": 0.2333,
+                "maxX": 0.9407,
+                "minY": 0.1407,
+                "maxY": 0.8444,
+                "centerX": 0.587,
+                "centerY": 0.4926,
+                "widthRatio": 0.7074,
+                "heightRatio": 0.7037,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2333,
+                "maxX": 0.8074,
+                "minY": 0.1407,
+                "maxY": 0.8296,
+                "centerX": 0.5204,
+                "centerY": 0.4852,
+                "widthRatio": 0.5741,
+                "heightRatio": 0.6889,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 2128,
+                "ratio": 0.0292,
+                "lowerRightRatio": 0.9337,
+                "alphaAvg": 37.1748,
+                "alphaMax": 128,
+                "minX": 0.3519,
+                "maxX": 0.9407,
+                "minY": 0.1741,
+                "maxY": 0.8444,
+                "centerX": 0.6463,
+                "centerY": 0.5093,
+                "widthRatio": 0.5889,
+                "heightRatio": 0.6704,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0292,
+              "ratioStatic": 0.0304,
+              "ratioRel": 0.9605,
+              "alphaAvgLive": 37.1748,
+              "alphaAvgStatic": 39.6,
+              "lowerRightRatio": 0.9337
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "id": "che-020",
+          "name": "炼金瓶",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 6,
+              "lost": 6
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17588,
+              "ratio": 0.0298,
+              "alphaAvg": 39.9,
+              "alphaMax": 197,
+              "bbox": {
+                "minX": 0.3203125,
+                "maxX": 0.8059895833333334,
+                "minY": 0.21354166666666666,
+                "maxY": 0.8385416666666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 1152,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 8,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 7,
+              "lost": 7
+            },
+            "canvas": {
+              "clientW": 135,
+              "clientH": 135,
+              "attrW": 270,
+              "attrH": 270,
+              "display": "block",
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "stage": {
+              "clientW": 135,
+              "clientH": 135,
+              "offsetW": 135,
+              "offsetH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 135,
+              "clientH": 135,
+              "rect": {
+                "x": 152.82,
+                "y": 269.45,
+                "w": 125.78,
+                "h": 140.86
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "炼金瓶",
+            "serial": "NO. CHE-020",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.8495,
+                  1.1661,
+                  5.6923
+                ],
+                "target": [
+                  0,
+                  0.00269,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.09726,
+                "poseDistance": 6.0973
+              },
+              "ndc": {
+                "minX": -0.5141,
+                "maxX": 0.4424,
+                "minY": -0.78,
+                "maxY": 0.6384,
+                "width": 0.9566,
+                "height": 1.4184
+              },
+              "modelBounds": {
+                "min": [
+                  -0.6984,
+                  -1.1946,
+                  -0.6984
+                ],
+                "max": [
+                  0.6984,
+                  1.2,
+                  0.6984
+                ],
+                "size": [
+                  1.3969,
+                  2.3946,
+                  1.3969
+                ],
+                "center": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4782
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.1994,
+                "groundVisible": true,
+                "casters": 4,
+                "halfExtent": 2.7939,
+                "lightPosition": [
+                  -2.2,
+                  6.5027,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.1635,
+              "avgLuminance": 76.7492,
+              "content": {
+                "minX": 0.3148,
+                "maxX": 0.8111,
+                "minY": 0.1815,
+                "maxY": 0.8407,
+                "centerX": 0.563,
+                "centerY": 0.5111,
+                "widthRatio": 0.4963,
+                "heightRatio": 0.6593,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.3148,
+                "maxX": 0.6815,
+                "minY": 0.1815,
+                "maxY": 0.8296,
+                "centerX": 0.4981,
+                "centerY": 0.5056,
+                "widthRatio": 0.3667,
+                "heightRatio": 0.6481,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 2069,
+                "ratio": 0.0284,
+                "lowerRightRatio": 0.8584,
+                "alphaAvg": 37.9386,
+                "alphaMax": 95,
+                "minX": 0.3963,
+                "maxX": 0.8074,
+                "minY": 0.6852,
+                "maxY": 0.837,
+                "centerX": 0.6019,
+                "centerY": 0.7611,
+                "widthRatio": 0.4111,
+                "heightRatio": 0.1519,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0284,
+              "ratioStatic": 0.0298,
+              "ratioRel": 0.953,
+              "alphaAvgLive": 37.9386,
+              "alphaAvgStatic": 39.9,
+              "lowerRightRatio": 0.8584
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            }
+          }
+        }
+      ],
+      "slowShadowRef": null,
+      "checks": {
+        "allStatic": true,
+        "allLive": true,
+        "allReleased": true,
+        "noConsoleErrors": true
+      },
+      "consoleErrors": [],
+      "failures": [],
+      "requests": {
+        "glb": {
+          "his-001": 2,
+          "his-005": 2,
+          "his-009": 2,
+          "che-020": 2
+        },
+        "glbUrls": [
+          "his-001.glb",
+          "his-005.glb",
+          "his-009.glb",
+          "che-020.glb"
+        ]
+      },
+      "firstFrame": {
+        "perItem": {
+          "his-001": 2405,
+          "his-005": 966,
+          "his-009": 1227,
+          "che-020": 1152
+        },
+        "min": 966,
+        "max": 2405,
+        "avg": 1438
+      }
+    },
+    {
+      "profile": "375x812-dpr2",
+      "viewport": "375x812",
+      "dpr": 2,
+      "rpxPx": 0.5,
+      "items": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 0,
+              "lost": 0
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 16192,
+              "ratio": 0.0275,
+              "alphaAvg": 39.4,
+              "alphaMax": 199,
+              "bbox": {
+                "minX": 0.24348958333333334,
+                "maxX": 0.8489583333333334,
+                "minY": 0.59375,
+                "maxY": 0.8411458333333334
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 477,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 1,
+              "lost": 1
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "燧石火种",
+            "serial": "NO. HIS-001",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.794,
+                  1.1483,
+                  5.6491
+                ],
+                "target": [
+                  -0.03156,
+                  0,
+                  0.03056
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.01821,
+                "poseDistance": 6.0182
+              },
+              "ndc": {
+                "minX": -0.6675,
+                "maxX": 0.6312,
+                "minY": -0.78,
+                "maxY": 0.6501,
+                "width": 1.2987,
+                "height": 1.43
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1071,
+                  -1.2,
+                  -0.4919
+                ],
+                "max": [
+                  1.044,
+                  1.2,
+                  0.553
+                ],
+                "size": [
+                  2.1512,
+                  2.4,
+                  1.045
+                ],
+                "center": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "render": {
+                "calls": 8,
+                "triangles": 2806
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 7,
+                "halfExtent": 3.0493,
+                "lightPosition": [
+                  -2.2316,
+                  6.5,
+                  4.2306
+                ],
+                "lightTarget": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.197,
+              "avgLuminance": 115.0151,
+              "content": {
+                "minX": 0.2415,
+                "maxX": 0.8559,
+                "minY": 0.178,
+                "maxY": 0.8432,
+                "centerX": 0.5487,
+                "centerY": 0.5106,
+                "widthRatio": 0.6144,
+                "heightRatio": 0.6653,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2415,
+                "maxX": 0.7839,
+                "minY": 0.178,
+                "maxY": 0.8051,
+                "centerX": 0.5127,
+                "centerY": 0.4915,
+                "widthRatio": 0.5424,
+                "heightRatio": 0.6271,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1463,
+                "ratio": 0.0263,
+                "lowerRightRatio": 0.7792,
+                "alphaAvg": 36.9535,
+                "alphaMax": 95,
+                "minX": 0.2881,
+                "maxX": 0.8517,
+                "minY": 0.6822,
+                "maxY": 0.8432,
+                "centerX": 0.5699,
+                "centerY": 0.7627,
+                "widthRatio": 0.5636,
+                "heightRatio": 0.161,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0263,
+              "ratioStatic": 0.0275,
+              "ratioRel": 0.9564,
+              "alphaAvgLive": 36.9535,
+              "alphaAvgStatic": 39.4,
+              "lowerRightRatio": 0.7792
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "id": "his-005",
+          "name": "竹简",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 2,
+              "lost": 2
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 15562,
+              "ratio": 0.0264,
+              "alphaAvg": 37.7,
+              "alphaMax": 192,
+              "bbox": {
+                "minX": 0.19921875,
+                "maxX": 0.9986979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8736979166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 470,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 4,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 3,
+              "lost": 3
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "竹简",
+            "serial": "NO. HIS-005",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6841,
+                  1.0593,
+                  5.1831
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.55184,
+                "poseDistance": 5.5518
+              },
+              "ndc": {
+                "minX": -0.6644,
+                "maxX": 0.6978,
+                "minY": -0.78,
+                "maxY": 0.7118,
+                "width": 1.3622,
+                "height": 1.4918
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1276,
+                  -1.2,
+                  -0.2266
+                ],
+                "max": [
+                  1.1276,
+                  1.2,
+                  0.2266
+                ],
+                "size": [
+                  2.2552,
+                  2.4,
+                  0.4531
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4170
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 5,
+                "halfExtent": 2.9919,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.4267,
+              "avgLuminance": 144.5674,
+              "content": {
+                "minX": 0.1992,
+                "maxX": 1,
+                "minY": 0.1483,
+                "maxY": 0.8729,
+                "centerX": 0.5996,
+                "centerY": 0.5106,
+                "widthRatio": 0.8008,
+                "heightRatio": 0.7246,
+                "touchesEdge": true
+              },
+              "model": {
+                "minX": 0.1992,
+                "maxX": 0.8347,
+                "minY": 0.1483,
+                "maxY": 0.8644,
+                "centerX": 0.5169,
+                "centerY": 0.5064,
+                "widthRatio": 0.6356,
+                "heightRatio": 0.7161,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1372,
+                "ratio": 0.0246,
+                "lowerRightRatio": 0.8848,
+                "alphaAvg": 36.4271,
+                "alphaMax": 95,
+                "minX": 0.2331,
+                "maxX": 1,
+                "minY": 0.7034,
+                "maxY": 0.8729,
+                "centerX": 0.6165,
+                "centerY": 0.7881,
+                "widthRatio": 0.7669,
+                "heightRatio": 0.1695,
+                "touchesEdge": true
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0246,
+              "ratioStatic": 0.0264,
+              "ratioRel": 0.9318,
+              "alphaAvgLive": 36.4271,
+              "alphaAvgStatic": 37.7,
+              "lowerRightRatio": 0.8848
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "id": "his-009",
+          "name": "指南针",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 4,
+              "lost": 4
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17916,
+              "ratio": 0.0304,
+              "alphaAvg": 39.6,
+              "alphaMax": 196,
+              "bbox": {
+                "minX": 0.234375,
+                "maxX": 0.9361979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8424479166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 548,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 6,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 5,
+              "lost": 5
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "指南针",
+            "serial": "NO. HIS-009",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6409,
+                  1.0322,
+                  5.0502
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.40949,
+                "poseDistance": 5.4095
+              },
+              "ndc": {
+                "minX": -0.6161,
+                "maxX": 0.6535,
+                "minY": -0.78,
+                "maxY": 0.7317,
+                "width": 1.2696,
+                "height": 1.5117
+              },
+              "modelBounds": {
+                "min": [
+                  -1.0334,
+                  -1.2,
+                  -0.172
+                ],
+                "max": [
+                  1.0334,
+                  1.2,
+                  0.172
+                ],
+                "size": [
+                  2.0667,
+                  2.4,
+                  0.344
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 9,
+                "triangles": 6130
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 8,
+                "halfExtent": 2.8673,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.3072,
+              "avgLuminance": 139.2875,
+              "content": {
+                "minX": 0.2331,
+                "maxX": 0.9407,
+                "minY": 0.1398,
+                "maxY": 0.8432,
+                "centerX": 0.5869,
+                "centerY": 0.4915,
+                "widthRatio": 0.7076,
+                "heightRatio": 0.7034,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2331,
+                "maxX": 0.8093,
+                "minY": 0.1398,
+                "maxY": 0.8305,
+                "centerX": 0.5212,
+                "centerY": 0.4852,
+                "widthRatio": 0.5763,
+                "heightRatio": 0.6907,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1625,
+                "ratio": 0.0292,
+                "lowerRightRatio": 0.936,
+                "alphaAvg": 37.0449,
+                "alphaMax": 128,
+                "minX": 0.3517,
+                "maxX": 0.9364,
+                "minY": 0.1737,
+                "maxY": 0.8432,
+                "centerX": 0.6441,
+                "centerY": 0.5085,
+                "widthRatio": 0.5847,
+                "heightRatio": 0.6695,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0292,
+              "ratioStatic": 0.0304,
+              "ratioRel": 0.9605,
+              "alphaAvgLive": 37.0449,
+              "alphaAvgStatic": 39.6,
+              "lowerRightRatio": 0.936
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "id": "che-020",
+          "name": "炼金瓶",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 6,
+              "lost": 6
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17588,
+              "ratio": 0.0298,
+              "alphaAvg": 39.9,
+              "alphaMax": 197,
+              "bbox": {
+                "minX": 0.3203125,
+                "maxX": 0.8059895833333334,
+                "minY": 0.21354166666666666,
+                "maxY": 0.8385416666666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 495,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 8,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 7,
+              "lost": 7
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "炼金瓶",
+            "serial": "NO. CHE-020",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.8495,
+                  1.1661,
+                  5.6923
+                ],
+                "target": [
+                  0,
+                  0.00269,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.09726,
+                "poseDistance": 6.0973
+              },
+              "ndc": {
+                "minX": -0.5141,
+                "maxX": 0.4424,
+                "minY": -0.78,
+                "maxY": 0.6384,
+                "width": 0.9566,
+                "height": 1.4184
+              },
+              "modelBounds": {
+                "min": [
+                  -0.6984,
+                  -1.1946,
+                  -0.6984
+                ],
+                "max": [
+                  0.6984,
+                  1.2,
+                  0.6984
+                ],
+                "size": [
+                  1.3969,
+                  2.3946,
+                  1.3969
+                ],
+                "center": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4782
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.1994,
+                "groundVisible": true,
+                "casters": 4,
+                "halfExtent": 2.7939,
+                "lightPosition": [
+                  -2.2,
+                  6.5027,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.1637,
+              "avgLuminance": 76.7632,
+              "content": {
+                "minX": 0.3136,
+                "maxX": 0.8136,
+                "minY": 0.1822,
+                "maxY": 0.839,
+                "centerX": 0.5636,
+                "centerY": 0.5106,
+                "widthRatio": 0.5,
+                "heightRatio": 0.6568,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.3136,
+                "maxX": 0.6822,
+                "minY": 0.1822,
+                "maxY": 0.8305,
+                "centerX": 0.4979,
+                "centerY": 0.5064,
+                "widthRatio": 0.3686,
+                "heightRatio": 0.6483,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1578,
+                "ratio": 0.0283,
+                "lowerRightRatio": 0.8593,
+                "alphaAvg": 37.7624,
+                "alphaMax": 95,
+                "minX": 0.411,
+                "maxX": 0.8093,
+                "minY": 0.6864,
+                "maxY": 0.839,
+                "centerX": 0.6102,
+                "centerY": 0.7627,
+                "widthRatio": 0.3983,
+                "heightRatio": 0.1525,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0283,
+              "ratioStatic": 0.0298,
+              "ratioRel": 0.9497,
+              "alphaAvgLive": 37.7624,
+              "alphaAvgStatic": 39.9,
+              "lowerRightRatio": 0.8593
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            }
+          }
+        }
+      ],
+      "slowShadowRef": null,
+      "checks": {
+        "allStatic": true,
+        "allLive": true,
+        "allReleased": true,
+        "noConsoleErrors": true
+      },
+      "consoleErrors": [],
+      "failures": [],
+      "requests": {
+        "glb": {
+          "his-001": 2,
+          "his-005": 2,
+          "his-009": 2,
+          "che-020": 2
+        },
+        "glbUrls": [
+          "his-001.glb",
+          "his-005.glb",
+          "his-009.glb",
+          "che-020.glb"
+        ]
+      },
+      "firstFrame": {
+        "perItem": {
+          "his-001": 477,
+          "his-005": 470,
+          "his-009": 548,
+          "che-020": 495
+        },
+        "min": 470,
+        "max": 548,
+        "avg": 498
+      }
+    },
+    {
+      "profile": "375x812-dpr3",
+      "viewport": "375x812",
+      "dpr": 3,
+      "rpxPx": 0.5,
+      "items": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 0,
+              "lost": 0
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 16192,
+              "ratio": 0.0275,
+              "alphaAvg": 39.4,
+              "alphaMax": 199,
+              "bbox": {
+                "minX": 0.24348958333333334,
+                "maxX": 0.8489583333333334,
+                "minY": 0.59375,
+                "maxY": 0.8411458333333334
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 613,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "ctxBefore": {
+              "created": 1,
+              "lost": 1
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "燧石火种",
+            "serial": "NO. HIS-001",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.794,
+                  1.1483,
+                  5.6491
+                ],
+                "target": [
+                  -0.03156,
+                  0,
+                  0.03056
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.01821,
+                "poseDistance": 6.0182
+              },
+              "ndc": {
+                "minX": -0.6675,
+                "maxX": 0.6312,
+                "minY": -0.78,
+                "maxY": 0.6501,
+                "width": 1.2987,
+                "height": 1.43
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1071,
+                  -1.2,
+                  -0.4919
+                ],
+                "max": [
+                  1.044,
+                  1.2,
+                  0.553
+                ],
+                "size": [
+                  2.1512,
+                  2.4,
+                  1.045
+                ],
+                "center": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "render": {
+                "calls": 8,
+                "triangles": 2806
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 7,
+                "halfExtent": 3.0493,
+                "lightPosition": [
+                  -2.2316,
+                  6.5,
+                  4.2306
+                ],
+                "lightTarget": [
+                  -0.0316,
+                  0,
+                  0.0306
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.197,
+              "avgLuminance": 115.0151,
+              "content": {
+                "minX": 0.2415,
+                "maxX": 0.8559,
+                "minY": 0.178,
+                "maxY": 0.8432,
+                "centerX": 0.5487,
+                "centerY": 0.5106,
+                "widthRatio": 0.6144,
+                "heightRatio": 0.6653,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2415,
+                "maxX": 0.7839,
+                "minY": 0.178,
+                "maxY": 0.8051,
+                "centerX": 0.5127,
+                "centerY": 0.4915,
+                "widthRatio": 0.5424,
+                "heightRatio": 0.6271,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1463,
+                "ratio": 0.0263,
+                "lowerRightRatio": 0.7792,
+                "alphaAvg": 36.9535,
+                "alphaMax": 95,
+                "minX": 0.2881,
+                "maxX": 0.8517,
+                "minY": 0.6822,
+                "maxY": 0.8432,
+                "centerX": 0.5699,
+                "centerY": 0.7627,
+                "widthRatio": 0.5636,
+                "heightRatio": 0.161,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0263,
+              "ratioStatic": 0.0275,
+              "ratioRel": 0.9564,
+              "alphaAvgLive": 36.9535,
+              "alphaAvgStatic": 39.4,
+              "lowerRightRatio": 0.7792
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "id": "his-005",
+          "name": "竹简",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 2,
+              "lost": 2
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 15562,
+              "ratio": 0.0264,
+              "alphaAvg": 37.7,
+              "alphaMax": 192,
+              "bbox": {
+                "minX": 0.19921875,
+                "maxX": 0.9986979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8736979166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 528,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 4,
+              "lost": 3
+            },
+            "ctxBefore": {
+              "created": 3,
+              "lost": 3
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 224.81,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "竹简",
+            "serial": "NO. HIS-005",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6841,
+                  1.0593,
+                  5.1831
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.55184,
+                "poseDistance": 5.5518
+              },
+              "ndc": {
+                "minX": -0.6644,
+                "maxX": 0.6978,
+                "minY": -0.78,
+                "maxY": 0.7118,
+                "width": 1.3622,
+                "height": 1.4918
+              },
+              "modelBounds": {
+                "min": [
+                  -1.1276,
+                  -1.2,
+                  -0.2266
+                ],
+                "max": [
+                  1.1276,
+                  1.2,
+                  0.2266
+                ],
+                "size": [
+                  2.2552,
+                  2.4,
+                  0.4531
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4170
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 5,
+                "halfExtent": 2.9919,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.4267,
+              "avgLuminance": 144.5674,
+              "content": {
+                "minX": 0.1992,
+                "maxX": 1,
+                "minY": 0.1483,
+                "maxY": 0.8729,
+                "centerX": 0.5996,
+                "centerY": 0.5106,
+                "widthRatio": 0.8008,
+                "heightRatio": 0.7246,
+                "touchesEdge": true
+              },
+              "model": {
+                "minX": 0.1992,
+                "maxX": 0.8347,
+                "minY": 0.1483,
+                "maxY": 0.8644,
+                "centerX": 0.5169,
+                "centerY": 0.5064,
+                "widthRatio": 0.6356,
+                "heightRatio": 0.7161,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1372,
+                "ratio": 0.0246,
+                "lowerRightRatio": 0.8848,
+                "alphaAvg": 36.4271,
+                "alphaMax": 95,
+                "minX": 0.2331,
+                "maxX": 1,
+                "minY": 0.7034,
+                "maxY": 0.8729,
+                "centerX": 0.6165,
+                "centerY": 0.7881,
+                "widthRatio": 0.7669,
+                "heightRatio": 0.1695,
+                "touchesEdge": true
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0246,
+              "ratioStatic": 0.0264,
+              "ratioRel": 0.9318,
+              "alphaAvgLive": 36.4271,
+              "alphaAvgStatic": 37.7,
+              "lowerRightRatio": 0.8848
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "id": "his-009",
+          "name": "指南针",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 4,
+              "lost": 4
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17916,
+              "ratio": 0.0304,
+              "alphaAvg": 39.6,
+              "alphaMax": 196,
+              "bbox": {
+                "minX": 0.234375,
+                "maxX": 0.9361979166666666,
+                "minY": 0.15364583333333334,
+                "maxY": 0.8424479166666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 643,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 6,
+              "lost": 5
+            },
+            "ctxBefore": {
+              "created": 5,
+              "lost": 5
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "指南针",
+            "serial": "NO. HIS-009",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.6409,
+                  1.0322,
+                  5.0502
+                ],
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 5.40949,
+                "poseDistance": 5.4095
+              },
+              "ndc": {
+                "minX": -0.6161,
+                "maxX": 0.6535,
+                "minY": -0.78,
+                "maxY": 0.7317,
+                "width": 1.2696,
+                "height": 1.5117
+              },
+              "modelBounds": {
+                "min": [
+                  -1.0334,
+                  -1.2,
+                  -0.172
+                ],
+                "max": [
+                  1.0334,
+                  1.2,
+                  0.172
+                ],
+                "size": [
+                  2.0667,
+                  2.4,
+                  0.344
+                ],
+                "center": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 9,
+                "triangles": 6130
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.2048,
+                "groundVisible": true,
+                "casters": 8,
+                "halfExtent": 2.8673,
+                "lightPosition": [
+                  -2.2,
+                  6.5,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.3072,
+              "avgLuminance": 139.2875,
+              "content": {
+                "minX": 0.2331,
+                "maxX": 0.9407,
+                "minY": 0.1398,
+                "maxY": 0.8432,
+                "centerX": 0.5869,
+                "centerY": 0.4915,
+                "widthRatio": 0.7076,
+                "heightRatio": 0.7034,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.2331,
+                "maxX": 0.8093,
+                "minY": 0.1398,
+                "maxY": 0.8305,
+                "centerX": 0.5212,
+                "centerY": 0.4852,
+                "widthRatio": 0.5763,
+                "heightRatio": 0.6907,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1625,
+                "ratio": 0.0292,
+                "lowerRightRatio": 0.936,
+                "alphaAvg": 37.0449,
+                "alphaMax": 128,
+                "minX": 0.3517,
+                "maxX": 0.9364,
+                "minY": 0.1737,
+                "maxY": 0.8432,
+                "centerX": 0.6441,
+                "centerY": 0.5085,
+                "widthRatio": 0.5847,
+                "heightRatio": 0.6695,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0292,
+              "ratioStatic": 0.0304,
+              "ratioRel": 0.9605,
+              "alphaAvgLive": 37.0449,
+              "alphaAvgStatic": 39.6,
+              "lowerRightRatio": 0.936
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "id": "che-020",
+          "name": "炼金瓶",
+          "failures": [],
+          "checks": {
+            "staticFallback768": true,
+            "liveShown": true
+          },
+          "static": {
+            "img": {
+              "display": "block",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+              "nw": 768,
+              "nh": 768
+            },
+            "canvases": 0,
+            "slot": {
+              "ready": false,
+              "display": "none"
+            },
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 6,
+              "lost": 6
+            },
+            "glbDelta": 1,
+            "shadow": {
+              "width": 768,
+              "height": 768,
+              "pixels": 17588,
+              "ratio": 0.0298,
+              "alphaAvg": 39.9,
+              "alphaMax": 197,
+              "bbox": {
+                "minX": 0.3203125,
+                "maxX": 0.8059895833333334,
+                "minY": 0.21354166666666666,
+                "maxY": 0.8385416666666666
+              }
+            },
+            "failures": []
+          },
+          "live": {
+            "firstLiveMs": 554,
+            "glbDelta": 1,
+            "ctx": {
+              "created": 8,
+              "lost": 7
+            },
+            "ctxBefore": {
+              "created": 7,
+              "lost": 7
+            },
+            "canvas": {
+              "clientW": 118,
+              "clientH": 118,
+              "attrW": 236,
+              "attrH": 236,
+              "display": "block",
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "stage": {
+              "clientW": 118,
+              "clientH": 118,
+              "offsetW": 118,
+              "offsetH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "slot": {
+              "ready": true,
+              "display": "block",
+              "clientW": 118,
+              "clientH": 118,
+              "rect": {
+                "x": 133.28,
+                "y": 235,
+                "w": 109.7,
+                "h": 122.84
+              }
+            },
+            "img": {
+              "display": "none",
+              "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp"
+            },
+            "totalCanvases": 1,
+            "toggleCount": 0,
+            "toggleText": 0,
+            "name": "炼金瓶",
+            "serial": "NO. CHE-020",
+            "debug": {
+              "camera": {
+                "fov": 35,
+                "aspect": 1,
+                "near": 0.05,
+                "far": 100,
+                "pixelRatio": 2,
+                "position": [
+                  1.8495,
+                  1.1661,
+                  5.6923
+                ],
+                "target": [
+                  0,
+                  0.00269,
+                  0
+                ],
+                "yawDegrees": -18,
+                "pitchDegrees": 11,
+                "rollDegrees": 0,
+                "specDistance": 6.09726,
+                "poseDistance": 6.0973
+              },
+              "ndc": {
+                "minX": -0.5141,
+                "maxX": 0.4424,
+                "minY": -0.78,
+                "maxY": 0.6384,
+                "width": 0.9566,
+                "height": 1.4184
+              },
+              "modelBounds": {
+                "min": [
+                  -0.6984,
+                  -1.1946,
+                  -0.6984
+                ],
+                "max": [
+                  0.6984,
+                  1.2,
+                  0.6984
+                ],
+                "size": [
+                  1.3969,
+                  2.3946,
+                  1.3969
+                ],
+                "center": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "render": {
+                "calls": 6,
+                "triangles": 4782
+              },
+              "shadow": {
+                "enabled": true,
+                "type": 1,
+                "opacity": 0.16,
+                "color": "#3b2f22",
+                "mapSize": 512,
+                "radius": 4,
+                "groundY": -1.1994,
+                "groundVisible": true,
+                "casters": 4,
+                "halfExtent": 2.7939,
+                "lightPosition": [
+                  -2.2,
+                  6.5027,
+                  4.2
+                ],
+                "lightTarget": [
+                  0,
+                  0.0027,
+                  0
+                ]
+              },
+              "canvases": 1,
+              "failed": false
+            },
+            "sample": {
+              "glError": 0,
+              "nonEmptyRatio": 0.1637,
+              "avgLuminance": 76.7632,
+              "content": {
+                "minX": 0.3136,
+                "maxX": 0.8136,
+                "minY": 0.1822,
+                "maxY": 0.839,
+                "centerX": 0.5636,
+                "centerY": 0.5106,
+                "widthRatio": 0.5,
+                "heightRatio": 0.6568,
+                "touchesEdge": false
+              },
+              "model": {
+                "minX": 0.3136,
+                "maxX": 0.6822,
+                "minY": 0.1822,
+                "maxY": 0.8305,
+                "centerX": 0.4979,
+                "centerY": 0.5064,
+                "widthRatio": 0.3686,
+                "heightRatio": 0.6483,
+                "touchesEdge": false
+              },
+              "shadow": {
+                "pixels": 1578,
+                "ratio": 0.0283,
+                "lowerRightRatio": 0.8593,
+                "alphaAvg": 37.7624,
+                "alphaMax": 95,
+                "minX": 0.411,
+                "maxX": 0.8093,
+                "minY": 0.6864,
+                "maxY": 0.839,
+                "centerX": 0.6102,
+                "centerY": 0.7627,
+                "widthRatio": 0.3983,
+                "heightRatio": 0.1525,
+                "touchesEdge": false
+              }
+            },
+            "shadowCompare": {
+              "ratioLive": 0.0283,
+              "ratioStatic": 0.0298,
+              "ratioRel": 0.9497,
+              "alphaAvgLive": 37.7624,
+              "alphaAvgStatic": 39.9,
+              "lowerRightRatio": 0.8593
+            },
+            "failures": []
+          },
+          "afterClose": {
+            "canvases": 0,
+            "slots": 0,
+            "detailOpen": false,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            }
+          }
+        }
+      ],
+      "slowShadowRef": null,
+      "checks": {
+        "allStatic": true,
+        "allLive": true,
+        "allReleased": true,
+        "noConsoleErrors": true
+      },
+      "consoleErrors": [],
+      "failures": [],
+      "requests": {
+        "glb": {
+          "his-001": 2,
+          "his-005": 2,
+          "his-009": 2,
+          "che-020": 2
+        },
+        "glbUrls": [
+          "his-001.glb",
+          "his-005.glb",
+          "his-009.glb",
+          "che-020.glb"
+        ]
+      },
+      "firstFrame": {
+        "perItem": {
+          "his-001": 613,
+          "his-005": 528,
+          "his-009": 643,
+          "che-020": 554
+        },
+        "min": 528,
+        "max": 643,
+        "avg": 585
+      }
+    }
+  ],
+  "slowNetwork": {
+    "viewport": "430x932",
+    "dpr": 2,
+    "kbps": 480,
+    "latencyMs": 120,
+    "consoleErrors": [],
+    "failures": [],
+    "elapsedMs": 14267,
+    "outcome": "live",
+    "glbRequests": 1,
+    "afterClose": {
+      "canvases": 0,
+      "ctx": {
+        "created": 1,
+        "lost": 1
+      }
+    }
+  }
+}

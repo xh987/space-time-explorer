@@ -9,7 +9,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { createGLBFetcher } from './collection-glb-cache.js'
 import {
-  DESIGN_CAMERA, DESIGN_LIGHTING, computeCameraPose, normalizeCamera
+  DESIGN_CAMERA, DESIGN_LIGHTING, DESIGN_SHADOW, computeCameraPose, normalizeCamera
 } from './collection-camera.mjs'
 
 function round4(value) {
@@ -85,6 +85,20 @@ function debugSnapshot(viewer) {
       calls: viewer.renderer.info.render.calls,
       triangles: viewer.renderer.info.render.triangles
     } : null,
+    shadow: viewer.shadowInfo ? {
+      enabled: Boolean(viewer.renderer && viewer.renderer.shadowMap.enabled),
+      type: viewer.renderer ? viewer.renderer.shadowMap.type : null,
+      opacity: viewer.shadowInfo.opacity,
+      color: viewer.shadowInfo.color,
+      mapSize: viewer.shadowInfo.mapSize,
+      radius: viewer.shadowInfo.radius,
+      groundY: viewer.shadowInfo.groundY,
+      groundVisible: Boolean(viewer.shadowGround && viewer.shadowGround.visible),
+      casters: viewer.shadowInfo.casters,
+      halfExtent: viewer.shadowInfo.halfExtent,
+      lightPosition: viewer.keyLight ? viewer.keyLight.position.toArray().map(round4) : null,
+      lightTarget: viewer.keyLight ? viewer.keyLight.target.position.toArray().map(round4) : null
+    } : null,
     models: viewer.root ? viewer.root.children.length : 0,
     canvases: typeof document !== 'undefined' ? document.querySelectorAll('canvas').length : 0
   }
@@ -107,31 +121,80 @@ function sampleCanvas(viewer) {
   let maxX = -1
   let minY = height
   let maxY = -1
-  for (let y = 0; y < height; y += 1) {
+  let modelMinX = width
+  let modelMaxX = -1
+  let modelMinY = height
+  let modelMaxY = -1
+  let shadowPixels = 0
+  let shadowLowerRight = 0
+  let shadowAlphaSum = 0
+  let shadowAlphaMax = 0
+  let shadowMinX = width
+  let shadowMaxX = -1
+  let shadowMinY = height
+  let shadowMaxY = -1
+  for (let row = 0; row < height; row += 1) {
+    const y = height - 1 - row
     for (let x = 0; x < width; x += 1) {
       const i = (y * width + x) * 4
-      if (pixels[i + 3] <= 8) continue
+      const alpha = pixels[i + 3]
+      if (alpha <= 8) continue
       nonEmpty += 1
       if (x < minX) minX = x
       if (x > maxX) maxX = x
-      if (y < minY) minY = y
-      if (y > maxY) maxY = y
+      if (row < minY) minY = row
+      if (row > maxY) maxY = row
       const lum = 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]
       luminance += lum
       if (lum > 24) bright += 1
+      // 地面投影（ShadowMaterial）是固定暖褐色的预乘半透明像素：R/G/B 与 alpha 比例恒定，
+      // 据此把投影与不透明模型、偏冷半透明玻璃区分开，统计投影像素与包围盒。
+      const r = pixels[i]
+      const g = pixels[i + 1]
+      const b = pixels[i + 2]
+      const isShadow = alpha > 12 && alpha < 140 &&
+        r >= g && g >= b &&
+        r >= alpha * 0.12 && r <= alpha * 0.22 &&
+        g >= alpha * 0.085 && g <= alpha * 0.15 &&
+        b >= alpha * 0.04 && b <= alpha * 0.1
+      if (isShadow) {
+        shadowPixels += 1
+        if (x * 2 > width && row * 2 > height) shadowLowerRight += 1
+        shadowAlphaSum += alpha
+        if (alpha > shadowAlphaMax) shadowAlphaMax = alpha
+        if (x < shadowMinX) shadowMinX = x
+        if (x > shadowMaxX) shadowMaxX = x
+        if (row < shadowMinY) shadowMinY = row
+        if (row > shadowMaxY) shadowMaxY = row
+      } else if (alpha > 25) {
+        if (x < modelMinX) modelMinX = x
+        if (x > modelMaxX) modelMaxX = x
+        if (row < modelMinY) modelMinY = row
+        if (row > modelMaxY) modelMaxY = row
+      }
     }
   }
-  const content = nonEmpty > 0 ? {
-    minX: round4(minX / width),
-    maxX: round4((maxX + 1) / width),
-    minY: round4(minY / height),
-    maxY: round4((maxY + 1) / height),
-    centerX: round4((minX + maxX + 1) / 2 / width),
-    centerY: round4((minY + maxY + 1) / 2 / height),
-    widthRatio: round4((maxX - minX + 1) / width),
-    heightRatio: round4((maxY - minY + 1) / height),
-    touchesEdge: minX <= 1 || maxX >= width - 2 || minY <= 1 || maxY >= height - 2
-  } : null
+  const bboxOf = (a, b, c, d) => (a <= b ? {
+    minX: round4(a / width),
+    maxX: round4((b + 1) / width),
+    minY: round4(c / height),
+    maxY: round4((d + 1) / height),
+    centerX: round4((a + b + 1) / 2 / width),
+    centerY: round4((c + d + 1) / 2 / height),
+    widthRatio: round4((b - a + 1) / width),
+    heightRatio: round4((d - c + 1) / height),
+    touchesEdge: a <= 1 || b >= width - 2 || c <= 1 || d >= height - 2
+  } : null)
+  const content = nonEmpty > 0 ? bboxOf(minX, maxX, minY, maxY) : null
+  const model = modelMinX <= modelMaxX ? bboxOf(modelMinX, modelMaxX, modelMinY, modelMaxY) : null
+  const shadow = shadowPixels > 0 ? {
+    pixels: shadowPixels,
+    ratio: round4(shadowPixels / (width * height)),
+    lowerRightRatio: round4(shadowLowerRight / shadowPixels),
+    alphaAvg: round4(shadowAlphaSum / shadowPixels),
+    alphaMax: shadowAlphaMax,
+    ...bboxOf(shadowMinX, shadowMaxX, shadowMinY, shadowMaxY)
+  } : { pixels: 0, ratio: 0, alphaAvg: 0, alphaMax: 0, minX: null, maxX: null, minY: null, maxY: null, centerX: null, centerY: null, touchesEdge: false }
   return {
     width,
     height,
@@ -141,6 +204,8 @@ function sampleCanvas(viewer) {
     bright,
     avgLuminance: nonEmpty ? round4(luminance / nonEmpty) : 0,
     content,
+    model,
+    shadow,
     glError: gl.getError()
   }
 }
@@ -167,7 +232,7 @@ function disposeModel(root) {
 export class CollectionLiveViewer {
   constructor(options = {}) {
     this.fetchGLB = options.fetchGLB || createGLBFetcher({
-      timeoutMs: options.fetchTimeoutMs || 4000,
+      timeoutMs: options.fetchTimeoutMs || 18000,
       usePersistentCache: options.usePersistentCache !== false
     })
     this.renderer = null
@@ -175,6 +240,9 @@ export class CollectionLiveViewer {
     this.camera = null
     this.root = null
     this.lights = []
+    this.keyLight = null
+    this.shadowGround = null
+    this.shadowInfo = null
     this.container = null
     this.resizeObserver = null
     this.requestSeq = 0
@@ -223,7 +291,10 @@ export class CollectionLiveViewer {
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = DESIGN_LIGHTING.exposure
-    renderer.shadowMap.enabled = false
+    renderer.shadowMap.enabled = DESIGN_SHADOW.enabled
+    renderer.shadowMap.type = THREE.PCFShadowMap
+    // 只在模型载入/切换时更新一次阴影贴图，后续 resize/draw 不重复渲染阴影通道
+    renderer.shadowMap.autoUpdate = false
 
     this.scene = new THREE.Scene()
     const pose = computeCameraPose(this.cameraSpec, 1)
@@ -236,12 +307,37 @@ export class CollectionLiveViewer {
     )
     const key = new THREE.DirectionalLight(DESIGN_LIGHTING.key.color, DESIGN_LIGHTING.key.intensity)
     key.position.fromArray(DESIGN_LIGHTING.key.position)
+    if (DESIGN_SHADOW.enabled) {
+      key.castShadow = true
+      key.shadow.mapSize.set(DESIGN_SHADOW.mapSize, DESIGN_SHADOW.mapSize)
+      key.shadow.radius = DESIGN_SHADOW.radius
+      key.shadow.bias = DESIGN_SHADOW.bias
+      key.shadow.normalBias = 0
+    }
+    this.keyLight = key
     const fill = new THREE.DirectionalLight(DESIGN_LIGHTING.fill.color, DESIGN_LIGHTING.fill.intensity)
     fill.position.fromArray(DESIGN_LIGHTING.fill.position)
     const rim = new THREE.DirectionalLight(DESIGN_LIGHTING.rim.color, DESIGN_LIGHTING.rim.intensity)
     rim.position.fromArray(DESIGN_LIGHTING.rim.position)
     this.lights = [hemi, key, fill, rim]
-    this.scene.add(hemi, key, fill, rim)
+    this.scene.add(hemi, key, key.target, fill, rim)
+    if (DESIGN_SHADOW.enabled) {
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.ShadowMaterial({
+          color: DESIGN_SHADOW.color,
+          opacity: DESIGN_SHADOW.opacity,
+          transparent: true,
+          depthWrite: false
+        })
+      )
+      ground.rotation.x = -Math.PI / 2
+      ground.receiveShadow = true
+      ground.visible = false
+      ground.renderOrder = -1
+      this.shadowGround = ground
+      this.scene.add(ground)
+    }
     this.root = new THREE.Group()
     this.scene.add(this.root)
 
@@ -318,7 +414,65 @@ export class CollectionLiveViewer {
       disposeModel(child)
     }
     this.modelBounds = null
+    this.shadowInfo = null
+    if (this.shadowGround) this.shadowGround.visible = false
     this.hideCanvas()
+  }
+
+  /**
+   * 模型载入后按包围盒摆放地面并拟合主光阴影相机：
+   * 主光方向沿用 DESIGN_LIGHTING.key 相对模型中心的偏移，地面只显示投影（ShadowMaterial）。
+   */
+  setupShadow(scene, box) {
+    if (!DESIGN_SHADOW.enabled || !this.shadowGround || !this.keyLight || !box || box.isEmpty()) return
+    const size = new THREE.Vector3()
+    const center = new THREE.Vector3()
+    const sphere = new THREE.Sphere()
+    box.getSize(size)
+    box.getCenter(center)
+    box.getBoundingSphere(sphere)
+    const maxDim = Math.max(size.x, size.y, size.z) || 1
+    const radius = Math.max(sphere.radius || maxDim * 0.5, 0.1)
+    const groundY = box.min.y - maxDim * DESIGN_SHADOW.groundOffsetScale
+    const span = maxDim * DESIGN_SHADOW.groundSpanScale
+    this.shadowGround.position.set(center.x, groundY, center.z)
+    this.shadowGround.scale.set(span, span, 1)
+    this.shadowGround.visible = true
+    this.shadowGround.material.opacity = DESIGN_SHADOW.opacity
+    this.shadowGround.material.color.setHex(DESIGN_SHADOW.color)
+
+    const keyOffset = new THREE.Vector3().fromArray(DESIGN_LIGHTING.key.position)
+    const offsetLength = keyOffset.length()
+    const key = this.keyLight
+    key.target.position.copy(center)
+    key.target.updateMatrixWorld()
+    key.position.copy(center).add(keyOffset)
+    const halfExtent = radius * DESIGN_SHADOW.boundsScale
+    const cam = key.shadow.camera
+    cam.left = -halfExtent
+    cam.right = halfExtent
+    cam.top = halfExtent
+    cam.bottom = -halfExtent
+    cam.near = Math.max(0.1, offsetLength - radius * 3)
+    cam.far = offsetLength + radius * DESIGN_SHADOW.farScale
+    cam.updateProjectionMatrix()
+
+    let casters = 0
+    scene.traverse((node) => {
+      if (!node.isMesh) return
+      node.castShadow = true
+      casters += 1
+    })
+    if (this.renderer) this.renderer.shadowMap.needsUpdate = true
+    this.shadowInfo = {
+      opacity: DESIGN_SHADOW.opacity,
+      color: `#${DESIGN_SHADOW.color.toString(16).padStart(6, '0')}`,
+      mapSize: DESIGN_SHADOW.mapSize,
+      radius: DESIGN_SHADOW.radius,
+      groundY: round4(groundY),
+      casters,
+      halfExtent: round4(halfExtent)
+    }
   }
 
   close() {
@@ -343,7 +497,7 @@ export class CollectionLiveViewer {
   }
 
   async open(options) {
-    const { url, container, model = '', timeoutMs = 4000, camera = null } = options
+    const { url, container, model = '', timeoutMs = 18000, camera = null } = options
     if (!url || !container || model === 'locked') return false
     const requestId = ++this.requestSeq
     if (this.abortController) this.abortController.abort()
@@ -388,8 +542,11 @@ export class CollectionLiveViewer {
           size: size.toArray().map(round4),
           center: center.toArray().map(round4)
         }
+        this.setupShadow(scene, box)
       } else {
         this.modelBounds = null
+        this.shadowInfo = null
+        if (this.shadowGround) this.shadowGround.visible = false
       }
       this.resize()
       this.renderer.domElement.hidden = false
@@ -416,6 +573,12 @@ export class CollectionLiveViewer {
       this.resizeObserver.disconnect()
       this.resizeObserver = null
     }
+    if (this.shadowGround) {
+      if (this.shadowGround.geometry) this.shadowGround.geometry.dispose()
+      if (this.shadowGround.material) this.shadowGround.material.dispose()
+      if (this.scene) this.scene.remove(this.shadowGround)
+      this.shadowGround = null
+    }
     if (this.renderer) {
       this.renderer.dispose()
       try { this.renderer.forceContextLoss() } catch (error) { /* noop */ }
@@ -424,6 +587,8 @@ export class CollectionLiveViewer {
     this.scene = null
     this.camera = null
     this.lights = []
+    this.keyLight = null
+    this.shadowInfo = null
     this.failed = false
     this.cameraSpec = normalizeCamera(null)
     this.cameraAspect = 1
