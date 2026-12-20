@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2026121503,
-  "apkVersion": 2027,
-  "apkVersionName": "2.1.5-beta.14",
+  "apkVersion": 2028,
+  "apkVersionName": "2.1.5",
   "publishedAt": "2026-12-16T18:32:29.779+08:00",
   "notes": "引子配图 B 层次版 6 张（历史七上9/14课、地理七上5/13课、生物七上1节/九下26节）；同包含 2026121502 题库修正 7 册分片，累计配图 9 张",
   "packages": {
