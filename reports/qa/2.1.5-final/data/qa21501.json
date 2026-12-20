@@ -1,0 +1,332 @@
+{
+  "name": "qa21501",
+  "startedAt": "2026-12-20T12:11:56.186Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "QA215-F-03-summary-name-375x812-dpr2",
+      "name": "QA-215-01：375 宽 AchievementUnlock 批量摘要 6 个 .summary-item-name 全部 ≥11px、无溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "批量摘要层展示 6 个 .summary-item-name（5 枚成就名 + 更多）"
+        },
+        {
+          "ok": true,
+          "msg": "375：6 个 .summary-item-name 全部 ≥11px"
+        },
+        {
+          "ok": true,
+          "msg": "375：实测 22rpx=11px（全部 11px，无 10px）"
+        },
+        {
+          "ok": true,
+          "msg": "6 个名称均未溢出容器（scrollWidth ≤ clientWidth，单行省略属性保留）"
+        },
+        {
+          "ok": true,
+          "msg": "摘要层与页面无横向溢出（面板在视口内）"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮 44×44 未回归"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 2,
+          "tag": "375x812-dpr2",
+          "expectFont": 11
+        },
+        "measured": {
+          "overlay": true,
+          "hash": "#/packageQuiz/achievements/achievements",
+          "title": "成就解锁",
+          "text": "✕ 🏆 成就解锁 获得 12 枚成就 展示前 5 枚，完整列表见成就墙 🏆 收藏家 🟩 基础扎实 🎯 初出茅庐 📗 渐入佳境 🌱 小有所成 +7 更多 全部收下 查看成就墙",
+          "names": [
+            {
+              "text": "收藏家",
+              "font": "11px",
+              "fontPx": 11,
+              "w": 58,
+              "h": 14.8,
+              "sw": 58,
+              "cw": 58,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "基础扎实",
+              "font": "11px",
+              "fontPx": 11,
+              "w": 58,
+              "h": 14.8,
+              "sw": 58,
+              "cw": 58,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "初出茅庐",
+              "font": "11px",
+              "fontPx": 11,
+              "w": 58,
+              "h": 14.8,
+              "sw": 58,
+              "cw": 58,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "渐入佳境",
+              "font": "11px",
+              "fontPx": 11,
+              "w": 58,
+              "h": 14.8,
+              "sw": 58,
+              "cw": 58,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "小有所成",
+              "font": "11px",
+              "fontPx": 11,
+              "w": 58,
+              "h": 14.8,
+              "sw": 58,
+              "cw": 58,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "更多",
+              "font": "11px",
+              "fontPx": 11,
+              "w": 58,
+              "h": 14.8,
+              "sw": 58,
+              "cw": 58,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            }
+          ],
+          "itemCount": 6,
+          "items": [
+            "🏆 收藏家",
+            "🟩 基础扎实",
+            "🎯 初出茅庐",
+            "📗 渐入佳境",
+            "🌱 小有所成",
+            "+7 更多"
+          ],
+          "list": {
+            "x": 58.5,
+            "right": 316.5,
+            "w": 258
+          },
+          "panel": {
+            "x": 37.5,
+            "right": 337.5,
+            "w": 300
+          },
+          "doc": {
+            "sw": 375,
+            "inner": 375,
+            "bodySw": 375
+          },
+          "overlayOverflow": 0,
+          "close": {
+            "w": 44,
+            "h": 44
+          }
+        }
+      }
+    },
+    {
+      "id": "QA215-F-03-summary-name-430x932-dpr2",
+      "name": "QA-215-01：430 宽 AchievementUnlock 批量摘要 6 个 .summary-item-name 全部 ≥11px、无溢出、430 不回归",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "批量摘要层展示 6 个 .summary-item-name（5 枚成就名 + 更多）"
+        },
+        {
+          "ok": true,
+          "msg": "430：不回归（22rpx 实测≈12.61px，全部 ≥11.4px；原 20rpx=11.4667px 亦 ≥11px）"
+        },
+        {
+          "ok": true,
+          "msg": "6 个名称均未溢出容器（scrollWidth ≤ clientWidth，单行省略属性保留）"
+        },
+        {
+          "ok": true,
+          "msg": "摘要层与页面无横向溢出（面板在视口内）"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮 44×44 未回归"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 2,
+          "tag": "430x932-dpr2",
+          "expectFont": 12.6
+        },
+        "measured": {
+          "overlay": true,
+          "hash": "#/packageQuiz/achievements/achievements",
+          "title": "成就解锁",
+          "text": "✕ 🏆 成就解锁 获得 12 枚成就 展示前 5 枚，完整列表见成就墙 🏆 收藏家 🟩 基础扎实 🎯 初出茅庐 📗 渐入佳境 🌱 小有所成 +7 更多 全部收下 查看成就墙",
+          "names": [
+            {
+              "text": "收藏家",
+              "font": "12.6133px",
+              "fontPx": 12.6133,
+              "w": 66.5,
+              "h": 17,
+              "sw": 67,
+              "cw": 67,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "基础扎实",
+              "font": "12.6133px",
+              "fontPx": 12.6133,
+              "w": 66.5,
+              "h": 17,
+              "sw": 67,
+              "cw": 67,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "初出茅庐",
+              "font": "12.6133px",
+              "fontPx": 12.6133,
+              "w": 66.5,
+              "h": 17,
+              "sw": 67,
+              "cw": 67,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "渐入佳境",
+              "font": "12.6133px",
+              "fontPx": 12.6133,
+              "w": 66.5,
+              "h": 17,
+              "sw": 67,
+              "cw": 67,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "小有所成",
+              "font": "12.6133px",
+              "fontPx": 12.6133,
+              "w": 66.5,
+              "h": 17,
+              "sw": 67,
+              "cw": 67,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            },
+            {
+              "text": "更多",
+              "font": "12.6133px",
+              "fontPx": 12.6133,
+              "w": 66.5,
+              "h": 17,
+              "sw": 67,
+              "cw": 67,
+              "overflowX": "hidden",
+              "whiteSpace": "nowrap",
+              "textOverflow": "ellipsis",
+              "truncated": false
+            }
+          ],
+          "itemCount": 6,
+          "items": [
+            "🏆 收藏家",
+            "🟩 基础扎实",
+            "🎯 初出茅庐",
+            "📗 渐入佳境",
+            "🌱 小有所成",
+            "+7 更多"
+          ],
+          "list": {
+            "x": 66.9,
+            "right": 363.1,
+            "w": 296.2
+          },
+          "panel": {
+            "x": 43,
+            "right": 387,
+            "w": 344
+          },
+          "doc": {
+            "sw": 430,
+            "inner": 430,
+            "bodySw": 430
+          },
+          "overlayOverflow": 0,
+          "close": {
+            "w": 44,
+            "h": 44
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 2,
+    "assertions": 11,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T12:12:13.119Z",
+  "passed": true
+}

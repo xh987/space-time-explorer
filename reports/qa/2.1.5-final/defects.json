@@ -1,0 +1,72 @@
+{
+  "version": "2.1.5",
+  "versionCode": 2028,
+  "commit": "4e7ce01d5aca9523b474e91a9243890361992eaf",
+  "branch": "qa/2.1.5-final-4e7ce01",
+  "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e7ce01.tar.gz",
+  "archiveSize": 44827321,
+  "archiveSha256": "fe869f5224f56c77c00ed3dc73e87ed870349f201d82041dd4142a0ff6b224cc",
+  "testDate": "2026-12-20",
+  "gate": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 0,
+    "p3": 0,
+    "blockingDefects": 0,
+    "p2Blocking": false,
+    "releaseVerdict": "可作为 2.1.5 / 2028 正式版发布：P0=0、P1=0、P2=0、P3=0。上轮阻断缺陷 QA-215-02 与 P2 QA-215-01 均已修复并通过定向复验（新用户/老用户三条路径无旧赠品残留与重复弹窗；375 批量摘要 6 名称 11px、430 12.61px 不回归）；旧件退款 54 件/账本/中断重跑、39 条 UI 关键项、205 货架/118 新服饰、100 收藏实时 3D、成就 23 项/老档升级、四档 430/375×DPR2/DPR3 无溢出均通过，consoleErrors/failedResponses/pageErrors=0。发布前待办（不计新缺陷）：packages.apk 仍指 2.1.4/2014 旧包；APK 未打包、环境无 adb 真机未验。"
+  },
+  "previousIssues": [
+    {
+      "id": "QA-215-02",
+      "previousSeverity": "P1",
+      "status": "已修复（复验通过）",
+      "title": "集卡成套赠品仍发放已下架旧件（hat-graduate/back-pack/ear-chain/hair-buns），新用户/已迁移老用户每次冷启动重复弹「旧件下架，已返还 0 金币」",
+      "fixSummary": "CARD_SET_GIFTS 不再发放旧赠品（grantGiftIfMissing 跳过 legacy 件）；normalizeCompanionFields 过滤 owned/layers 旧件；App.vue 迁移先于归一化执行且 migrated 仅按本次实际移除项/清槽判断；集卡面板旧赠品不再显示名称/图标（显示“已集齐”，副标题改为“查看收集册 ›”）",
+      "verifiedBy": [
+        "qa21502.mjs（5 tests / 78 assertions / 0 failed：新用户 430/375、四组集齐、老档 430/375）",
+        "reg2e.mjs（4 tests / 32 assertions / 0 failed：E1/E4 上轮失败项转通过）"
+      ],
+      "evidence": [
+        "logs/qa21502.log",
+        "data/qa21502.json",
+        "logs/reg2e.log",
+        "data/reg2e.json",
+        "screenshots/qa21502/",
+        "screenshots/reg2e/"
+      ]
+    },
+    {
+      "id": "QA-215-01",
+      "previousSeverity": "P2",
+      "status": "已修复（复验通过）",
+      "title": "375 宽 AchievementUnlock 批量摘要层 6 个 .summary-item-name 为 10px",
+      "fixSummary": "AchievementUnlock.vue .summary-item-name font-size 20rpx → 22rpx（375=11px，430=12.6133px）",
+      "verifiedBy": [
+        "qa21501.mjs（2 tests / 11 assertions / 0 failed：375 6 项均 11px、430 12.6133px、无溢出、关闭 44×44）",
+        "r215b.mjs（X01 375 转通过）",
+        "r215c.mjs（A03 430/375 通过）"
+      ],
+      "evidence": [
+        "logs/qa21501.log",
+        "data/qa21501.json",
+        "screenshots/qa21501/",
+        "logs/r215b.log",
+        "data/r215b.json"
+      ]
+    }
+  ],
+  "defects": [],
+  "knownReleaseTodos": [
+    {
+      "id": "KNOWN-APK-POINTER",
+      "item": "updates/version.json packages.apk 仍指 apk/spacetime-2.1.4-2014.apk（14,139,420 B，sha256 2b938179…789f），updates/apk 无 2.1.5 APK 实体。",
+      "handling": "按用户口径为发布前待办，不计新缺陷；打包 2.1.5 APK 后需替换指针/sha256/大小并复验更新链路。"
+    },
+    {
+      "id": "KNOWN-APK-UNVERIFIED",
+      "item": "本轮未打包 APK，环境无 adb；真机安装、Android WebView GPU、safe-area/刘海屏、U01 原生 latest/available 检查分支未验证。",
+      "handling": "H5 生产归档已等价验证；发布前需 Android 真机冒烟。"
+    }
+  ]
+}

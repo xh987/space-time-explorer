@@ -1,0 +1,406 @@
+{
+  "name": "reg2e",
+  "startedAt": "2026-12-20T12:20:41.663Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-R2-E1-achievements",
+      "name": "成就 23 项：3 个普通成就发 13 件入账、审核 4 件只闩锁不发放；成就墙 23 卡含“内容审核中”；二次启动幂等",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "成就数据 23 项 / 绑定奖励 100 件"
+        },
+        {
+          "ok": true,
+          "msg": "4 个成就已闩锁（3 普通 + 1 审核）"
+        },
+        {
+          "ok": true,
+          "msg": "普通成就奖励 13 件全部入库"
+        },
+        {
+          "ok": true,
+          "msg": "审核 4 件不发放、不写账本"
+        },
+        {
+          "ok": true,
+          "msg": "发放账本 13 条（achId:itemId）"
+        },
+        {
+          "ok": true,
+          "msg": "成就发放不改金币/经验（500/120）"
+        },
+        {
+          "ok": true,
+          "msg": "成就墙「星芽装扮」23 卡（实测 23）"
+        },
+        {
+          "ok": true,
+          "msg": "3 个普通成就显示已获得且奖励 chip 已拥有"
+        },
+        {
+          "ok": true,
+          "msg": "审核成就卡：进度已达成 · 内容审核中，奖励未拥有"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动幂等：owned 数不变、发饰账本 13 条不重复、审核件仍未发"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动不出现旧件迁移弹窗、不写 legacyItemRefunds（QA-215-02）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "achievements": [
+          "ach-first-answers",
+          "ach-first-ten-collectibles",
+          "ach-fragments-120",
+          "ach-content-bronze-review"
+        ],
+        "ownedCount": 13,
+        "ledgerCount": 13,
+        "coins": 500,
+        "exp": 120,
+        "wall": {
+          "tiles": 23,
+          "normalTiles": [
+            [
+              "开学新装扮",
+              "已获得"
+            ],
+            [
+              "初次拾遗",
+              "已获得"
+            ],
+            [
+              "残片储蓄罐",
+              "已获得"
+            ]
+          ]
+        },
+        "afterReload": {
+          "owned": 13,
+          "firstOwned": 13,
+          "ledger": 13,
+          "coins": 790,
+          "exp": 300,
+          "achievements": 16,
+          "removedOnRelaunch": [],
+          "legacyItemRefunds": {},
+          "modal": null
+        }
+      }
+    },
+    {
+      "id": "X215-R2-E2-oldsave",
+      "name": "老存档升级：金币/等级/经验/owned/11 层外观/6 收藏/23 残片/旧成就保留、不误发 88 件、无旧件弹窗、3D 正常渲染、二次启动持久",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧档首页渲染"
+        },
+        {
+          "ok": true,
+          "msg": "无“旧件下架”弹窗（该老档无旧 2D 件）"
+        },
+        {
+          "ok": true,
+          "msg": "金币 1234 / 等级 5 / 经验 430 / 答题 20 保留"
+        },
+        {
+          "ok": true,
+          "msg": "老档 17 件 owned 全保留且无额外误发"
+        },
+        {
+          "ok": true,
+          "msg": "10 个非空旧外观槽位全部保留（mask 为空）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 6 件 + 残片 23 保留"
+        },
+        {
+          "ok": true,
+          "msg": "5 项旧成就与旧账本保留"
+        },
+        {
+          "ok": true,
+          "msg": "totalAnswered=20 不触发补算补发，88 件成就绑定件未自动拥有"
+        },
+        {
+          "ok": true,
+          "msg": "旧外观在 3D 中正常渲染（含发色 hc-ink）"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动旧档持久、无退款/弹窗"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal": null,
+        "coins": 1234,
+        "level": 5,
+        "exp": 430,
+        "totalAnswered": 20,
+        "ownedCount": 17,
+        "collectionOwned": [
+          "bio-008",
+          "che-012",
+          "geo-001",
+          "his-001",
+          "his-005",
+          "mor-004"
+        ],
+        "fragments": 23,
+        "achievements": [
+          "first_blood",
+          "answer_30",
+          "correct_30",
+          "combo_5",
+          "review_50"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "hc-ink",
+          "headwear": "b6-hat-antenna",
+          "hairClip": "",
+          "ear": "cw2-ear-leaf",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "b6-glass-bolt",
+          "mask": "",
+          "iris": "b6-iris-galaxy",
+          "top": "top-robe",
+          "bottom": "b7-bottom-star-shorts",
+          "shoes": "b7-shoe-orbit-runner",
+          "gloves": "",
+          "back": "back-cape",
+          "tool": "b6-tool-pencil",
+          "badge": "",
+          "bg": ""
+        },
+        "look": {
+          "lookOk": true,
+          "hairColor": "hc-ink",
+          "look": {
+            "mood": "happy",
+            "headwear": "b6-hat-antenna",
+            "top": "top-robe",
+            "back": "back-cape",
+            "ear": "cw2-ear-leaf",
+            "glasses": "b6-glass-bolt",
+            "iris": "b6-iris-galaxy",
+            "tool": "b6-tool-pencil",
+            "bottom": "b7-bottom-star-shorts",
+            "shoes": "b7-shoe-orbit-runner",
+            "hairColor": "hc-ink"
+          }
+        },
+        "afterReload": {
+          "coins": 1234,
+          "owned": 17,
+          "fragments": 23,
+          "modal": null
+        }
+      }
+    },
+    {
+      "id": "X215-R2-E3-backfill",
+      "name": "老存档补算补发：30 题→成就 ach-first-answers 与 5 件音符发夹入库、旧账本/金币/经验保留、抽屉计数 5/46、二次启动不重复",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "无旧件弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "旧成就保留 + 补算闩锁 ach-first-answers"
+        },
+        {
+          "ok": true,
+          "msg": "补发 5 件音符发夹入库，旧 owned 保留"
+        },
+        {
+          "ok": true,
+          "msg": "旧金币账本 total_100 保留；新发饰账本 5 条"
+        },
+        {
+          "ok": true,
+          "msg": "补发不改金币/经验（500/430）"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱分类行联动：发夹 5/46（审核中 8）"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动不重复发放/记账，旧账本与金币/经验不变"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal": null,
+        "achievements": [
+          "total_100",
+          "suit_history",
+          "ach-first-answers"
+        ],
+        "owned": [
+          "ah1-clip-bow",
+          "ah1-clip-daisy",
+          "ah1-clip-key",
+          "ah1-clip-music",
+          "ah1-clip-pearl",
+          "hat-paper-boat",
+          "top-robe"
+        ],
+        "coins": 500,
+        "exp": 430,
+        "ledger": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl"
+        ],
+        "oldLedger": [
+          "total_100"
+        ],
+        "hairClipRow": {
+          "count": "5/46",
+          "status": "审核中 8"
+        },
+        "afterReload": {
+          "owned": 7,
+          "firstOwned": 7,
+          "ledger": 5,
+          "coins": 500,
+          "exp": 430
+        }
+      }
+    },
+    {
+      "id": "X215-R2-E4-cardset-gift",
+      "name": "【QA-215-02】新用户通过 BOSS 关解锁 5 张历史七上知识卡：集卡赠品仍写已下架旧件 hat-graduate，下次启动弹“旧件下架 已返还 0 金币”，再进个人页反复补发（复现缺陷，期望：新用户不弹迁移提示、旧件 0 残留）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "解锁 5 张历史七上知识卡后 owned 不应写入已下架旧件（实际写入 hat-graduate）"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板不应再宣传已下架旧件奖励（实际显示“赠 学士帽”）"
+        },
+        {
+          "ok": true,
+          "msg": "新用户下次启动不应弹“旧件下架”迁移提示（实际弹出：已返还 0 金币。已移除 1 件旧件）"
+        },
+        {
+          "ok": true,
+          "msg": "二次进入个人页后再次启动仍不弹迁移提示（实际每次启动都弹）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "afterProfile": {
+          "owned": [],
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "coins": 0
+        },
+        "cardSetPanel": [
+          "历史·七上 5/5 已集齐",
+          "历史·七下 0/5 未解锁",
+          "地理·七上 0/5 未解锁",
+          "道法·七上 0/5 未解锁"
+        ],
+        "beforeLaunch2": {
+          "owned": [],
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "coins": 0
+        },
+        "launch2": {
+          "modal": null,
+          "state": {
+            "owned": [],
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "coins": 0
+          }
+        },
+        "launch3": {
+          "afterProfileAgain": {
+            "owned": [],
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "coins": 0
+          },
+          "modal": null,
+          "state": {
+            "owned": [],
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "coins": 0
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 4,
+    "assertions": 32,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T12:22:51.918Z",
+  "passed": true
+}

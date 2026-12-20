@@ -1,0 +1,1873 @@
+{
+  "name": "qa21502",
+  "startedAt": "2026-12-20T12:10:36.159Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "QA215-F-01-newuser-430x932-dpr2",
+      "name": "QA-215-02① 新用户通关历史七上 1–5 课 BOSS 解锁 5 卡：owned 不含 4 件旧赠品；冷启动 2 次无「旧件下架 0 金币」弹窗；集卡面板无旧赠品名/图标",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "解锁历史七上 5 张知识卡（history:upper:1..5）"
+        },
+        {
+          "ok": true,
+          "msg": "解锁 5 卡后 owned 不含 hair-buns/hat-graduate/ear-chain/back-pack（实测 owned=[]）"
+        },
+        {
+          "ok": true,
+          "msg": "新用户无 legacyItemRefunds 账本记录"
+        },
+        {
+          "ok": true,
+          "msg": "解锁后无「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板 4 组状态：历史·七上 5/5「已集齐」，其余「未解锁」（不再显示“赠 学士帽”）"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板无 4 件旧赠品名/图标与“赠”字样"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #1（从伙伴页回首页整页加载）无弹窗、owned=[]、账本为空"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #1b（reload）无「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #1b owned=[]、账本为空（无 hat-graduate:0）"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页不弹「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页/伙伴页后 owned 仍为 []、未补发旧赠品、账本仍为空"
+        },
+        {
+          "ok": true,
+          "msg": "再次进入伙伴页集卡面板仍无旧赠品名/图标"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2（回首页整页加载）无弹窗、owned=[]、账本为空"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #3（再次 reload）无「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #3 owned=[]、账本为空、金币不变"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "fresh": {
+          "coins": 0,
+          "owned": [],
+          "cards": 0
+        },
+        "afterProfile": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "modAfterProfile": {
+          "count": 0,
+          "text": null
+        },
+        "panel": {
+          "groups": [
+            {
+              "text": "历史·七上 5/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "历史·七下 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "地理·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "道法·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            }
+          ],
+          "sub": "查看收集册 ›",
+          "text": "历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+          "htmlLen": 1946,
+          "nameHits": [],
+          "iconHits": [],
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "afterCompanion": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "launch0": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch1": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "revisit": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "panel2": {
+          "state": [
+            "已集齐",
+            "未解锁",
+            "未解锁",
+            "未解锁"
+          ],
+          "nameHits": [],
+          "iconHits": []
+        },
+        "launch2a": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch2": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "QA215-F-01-newuser-375x812-dpr2",
+      "name": "QA-215-02① 新用户通关历史七上 1–5 课 BOSS 解锁 5 卡：owned 不含 4 件旧赠品；冷启动 2 次无「旧件下架 0 金币」弹窗；集卡面板无旧赠品名/图标",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "解锁历史七上 5 张知识卡（history:upper:1..5）"
+        },
+        {
+          "ok": true,
+          "msg": "解锁 5 卡后 owned 不含 hair-buns/hat-graduate/ear-chain/back-pack（实测 owned=[]）"
+        },
+        {
+          "ok": true,
+          "msg": "新用户无 legacyItemRefunds 账本记录"
+        },
+        {
+          "ok": true,
+          "msg": "解锁后无「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板 4 组状态：历史·七上 5/5「已集齐」，其余「未解锁」（不再显示“赠 学士帽”）"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板无 4 件旧赠品名/图标与“赠”字样"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #1（从伙伴页回首页整页加载）无弹窗、owned=[]、账本为空"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #1b（reload）无「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #1b owned=[]、账本为空（无 hat-graduate:0）"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页不弹「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页/伙伴页后 owned 仍为 []、未补发旧赠品、账本仍为空"
+        },
+        {
+          "ok": true,
+          "msg": "再次进入伙伴页集卡面板仍无旧赠品名/图标"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2（回首页整页加载）无弹窗、owned=[]、账本为空"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #3（再次 reload）无「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #3 owned=[]、账本为空、金币不变"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "fresh": {
+          "coins": 0,
+          "owned": [],
+          "cards": 0
+        },
+        "afterProfile": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "modAfterProfile": {
+          "count": 0,
+          "text": null
+        },
+        "panel": {
+          "groups": [
+            {
+              "text": "历史·七上 5/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "历史·七下 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "地理·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "道法·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            }
+          ],
+          "sub": "查看收集册 ›",
+          "text": "历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+          "htmlLen": 1946,
+          "nameHits": [],
+          "iconHits": [],
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "afterCompanion": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "launch0": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch1": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "revisit": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "panel2": {
+          "state": [
+            "已集齐",
+            "未解锁",
+            "未解锁",
+            "未解锁"
+          ],
+          "nameHits": [],
+          "iconHits": []
+        },
+        "launch2a": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch2": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 0,
+            "owned": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {},
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "QA215-F-01b-all4groups",
+      "name": "QA-215-02① 附：四个集卡组均集齐（历史七上/七下、地理七上、道法七上各 5 张）时 4 件旧赠品均不写入 owned，面板 4 组「已集齐」、无旧赠品名/图标",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "拥有 4 组各 5 张知识卡（20 张）"
+        },
+        {
+          "ok": true,
+          "msg": "4 组集齐后 owned 仍为 []、legacyItemRefunds 仍为空（4 件旧赠品均不补发）"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板 4 组均显示「已集齐」"
+        },
+        {
+          "ok": true,
+          "msg": "面板无 4 件旧赠品名/图标与“赠”字样"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "afterProfile": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {},
+          "cards": [
+            "geography:upper:1",
+            "geography:upper:2",
+            "geography:upper:3",
+            "geography:upper:4",
+            "geography:upper:5",
+            "history:lower:21",
+            "history:lower:22",
+            "history:lower:23",
+            "history:lower:24",
+            "history:lower:25",
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5",
+            "morality:upper:1",
+            "morality:upper:2",
+            "morality:upper:3",
+            "morality:upper:4",
+            "morality:upper:5"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "panel": {
+          "groups": [
+            {
+              "text": "历史·七上 5/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "历史·七下 5/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "地理·七上 5/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "道法·七上 5/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            }
+          ],
+          "sub": "查看收集册 ›",
+          "text": "历史·七上 5/5 已集齐 历史·七下 5/5 已集齐 地理·七上 5/5 已集齐 道法·七上 5/5 已集齐",
+          "htmlLen": 1952,
+          "nameHits": [],
+          "iconHits": [],
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      }
+    },
+    {
+      "id": "QA215-F-02-oldsave-430x932-dpr2",
+      "name": "QA-215-02② 已迁移老档（含 6 张历史七上卡）首启仅弹一次汇总、账本=hair-short:180+hat-graduate:0、coins 500→680；访问个人/伙伴页后再重载 0 次弹窗、账本不变、金币不再增加、owned 不补发旧赠品",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首启仅 1 个汇总弹窗：旧件下架，已返还 180 金币。已移除 2 件旧件并清空对应穿戴。"
+        },
+        {
+          "ok": true,
+          "msg": "首启退款后金币 500→680（仅退 hair-short 180；hat-graduate 免费记 0）"
+        },
+        {
+          "ok": true,
+          "msg": "账本 {hair-short:180, hat-graduate:0}"
+        },
+        {
+          "ok": true,
+          "msg": "owned 仅保留新件 top-robe，无旧件/旧赠品"
+        },
+        {
+          "ok": true,
+          "msg": "旧穿戴层 hair 清空、新层 top 保留"
+        },
+        {
+          "ok": true,
+          "msg": "6 张历史七上卡保留"
+        },
+        {
+          "ok": true,
+          "msg": "点「知道了」后汇总弹窗关闭"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页不弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页后 owned 仍仅 top-robe（hat-graduate 不再被补发）"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页后账本不变、金币仍 680"
+        },
+        {
+          "ok": true,
+          "msg": "访问伙伴页不弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "访问伙伴页后 owned/账本/金币均不变（680）"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板显示「已集齐」，不出现“赠 学士帽”"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板无 4 件旧赠品名/图标"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页/伙伴页后回首页（冷启动 #2）0 次「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2 金币不二次增加（仍 680）"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2 账本不变（hair-short:180, hat-graduate:0）"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2 owned 仍仅 top-robe、旧层仍清空、新层保留"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #3（再次 reload）仍无弹窗、金币 680 与账本不变"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页不弹窗、owned 不补发旧赠品"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页后冷启动 #4 仍无弹窗、账本与金币 680 不变、owned 不补发"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "launch1": {
+          "modal": {
+            "count": 1,
+            "text": "旧件下架 旧件下架，已返还 180 金币。已移除 2 件旧件并清空对应穿戴。 知道了"
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "afterProfile": {
+          "coins": 680,
+          "owned": [
+            "top-robe"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "top-robe",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180,
+            "hat-graduate": 0
+          },
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5",
+            "history:upper:6"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "afterCompanion": {
+          "coins": 680,
+          "owned": [
+            "top-robe"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "top-robe",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180,
+            "hat-graduate": 0
+          },
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5",
+            "history:upper:6"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "panel": {
+          "groups": [
+            {
+              "text": "历史·七上 6/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "历史·七下 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "地理·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "道法·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            }
+          ],
+          "sub": "查看收集册 ›",
+          "text": "历史·七上 6/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+          "htmlLen": 1946,
+          "nameHits": [],
+          "iconHits": [],
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "modalAfterCompanion": {
+          "count": 0,
+          "text": null
+        },
+        "launch2a": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch3": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch4": {
+          "afterProfileAgain": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          },
+          "modalAfterProfile": {
+            "count": 0,
+            "text": null
+          },
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "QA215-F-02-oldsave-375x812-dpr2",
+      "name": "QA-215-02② 已迁移老档（含 6 张历史七上卡）首启仅弹一次汇总、账本=hair-short:180+hat-graduate:0、coins 500→680；访问个人/伙伴页后再重载 0 次弹窗、账本不变、金币不再增加、owned 不补发旧赠品",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首启仅 1 个汇总弹窗：旧件下架，已返还 180 金币。已移除 2 件旧件并清空对应穿戴。"
+        },
+        {
+          "ok": true,
+          "msg": "首启退款后金币 500→680（仅退 hair-short 180；hat-graduate 免费记 0）"
+        },
+        {
+          "ok": true,
+          "msg": "账本 {hair-short:180, hat-graduate:0}"
+        },
+        {
+          "ok": true,
+          "msg": "owned 仅保留新件 top-robe，无旧件/旧赠品"
+        },
+        {
+          "ok": true,
+          "msg": "旧穿戴层 hair 清空、新层 top 保留"
+        },
+        {
+          "ok": true,
+          "msg": "6 张历史七上卡保留"
+        },
+        {
+          "ok": true,
+          "msg": "点「知道了」后汇总弹窗关闭"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页不弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页后 owned 仍仅 top-robe（hat-graduate 不再被补发）"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页后账本不变、金币仍 680"
+        },
+        {
+          "ok": true,
+          "msg": "访问伙伴页不弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "访问伙伴页后 owned/账本/金币均不变（680）"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板显示「已集齐」，不出现“赠 学士帽”"
+        },
+        {
+          "ok": true,
+          "msg": "集卡面板无 4 件旧赠品名/图标"
+        },
+        {
+          "ok": true,
+          "msg": "访问个人页/伙伴页后回首页（冷启动 #2）0 次「旧件下架」弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2 金币不二次增加（仍 680）"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2 账本不变（hair-short:180, hat-graduate:0）"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #2 owned 仍仅 top-robe、旧层仍清空、新层保留"
+        },
+        {
+          "ok": true,
+          "msg": "冷启动 #3（再次 reload）仍无弹窗、金币 680 与账本不变"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页不弹窗、owned 不补发旧赠品"
+        },
+        {
+          "ok": true,
+          "msg": "再次访问个人页后冷启动 #4 仍无弹窗、账本与金币 680 不变、owned 不补发"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "launch1": {
+          "modal": {
+            "count": 1,
+            "text": "旧件下架 旧件下架，已返还 180 金币。已移除 2 件旧件并清空对应穿戴。 知道了"
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "afterProfile": {
+          "coins": 680,
+          "owned": [
+            "top-robe"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "top-robe",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180,
+            "hat-graduate": 0
+          },
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5",
+            "history:upper:6"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "afterCompanion": {
+          "coins": 680,
+          "owned": [
+            "top-robe"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "top-robe",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180,
+            "hat-graduate": 0
+          },
+          "cards": [
+            "history:upper:1",
+            "history:upper:2",
+            "history:upper:3",
+            "history:upper:4",
+            "history:upper:5",
+            "history:upper:6"
+          ],
+          "cardSets": {
+            "claimed": [],
+            "seeded": true
+          }
+        },
+        "panel": {
+          "groups": [
+            {
+              "text": "历史·七上 6/5 已集齐",
+              "state": "已集齐",
+              "imgs": []
+            },
+            {
+              "text": "历史·七下 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "地理·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            },
+            {
+              "text": "道法·七上 0/5 未解锁",
+              "state": "未解锁",
+              "imgs": []
+            }
+          ],
+          "sub": "查看收集册 ›",
+          "text": "历史·七上 6/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+          "htmlLen": 1946,
+          "nameHits": [],
+          "iconHits": [],
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "modalAfterCompanion": {
+          "count": 0,
+          "text": null
+        },
+        "launch2a": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch3": {
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        },
+        "launch4": {
+          "afterProfileAgain": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          },
+          "modalAfterProfile": {
+            "count": 0,
+            "text": null
+          },
+          "modal": {
+            "count": 0,
+            "text": null
+          },
+          "state": {
+            "coins": 680,
+            "owned": [
+              "top-robe"
+            ],
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "top-robe",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "ledger": {
+              "hair-short": 180,
+              "hat-graduate": 0
+            },
+            "cards": [
+              "history:upper:1",
+              "history:upper:2",
+              "history:upper:3",
+              "history:upper:4",
+              "history:upper:5",
+              "history:upper:6"
+            ],
+            "cardSets": {
+              "claimed": [],
+              "seeded": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 5,
+    "assertions": 78,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T12:11:55.562Z",
+  "passed": true
+}
