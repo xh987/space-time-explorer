@@ -1,0 +1,201 @@
+{
+  "source": {
+    "branch": "feat/xingya-beta9",
+    "commit": "d947d46bb216b15454bef358a32d7cd0eec04416",
+    "auditedAt": "2026-12-20",
+    "filter": "shelfItemsOfSlot default; shelfHidden excluded; contentHold included as locked"
+  },
+  "slots": [
+    {
+      "slot": "hair",
+      "name": "发型",
+      "registered": 9,
+      "shelf": 0,
+      "hidden": 0,
+      "states": {}
+    },
+    {
+      "slot": "hairColor",
+      "name": "发色",
+      "registered": 8,
+      "shelf": 8,
+      "hidden": 0,
+      "states": {
+        "coins": 8
+      }
+    },
+    {
+      "slot": "headwear",
+      "name": "头饰",
+      "registered": 44,
+      "shelf": 34,
+      "hidden": 0,
+      "states": {
+        "achievement": 19,
+        "coins": 13,
+        "pending": 1,
+        "review": 1
+      }
+    },
+    {
+      "slot": "hairClip",
+      "name": "发夹",
+      "registered": 47,
+      "shelf": 46,
+      "hidden": 1,
+      "states": {
+        "achievement": 38,
+        "review": 8
+      }
+    },
+    {
+      "slot": "ear",
+      "name": "耳饰",
+      "registered": 14,
+      "shelf": 8,
+      "hidden": 0,
+      "states": {
+        "achievement": 8
+      }
+    },
+    {
+      "slot": "face",
+      "name": "面纹",
+      "registered": 1,
+      "shelf": 0,
+      "hidden": 0,
+      "states": {}
+    },
+    {
+      "slot": "mouth",
+      "name": "嘴型",
+      "registered": 4,
+      "shelf": 0,
+      "hidden": 0,
+      "states": {}
+    },
+    {
+      "slot": "beard",
+      "name": "胡子",
+      "registered": 4,
+      "shelf": 0,
+      "hidden": 0,
+      "states": {}
+    },
+    {
+      "slot": "glasses",
+      "name": "眼镜",
+      "registered": 18,
+      "shelf": 15,
+      "hidden": 0,
+      "states": {
+        "achievement": 5,
+        "coins": 10
+      }
+    },
+    {
+      "slot": "mask",
+      "name": "面具",
+      "registered": 13,
+      "shelf": 9,
+      "hidden": 0,
+      "states": {
+        "coins": 7,
+        "achievement": 2
+      }
+    },
+    {
+      "slot": "iris",
+      "name": "虹膜",
+      "registered": 2,
+      "shelf": 2,
+      "hidden": 0,
+      "states": {
+        "coins": 2
+      }
+    },
+    {
+      "slot": "top",
+      "name": "上衣",
+      "registered": 15,
+      "shelf": 13,
+      "hidden": 0,
+      "states": {
+        "coins": 13
+      }
+    },
+    {
+      "slot": "bottom",
+      "name": "下衣",
+      "registered": 9,
+      "shelf": 8,
+      "hidden": 0,
+      "states": {
+        "coins": 8
+      }
+    },
+    {
+      "slot": "shoes",
+      "name": "鞋",
+      "registered": 8,
+      "shelf": 8,
+      "hidden": 0,
+      "states": {
+        "coins": 8
+      }
+    },
+    {
+      "slot": "gloves",
+      "name": "手饰",
+      "registered": 3,
+      "shelf": 0,
+      "hidden": 0,
+      "states": {}
+    },
+    {
+      "slot": "back",
+      "name": "背饰",
+      "registered": 24,
+      "shelf": 23,
+      "hidden": 0,
+      "states": {
+        "coins": 9,
+        "achievement": 11,
+        "review": 3
+      }
+    },
+    {
+      "slot": "tool",
+      "name": "手持",
+      "registered": 20,
+      "shelf": 20,
+      "hidden": 0,
+      "states": {
+        "coins": 8,
+        "achievement": 11,
+        "review": 1
+      }
+    },
+    {
+      "slot": "badge",
+      "name": "徽章",
+      "registered": 6,
+      "shelf": 6,
+      "hidden": 0,
+      "states": {
+        "achievement": 5,
+        "pending": 1
+      }
+    },
+    {
+      "slot": "bg",
+      "name": "背景",
+      "registered": 9,
+      "shelf": 5,
+      "hidden": 0,
+      "states": {
+        "suit": 5
+      }
+    }
+  ]
+}

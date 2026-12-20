@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>星芽衣橱 · 分类抽屉交互原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="demo-bar" id="demo-bar">
+    <div class="demo-brand">
+      <span class="demo-mark" aria-hidden="true">✦</span>
+      <div><strong>星芽衣橱</strong><small>分类抽屉 · 设计原型 v1.0</small></div>
+    </div>
+    <div class="demo-controls" aria-label="原型控制">
+      <label>方案
+        <select id="direction-select">
+          <option value="A">A · 单开手风琴</option>
+          <option value="B">B · 分类瓷贴</option>
+          <option value="C">C · 分组筛选</option>
+        </select>
+      </label>
+      <div class="segmented" role="group" aria-label="画布尺寸">
+        <button type="button" data-size="375" class="is-active">375×812</button>
+        <button type="button" data-size="430">430×932</button>
+      </div>
+      <div class="segmented" role="group" aria-label="操作模式">
+        <button type="button" data-mode="tryon" class="is-active">试穿</button>
+        <button type="button" data-mode="shop">商店</button>
+      </div>
+      <button type="button" class="demo-reset" id="reset-demo">重置演示</button>
+    </div>
+  </header>
+
+  <main class="demo-stage">
+    <div class="device" id="device">
+      <div class="app" id="app">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="status-icons"><i></i><i></i><i></i></span>
+        </div>
+        <header class="app-nav" id="app-nav"></header>
+        <section class="look-strip" id="look-strip" aria-label="当前形象预览"></section>
+        <section class="wardrobe" id="wardrobe" aria-live="polite">
+          <div class="wardrobe-tools" id="wardrobe-tools"></div>
+          <div class="category-summary" id="category-summary" hidden></div>
+          <div class="filter-row" id="filter-row" hidden></div>
+          <div class="scroll-region" id="scroll-region"></div>
+        </section>
+        <footer class="bottom-dock" id="bottom-dock"></footer>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-layer" id="modal-layer" hidden>
+    <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+
+  <script src="data/catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
