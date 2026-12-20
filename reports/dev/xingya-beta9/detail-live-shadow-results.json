@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T02:08:21.140Z",
+  "generatedAt": "2026-12-20T02:56:23.670Z",
   "site": "/workspace/space-time-explorer-rbcsle3h/dist/build/h5",
   "branch": "feat/xingya-beta9",
   "baseCommit": "951c614",
@@ -62,7 +62,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 889,
+            "firstLiveMs": 2196,
             "glbDelta": 1,
             "ctx": {
               "created": 2,
@@ -309,7 +309,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 551,
+            "firstLiveMs": 2293,
             "glbDelta": 1,
             "ctx": {
               "created": 4,
@@ -556,7 +556,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 1048,
+            "firstLiveMs": 1436,
             "glbDelta": 1,
             "ctx": {
               "created": 6,
@@ -803,7 +803,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 1104,
+            "firstLiveMs": 1518,
             "glbDelta": 1,
             "ctx": {
               "created": 8,
@@ -1030,14 +1030,14 @@
       },
       "firstFrame": {
         "perItem": {
-          "his-001": 889,
-          "his-005": 551,
-          "his-009": 1048,
-          "che-020": 1104
+          "his-001": 2196,
+          "his-005": 2293,
+          "his-009": 1436,
+          "che-020": 1518
         },
-        "min": 551,
-        "max": 1104,
-        "avg": 898
+        "min": 1436,
+        "max": 2293,
+        "avg": 1861
       }
     },
     {
@@ -1092,7 +1092,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 2405,
+            "firstLiveMs": 876,
             "glbDelta": 1,
             "ctx": {
               "created": 2,
@@ -1339,7 +1339,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 966,
+            "firstLiveMs": 1006,
             "glbDelta": 1,
             "ctx": {
               "created": 4,
@@ -1586,7 +1586,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 1227,
+            "firstLiveMs": 1022,
             "glbDelta": 1,
             "ctx": {
               "created": 6,
@@ -1833,7 +1833,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 1152,
+            "firstLiveMs": 1006,
             "glbDelta": 1,
             "ctx": {
               "created": 8,
@@ -2060,14 +2060,14 @@
       },
       "firstFrame": {
         "perItem": {
-          "his-001": 2405,
-          "his-005": 966,
-          "his-009": 1227,
-          "che-020": 1152
+          "his-001": 876,
+          "his-005": 1006,
+          "his-009": 1022,
+          "che-020": 1006
         },
-        "min": 966,
-        "max": 2405,
-        "avg": 1438
+        "min": 876,
+        "max": 1022,
+        "avg": 978
       }
     },
     {
@@ -2122,7 +2122,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 477,
+            "firstLiveMs": 471,
             "glbDelta": 1,
             "ctx": {
               "created": 2,
@@ -2369,7 +2369,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 470,
+            "firstLiveMs": 577,
             "glbDelta": 1,
             "ctx": {
               "created": 4,
@@ -2616,7 +2616,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 548,
+            "firstLiveMs": 632,
             "glbDelta": 1,
             "ctx": {
               "created": 6,
@@ -2863,7 +2863,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 495,
+            "firstLiveMs": 544,
             "glbDelta": 1,
             "ctx": {
               "created": 8,
@@ -3090,14 +3090,14 @@
       },
       "firstFrame": {
         "perItem": {
-          "his-001": 477,
-          "his-005": 470,
-          "his-009": 548,
-          "che-020": 495
+          "his-001": 471,
+          "his-005": 577,
+          "his-009": 632,
+          "che-020": 544
         },
-        "min": 470,
-        "max": 548,
-        "avg": 498
+        "min": 471,
+        "max": 632,
+        "avg": 556
       }
     },
     {
@@ -3152,7 +3152,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 613,
+            "firstLiveMs": 578,
             "glbDelta": 1,
             "ctx": {
               "created": 2,
@@ -3399,7 +3399,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 528,
+            "firstLiveMs": 492,
             "glbDelta": 1,
             "ctx": {
               "created": 4,
@@ -3646,7 +3646,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 643,
+            "firstLiveMs": 498,
             "glbDelta": 1,
             "ctx": {
               "created": 6,
@@ -3893,7 +3893,7 @@
             "failures": []
           },
           "live": {
-            "firstLiveMs": 554,
+            "firstLiveMs": 699,
             "glbDelta": 1,
             "ctx": {
               "created": 8,
@@ -4120,14 +4120,14 @@
       },
       "firstFrame": {
         "perItem": {
-          "his-001": 613,
-          "his-005": 528,
-          "his-009": 643,
-          "che-020": 554
+          "his-001": 578,
+          "his-005": 492,
+          "his-009": 498,
+          "che-020": 699
         },
-        "min": 528,
-        "max": 643,
-        "avg": 585
+        "min": 492,
+        "max": 699,
+        "avg": 567
       }
     }
   ],
@@ -4138,7 +4138,7 @@
     "latencyMs": 120,
     "consoleErrors": [],
     "failures": [],
-    "elapsedMs": 14267,
+    "elapsedMs": 14344,
     "outcome": "live",
     "glbRequests": 1,
     "afterClose": {

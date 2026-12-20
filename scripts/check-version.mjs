@@ -9,7 +9,7 @@
  *   - updates/version.json         apkVersionName / apkVersion / contentVersion
  *
  * 规则（2026-12-15 起）：
- *   - versionName 使用 MAJOR.MINOR.PATCH；
+ *   - versionName 使用 MAJOR.MINOR.PATCH，测试版可带 -beta.N 后缀（如 2.1.5-beta.12）；
  *   - versionCode 是单调递增的发布序号，不从 versionName 推导；
  *     当前基线 2.1.3 = 2013，下一版至少 2014；
  *   - contentVersion 采用「当天日期 + 两位序号」，由 publish-content 自动顺延，不手工编辑。
@@ -42,7 +42,7 @@ if (args.has('--help') || args.has('-h')) {
 updates/version.json 的版本口径。任何不一致都会以非 0 退出。
 
 当前规则：
-  versionName    MAJOR.MINOR.PATCH
+  versionName    MAJOR.MINOR.PATCH 或 MAJOR.MINOR.PATCH-beta.N
   versionCode    单调发布序号，2.1.3 = ${BASE_VERSION_CODE}，下一版 >= ${BASE_VERSION_CODE + 1}
   contentVersion 当天日期+两位序号，当前基线 ${BASE_CONTENT_VERSION}，由发布脚本顺延`)
   process.exit(0)
@@ -80,8 +80,8 @@ const gradle = readGradleVersion()
 const errors = []
 
 const versionName = String(pkg.version || '')
-if (!/^\d+\.\d+\.\d+$/.test(versionName)) {
-  errors.push(`package.json 的 version 不是 MAJOR.MINOR.PATCH：${JSON.stringify(pkg.version)}`)
+if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(versionName)) {
+  errors.push(`package.json 的 version 不是 MAJOR.MINOR.PATCH 或带预发布后缀：${JSON.stringify(pkg.version)}`)
 }
 
 const names = [

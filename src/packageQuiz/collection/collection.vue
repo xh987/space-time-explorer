@@ -114,6 +114,7 @@
                       :lazy-load="false"
                       :dim-locked="false"
                       @unavailable="onImageError(detail)"
+                      @retry="onDetailImageRetry"
                     />
                     <view
                       v-if="detailLiveEligible"
@@ -384,6 +385,19 @@ watch(() => (detail.value ? detail.value.id : ''), (id) => {
   closeLiveViewer()
   if (id) startLive3d(id)
 })
+
+// 图片/离线占位上的「重试」：清掉失败标记后重新拉静态图，并重启实时 3D（失败仍回退静态/占位）。
+const onDetailImageRetry = (itemId) => {
+  if (!detail.value || (itemId && detail.value.id !== itemId)) return
+  const id = detail.value.id
+  if (failed.value[id]) {
+    const next = { ...failed.value }
+    delete next[id]
+    failed.value = next
+  }
+  closeLiveViewer()
+  if (detailLiveEligible.value) startLive3d(id)
+}
 
 const doExclusive = () => {
   const item = detail.value
@@ -1152,6 +1166,10 @@ const doConvert = () => {
 .is-locked .collection-detail-img .collection-object-image {
   opacity: 0.52;
   filter: grayscale(0.85) drop-shadow(0 13rpx 8rpx rgba(55, 43, 26, 0.1));
+}
+.is-locked .collection-detail-img .collection-object-image.is-local-fallback {
+  opacity: 1;
+  filter: none;
 }
 .is-locked .cd-sheet { --sheet-color: #ddd8ce; }
 .is-locked .cd-sheet:nth-child(2n) { --sheet-color: #d3cdc2; }

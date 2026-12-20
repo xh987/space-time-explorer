@@ -1,0 +1,1146 @@
+{
+  "ok": true,
+  "totalFailures": 0,
+  "results": [
+    {
+      "profile": "430x932-dpr2",
+      "viewport": "430x932",
+      "dpr": 2,
+      "requests": {
+        "detail768": [
+          {
+            "url": "detail-768/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=1",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=2",
+            "status": 200
+          }
+        ],
+        "glb": [
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 200
+          }
+        ],
+        "placeholder": [
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          }
+        ],
+        "legacy": [
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "network504Errors": [
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)"
+      ],
+      "pageErrors": [],
+      "failures": [],
+      "offline": {
+        "modal": {
+          "x": 44.14,
+          "y": 158.53,
+          "w": 341.7,
+          "h": 614.92
+        },
+        "stage": {
+          "x": 152.82,
+          "y": 257.75,
+          "w": 125.78,
+          "h": 140.86
+        },
+        "wrap": {
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 183.45,
+            "y": 336.58,
+            "w": 62.86,
+            "h": 56.27
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 1,
+          "lost": 1
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        },
+        "requests": {
+          "detail768": [
+            {
+              "url": "detail-768/his-001.webp",
+              "status": 504
+            }
+          ],
+          "glb": [
+            {
+              "url": "models/his-001.glb",
+              "status": 504
+            }
+          ],
+          "placeholder": [
+            {
+              "url": "collect/placeholder.webp",
+              "status": 504
+            }
+          ],
+          "legacy": [
+            {
+              "url": "collect/his-001.webp",
+              "status": 504
+            }
+          ]
+        }
+      },
+      "offlineRetry": {
+        "modal": {
+          "x": 44.14,
+          "y": 158.53,
+          "w": 341.7,
+          "h": 614.92
+        },
+        "stage": {
+          "x": 152.82,
+          "y": 257.75,
+          "w": 125.78,
+          "h": 140.86
+        },
+        "wrap": {
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 183.45,
+            "y": 336.58,
+            "w": 62.86,
+            "h": 56.27
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 2,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        }
+      },
+      "recovered": {
+        "modal": {
+          "x": 44.14,
+          "y": 158.53,
+          "w": 341.7,
+          "h": 614.92
+        },
+        "stage": {
+          "x": 152.82,
+          "y": 257.75,
+          "w": 125.78,
+          "h": 140.86
+        },
+        "wrap": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "cls": "collection-object-image",
+          "display": "none"
+        },
+        "img": {
+          "srcPrefix": "./static/collection-3d/v1.1/images/detai",
+          "isData": false,
+          "complete": true,
+          "nw": 768,
+          "nh": 768,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": null,
+        "slotReady": true,
+        "canvases": 1,
+        "totalCanvases": 1,
+        "ctx": {
+          "created": 3,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "ctxBefore": {
+          "created": 2,
+          "lost": 2
+        }
+      },
+      "afterClose": {
+        "canvases": 0,
+        "slots": 0,
+        "ctx": {
+          "created": 3,
+          "lost": 3
+        },
+        "before": {
+          "created": 3,
+          "lost": 2
+        }
+      },
+      "elapsedMs": 5963
+    },
+    {
+      "profile": "430x932-dpr3",
+      "viewport": "430x932",
+      "dpr": 3,
+      "requests": {
+        "detail768": [
+          {
+            "url": "detail-768/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=1",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=2",
+            "status": 200
+          }
+        ],
+        "glb": [
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 200
+          }
+        ],
+        "placeholder": [
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          }
+        ],
+        "legacy": [
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "network504Errors": [
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)"
+      ],
+      "pageErrors": [],
+      "failures": [],
+      "offline": {
+        "modal": {
+          "x": 44.14,
+          "y": 158.53,
+          "w": 341.7,
+          "h": 614.92
+        },
+        "stage": {
+          "x": 152.82,
+          "y": 257.75,
+          "w": 125.78,
+          "h": 140.86
+        },
+        "wrap": {
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 183.45,
+            "y": 336.58,
+            "w": 62.86,
+            "h": 56.27
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 1,
+          "lost": 1
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        },
+        "requests": {
+          "detail768": [
+            {
+              "url": "detail-768/his-001.webp",
+              "status": 504
+            }
+          ],
+          "glb": [
+            {
+              "url": "models/his-001.glb",
+              "status": 504
+            }
+          ],
+          "placeholder": [
+            {
+              "url": "collect/placeholder.webp",
+              "status": 504
+            }
+          ],
+          "legacy": [
+            {
+              "url": "collect/his-001.webp",
+              "status": 504
+            }
+          ]
+        }
+      },
+      "offlineRetry": {
+        "modal": {
+          "x": 44.14,
+          "y": 158.53,
+          "w": 341.7,
+          "h": 614.92
+        },
+        "stage": {
+          "x": 152.82,
+          "y": 257.75,
+          "w": 125.78,
+          "h": 140.86
+        },
+        "wrap": {
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 152.82,
+            "y": 257.75,
+            "w": 125.78,
+            "h": 140.86
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 183.45,
+            "y": 336.58,
+            "w": 62.86,
+            "h": 56.27
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 2,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        }
+      },
+      "recovered": {
+        "modal": {
+          "x": 44.14,
+          "y": 158.53,
+          "w": 341.7,
+          "h": 614.92
+        },
+        "stage": {
+          "x": 152.82,
+          "y": 257.75,
+          "w": 125.78,
+          "h": 140.86
+        },
+        "wrap": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "cls": "collection-object-image",
+          "display": "none"
+        },
+        "img": {
+          "srcPrefix": "./static/collection-3d/v1.1/images/detai",
+          "isData": false,
+          "complete": true,
+          "nw": 768,
+          "nh": 768,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": null,
+        "slotReady": true,
+        "canvases": 1,
+        "totalCanvases": 1,
+        "ctx": {
+          "created": 3,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "ctxBefore": {
+          "created": 2,
+          "lost": 2
+        }
+      },
+      "afterClose": {
+        "canvases": 0,
+        "slots": 0,
+        "ctx": {
+          "created": 3,
+          "lost": 3
+        },
+        "before": {
+          "created": 3,
+          "lost": 2
+        }
+      },
+      "elapsedMs": 5554
+    },
+    {
+      "profile": "375x812-dpr2",
+      "viewport": "375x812",
+      "dpr": 2,
+      "requests": {
+        "detail768": [
+          {
+            "url": "detail-768/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=1",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=2",
+            "status": 200
+          }
+        ],
+        "glb": [
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 200
+          }
+        ],
+        "placeholder": [
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          }
+        ],
+        "legacy": [
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "network504Errors": [
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)"
+      ],
+      "pageErrors": [],
+      "failures": [],
+      "offline": {
+        "modal": {
+          "x": 38.5,
+          "y": 137.86,
+          "w": 298,
+          "h": 536.28
+        },
+        "stage": {
+          "x": 133.28,
+          "y": 224.81,
+          "w": 109.7,
+          "h": 122.84
+        },
+        "wrap": {
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 160,
+            "y": 293.3,
+            "w": 54.82,
+            "h": 49.33
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 1,
+          "lost": 1
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        },
+        "requests": {
+          "detail768": [
+            {
+              "url": "detail-768/his-001.webp",
+              "status": 504
+            }
+          ],
+          "glb": [
+            {
+              "url": "models/his-001.glb",
+              "status": 504
+            }
+          ],
+          "placeholder": [
+            {
+              "url": "collect/placeholder.webp",
+              "status": 504
+            }
+          ],
+          "legacy": [
+            {
+              "url": "collect/his-001.webp",
+              "status": 504
+            }
+          ]
+        }
+      },
+      "offlineRetry": {
+        "modal": {
+          "x": 38.5,
+          "y": 137.86,
+          "w": 298,
+          "h": 536.28
+        },
+        "stage": {
+          "x": 133.28,
+          "y": 224.81,
+          "w": 109.7,
+          "h": 122.84
+        },
+        "wrap": {
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 160,
+            "y": 293.3,
+            "w": 54.82,
+            "h": 49.33
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 2,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        }
+      },
+      "recovered": {
+        "modal": {
+          "x": 38.5,
+          "y": 137.86,
+          "w": 298,
+          "h": 536.28
+        },
+        "stage": {
+          "x": 133.28,
+          "y": 224.81,
+          "w": 109.7,
+          "h": 122.84
+        },
+        "wrap": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "cls": "collection-object-image",
+          "display": "none"
+        },
+        "img": {
+          "srcPrefix": "./static/collection-3d/v1.1/images/detai",
+          "isData": false,
+          "complete": true,
+          "nw": 768,
+          "nh": 768,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": null,
+        "slotReady": true,
+        "canvases": 1,
+        "totalCanvases": 1,
+        "ctx": {
+          "created": 3,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "ctxBefore": {
+          "created": 2,
+          "lost": 2
+        }
+      },
+      "afterClose": {
+        "canvases": 0,
+        "slots": 0,
+        "ctx": {
+          "created": 3,
+          "lost": 3
+        },
+        "before": {
+          "created": 3,
+          "lost": 2
+        }
+      },
+      "elapsedMs": 4959
+    },
+    {
+      "profile": "375x812-dpr3",
+      "viewport": "375x812",
+      "dpr": 3,
+      "requests": {
+        "detail768": [
+          {
+            "url": "detail-768/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=1",
+            "status": 504
+          },
+          {
+            "url": "detail-768/his-001.webp?_retry=2",
+            "status": 200
+          }
+        ],
+        "glb": [
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 504
+          },
+          {
+            "url": "models/his-001.glb",
+            "status": 200
+          }
+        ],
+        "placeholder": [
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/placeholder.webp",
+            "status": 504
+          }
+        ],
+        "legacy": [
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          },
+          {
+            "url": "collect/his-001.webp",
+            "status": 504
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "network504Errors": [
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+        "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)"
+      ],
+      "pageErrors": [],
+      "failures": [],
+      "offline": {
+        "modal": {
+          "x": 38.5,
+          "y": 137.86,
+          "w": 298,
+          "h": 536.28
+        },
+        "stage": {
+          "x": 133.28,
+          "y": 224.81,
+          "w": 109.7,
+          "h": 122.84
+        },
+        "wrap": {
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 160,
+            "y": 293.3,
+            "w": 54.82,
+            "h": 49.33
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 1,
+          "lost": 1
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        },
+        "requests": {
+          "detail768": [
+            {
+              "url": "detail-768/his-001.webp",
+              "status": 504
+            }
+          ],
+          "glb": [
+            {
+              "url": "models/his-001.glb",
+              "status": 504
+            }
+          ],
+          "placeholder": [
+            {
+              "url": "collect/placeholder.webp",
+              "status": 504
+            }
+          ],
+          "legacy": [
+            {
+              "url": "collect/his-001.webp",
+              "status": 504
+            }
+          ]
+        }
+      },
+      "offlineRetry": {
+        "modal": {
+          "x": 38.5,
+          "y": 137.86,
+          "w": 298,
+          "h": 536.28
+        },
+        "stage": {
+          "x": 133.28,
+          "y": 224.81,
+          "w": 109.7,
+          "h": 122.84
+        },
+        "wrap": {
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "cls": "collection-object-image is-local-fallback",
+          "display": "block"
+        },
+        "img": {
+          "srcPrefix": "data:image/webp;base64,UklGRmIPAABXRUJQV",
+          "isData": true,
+          "complete": true,
+          "nw": 192,
+          "nh": 192,
+          "rect": {
+            "x": 133.28,
+            "y": 224.81,
+            "w": 109.7,
+            "h": 122.84
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": {
+          "visible": true,
+          "text": "图片加载失败 重试",
+          "rect": {
+            "x": 160,
+            "y": 293.3,
+            "w": 54.82,
+            "h": 49.33
+          }
+        },
+        "slotReady": false,
+        "canvases": 0,
+        "totalCanvases": 0,
+        "ctx": {
+          "created": 2,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "nonBlank": {
+          "w": 192,
+          "h": 192,
+          "nonEmptyRatio": 0.6418,
+          "alphaAvg": 255
+        }
+      },
+      "recovered": {
+        "modal": {
+          "x": 38.5,
+          "y": 137.86,
+          "w": 298,
+          "h": 536.28
+        },
+        "stage": {
+          "x": 133.28,
+          "y": 224.81,
+          "w": 109.7,
+          "h": 122.84
+        },
+        "wrap": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "cls": "collection-object-image",
+          "display": "none"
+        },
+        "img": {
+          "srcPrefix": "./static/collection-3d/v1.1/images/detai",
+          "isData": false,
+          "complete": true,
+          "nw": 768,
+          "nh": 768,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "opacity": "0",
+          "display": "block"
+        },
+        "retry": null,
+        "slotReady": true,
+        "canvases": 1,
+        "totalCanvases": 1,
+        "ctx": {
+          "created": 3,
+          "lost": 2
+        },
+        "liveReadyText": false,
+        "ctxBefore": {
+          "created": 2,
+          "lost": 2
+        }
+      },
+      "afterClose": {
+        "canvases": 0,
+        "slots": 0,
+        "ctx": {
+          "created": 3,
+          "lost": 3
+        },
+        "before": {
+          "created": 3,
+          "lost": 2
+        }
+      },
+      "elapsedMs": 4722
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "ok": true,
   "totalFailures": 0,
-  "generatedAt": "2026-12-20T02:42:32.552Z",
+  "generatedAt": "2026-12-20T02:58:25.371Z",
   "packageSha256": "42915c4fa1268e1d746464cc5e3ff5d48044657aea5c7fda234a60cbb8ac5f3e",
   "results": [
     {
@@ -700,7 +700,7 @@
         },
         "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-old-save-backfill.jpg"
       },
-      "elapsedMs": 24882
+      "elapsedMs": 24307
     },
     {
       "profile": "430x932-dpr3",
@@ -1398,7 +1398,7 @@
         },
         "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-old-save-backfill.jpg"
       },
-      "elapsedMs": 25174
+      "elapsedMs": 26027
     },
     {
       "profile": "375x812-dpr2",
@@ -2096,7 +2096,7 @@
         },
         "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-old-save-backfill.jpg"
       },
-      "elapsedMs": 23154
+      "elapsedMs": 22961
     },
     {
       "profile": "375x812-dpr3",
@@ -2794,7 +2794,7 @@
         },
         "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-old-save-backfill.jpg"
       },
-      "elapsedMs": 24914
+      "elapsedMs": 24634
     }
   ]
 }

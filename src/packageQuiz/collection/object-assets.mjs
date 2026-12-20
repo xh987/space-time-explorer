@@ -11,6 +11,10 @@
  * - 新批次列表图省略 width/height 时默认按 256 接入，详情默认 512；容器只按 100% + aspectFit 自适应。
  */
 
+import { LOCAL_PLACEHOLDER_SRC } from './local-placeholder.mjs'
+
+export { LOCAL_PLACEHOLDER_SRC }
+
 export const OBJECT_VERSION = '1.1.0'
 export const DEFAULT_OBJECT_ROOT = '/static/collection-3d/v1.1'
 export const PLACEHOLDER_ASSET = '/static/collect/placeholder.webp'
@@ -1020,4 +1024,40 @@ export function nextImageSource(visual, currentSrc) {
   const index = visual.sources.indexOf(currentSrc)
   if (index < 0) return visual.sources[0] || null
   return visual.sources[index + 1] || null
+}
+
+export function stripRetryQuery(src) {
+  const raw = String(src || '')
+  if (!raw.includes('_retry=')) return raw
+  const [base, ...rest] = raw.split('?')
+  if (!rest.length) return raw
+  const params = rest.join('?').split('&').filter((part) => part && !part.startsWith('_retry='))
+  return params.length ? `${base}?${params.join('&')}` : base
+}
+
+export function withRetryQuery(src, attempt) {
+  const raw = String(src || '')
+  const n = Math.max(0, Math.floor(Number(attempt) || 0))
+  if (!n || !raw || raw.startsWith('data:')) return raw
+  return `${raw}${raw.includes('?') ? '&' : '?'}_retry=${n}`
+}
+
+/**
+ * 图片加载失败的下一步：先按映射逐级回退，占位路径也失败（离线/504）或来源耗尽时
+ * 落到内联本地占位图（data URI，不发网络请求），source 永不为空。
+ * 返回的 exhausted 表示已使用本地兜底，详情可据此显示重试入口。
+ */
+export function nextImageStep(visual, currentSrc = '') {
+  if (currentSrc === LOCAL_PLACEHOLDER_SRC) {
+    return { src: null, exhausted: true, usedLocalPlaceholder: true }
+  }
+  const normalized = stripRetryQuery(currentSrc)
+  const sources = visual && Array.isArray(visual.sources) ? visual.sources : []
+  const index = sources.indexOf(normalized)
+  let next = index >= 0 ? sources[index + 1] : (sources[0] !== normalized ? sources[0] : sources[1])
+  if (next) {
+    return { src: next, exhausted: false, usedLocalPlaceholder: next === LOCAL_PLACEHOLDER_SRC }
+  }
+  next = LOCAL_PLACEHOLDER_SRC
+  return { src: next, exhausted: true, usedLocalPlaceholder: true }
 }
