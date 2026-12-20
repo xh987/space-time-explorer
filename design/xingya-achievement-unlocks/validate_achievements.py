@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORKSPACE = HERE.parents[1]
+WORKSPACE = Path(os.environ.get('XINGYA_WORKSPACE', HERE.parents[1]))
 ROOT = Path(os.environ.get(
     'XINGYA_PACK_ROOT',
     '/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15',

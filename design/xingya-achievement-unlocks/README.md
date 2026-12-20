@@ -26,7 +26,7 @@
 
 - [achievements.json](./achievements.json)：机器可读定义，含 `id/name/desc/category/rarity/condition/progress/rewardItemIds`，另加审核门与统计口径。
 - [item-achievement-map.csv](./item-achievement-map.csv)：100 件逐件映射；藏品件保留原藏品 ID、名称和设计批次，`ah1` 标明为原创头面部 apparel。
-- [validate_achievements.py](./validate_achievements.py)：独立校验脚本。
+- [validate_achievements.py](./validate_achievements.py)：独立校验脚本。在共享包中运行时用 `XINGYA_WORKSPACE=/path/to/space-time-explorer` 指定源码工作区；`XINGYA_PACK_ROOT` 可覆盖批次包根目录。
 - [validation-report.json](./validation-report.json)：最近一次校验结果。
 - [achievement-overview.html](./achievement-overview.html)：离线可读的成就与奖励示意，不是正式 UI 稿。
 - [build_achievements.py](./build_achievements.py)：从七个共享批次包和 `ah1` 包重新生成 JSON/CSV 的可复现脚本。
