@@ -200,14 +200,14 @@
             <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
             <text class="companion-section-title">知识卡片收集 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
           </view>
-          <text class="companion-section-sub">闯关解锁 · 集齐 5 张赠指定单品</text>
+          <text class="companion-section-sub">闯关解锁 · 集齐 5 张成套</text>
         </view>
         <view class="companion-groups">
           <view v-for="group in companionUnlockGroups" :key="group.key" class="companion-group">
             <text class="companion-group-name">{{ group.short }}</text>
             <view class="companion-group-bar"><view class="companion-group-fill" :style="{ width: Math.min(100, group.owned * 20) + '%' }"></view></view>
             <text class="companion-group-count">{{ group.owned }}/5</text>
-            <text class="companion-group-state">{{ group.unlocked ? '赠 ' + group.giftName : '未解锁' }}</text>
+            <text class="companion-group-state">{{ group.unlocked ? '已集齐' : '未解锁' }}</text>
           </view>
         </view>
       </view>
@@ -316,7 +316,6 @@ import {
   passiveBonus,
   applyFaceConflicts,
   composeTryOnLayers,
-  cardSetGiftId,
   companionTitleFor,
   DECAY_MAX_DAYS
 } from '../../utils/companion'
@@ -406,8 +405,7 @@ const companionMoodFace = computed(() => {
 const companionGroupState = computed(() => groupProgress(userStore))
 const companionUnlockGroups = computed(() => CARD_PACK_GROUPS.map((g) => {
   const item = companionGroupState.value[g.key] || { owned: 0, total: 0 }
-  const gift = itemById(cardSetGiftId(g.key))
-  return { ...g, owned: item.owned, total: item.total, unlocked: item.owned >= 5, giftName: (gift && gift.name) || '指定单品' }
+  return { ...g, owned: item.owned, total: item.total, unlocked: item.owned >= 5 }
 }))
 // 伙伴角色已下架（学者 / 侦察）：入口与选择器同步移除，老档 wearingCharacter 字段保留读取
 

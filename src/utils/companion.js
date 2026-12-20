@@ -5,7 +5,7 @@
 
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
-import { applyLegacyWardrobeRefund, isLegacyWardrobeItem } from './legacyWardrobeRefund'
+import { applyLegacyWardrobeRefund, isLegacyWardrobeItem, stripLegacyWardrobeItems } from './legacyWardrobeRefund'
 import { itemMeta } from './partnerCatalog'
 import { faceConflictSlots } from '../v3/face-rules.js'
 import { wearableConflictSlots } from '../v3/wearable-conflicts.js'
@@ -73,7 +73,8 @@ export const CARD_PACK_GROUPS = [
   { key: 'morality:upper', name: '春日系列', short: '道法·七上', weight: 15 }
 ]
 
-// 集齐 5 张卡的固定赠品：直接写进 owned 的单品 id
+// 集齐 5 张卡的历史赠品映射：4 件旧件已下架，grantGiftIfMissing 会跳过所有旧件，
+// 保留映射仅用于兼容读取旧存档与后续新增非旧件赠品
 export const CARD_SET_GIFTS = {
   'history:upper': 'hat-graduate',
   'history:lower': 'back-pack',
@@ -214,7 +215,8 @@ export function normalizeCompanionFields(user) {
   u.companionMood = normalizeCompanionMood(u.companionMood)
   u.companionCards = normalizeCompanionCards(u.companionCards)
   u.companionCardSets = normalizeCompanionCardSets(u.companionCardSets)
-  u.companionOutfits = normalizeCompanionOutfits(u.companionOutfits)
+  // 读档/结算/解锁全链路过滤 owned 与 layers 中的已下架旧件；账本原样保留，不重复退款
+  u.companionOutfits = stripLegacyWardrobeItems(normalizeCompanionOutfits(u.companionOutfits))
   u.companionExpedition = normalizeCompanionExpedition(u.companionExpedition)
   u.companionCollection = normalizeCollection(u.companionCollection)
   u.companionPassive = normalizeCompanionPassive(u.companionPassive)
@@ -473,10 +475,10 @@ export function unlockKnowledgeCards(user, cardIds) {
   return { data: u, result: { ok: true, count: added.length, added, newlyUnlockedGifts } }
 }
 
-// 集卡赠品：固定单品直接写进 owned，不改当前穿搭；已拥有则跳过
+// 集卡赠品：固定单品直接写进 owned，不改当前穿搭；旧件已下架一律跳过，已拥有则跳过
 function grantGiftIfMissing(u, groupKey) {
   const giftId = CARD_SET_GIFTS[groupKey]
-  if (!giftId || !itemById(giftId)) return ''
+  if (!giftId || isLegacyWardrobeItem(giftId) || !itemById(giftId)) return ''
   if (u.companionOutfits.owned.includes(giftId)) return ''
   u.companionOutfits.owned = u.companionOutfits.owned.concat(giftId)
   return giftId
@@ -511,7 +513,8 @@ export function completedCardSetGroups(user) {
 }
 
 export function cardSetGiftId(groupKey) {
-  return CARD_SET_GIFTS[groupKey] || ''
+  const giftId = CARD_SET_GIFTS[groupKey] || ''
+  return giftId && !isLegacyWardrobeItem(giftId) ? giftId : ''
 }
 
 // 伙伴经验统一入口：先按当天日帽截断，再累加与升级；跨天自动重置已用额度

@@ -74,6 +74,23 @@ export function isLegacyWardrobeItem(id) {
   return typeof id === 'string' && getCatalog().ids.has(id)
 }
 
+/**
+ * 读档/结算链路统一过滤旧件：owned 中不保留任何旧件，layers 中旧件槽清空；
+ * 只改 owned/layers，不动 legacyItemRefunds 账本与其它字段。
+ */
+export function stripLegacyWardrobeItems(outfits) {
+  const src = outfits && typeof outfits === 'object' && !Array.isArray(outfits) ? outfits : {}
+  const owned = Array.isArray(src.owned)
+    ? src.owned.filter((id) => typeof id === 'string' && !isLegacyWardrobeItem(id))
+    : []
+  const rawLayers = src.layers && typeof src.layers === 'object' && !Array.isArray(src.layers) ? src.layers : {}
+  const layers = { ...rawLayers }
+  Object.keys(layers).forEach((slot) => {
+    if (isLegacyWardrobeItem(layers[slot])) layers[slot] = ''
+  })
+  return { ...src, owned, layers }
+}
+
 // 仅金币来源的旧件有退款额；免费/成就来源与未知 id 一律为 0
 export function legacyWardrobeRefundAmount(id) {
   const item = getLegacyWardrobeItem(id)
@@ -164,8 +181,10 @@ export function applyLegacyWardrobeRefund(user) {
     }
   })
 
-  const migrated = removedOwned.length > 0 || clearedSlots.length > 0
-  const changed = migrated || items.length > 0
+  // 只有「新处理的旧件」或「清掉了旧穿戴层」才算一次迁移并提示汇总；
+  // 已在账本里的旧件再次残留（如旧版集卡赠品补发）静默清掉，不再重复弹 0 金币提示
+  const migrated = items.length > 0 || clearedSlots.length > 0
+  const changed = removedOwned.length > 0 || clearedSlots.length > 0
   return {
     changed,
     migrated,

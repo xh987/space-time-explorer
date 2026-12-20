@@ -1,0 +1,1910 @@
+{
+ "430x932-dpr2": {
+  "steps": [
+   {
+    "step": "fresh_no_modal",
+    "ok": true,
+    "ms": 1415,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {},
+      "cards": [],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     }
+    }
+   },
+   {
+    "step": "new_user_boss_5_cards",
+    "ok": true,
+    "ms": 4003,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "noLegacyModal": true,
+      "unlocked5": true,
+      "cardCount": 5,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "new_companion_card_panel",
+    "ok": true,
+    "ms": 3329,
+    "value": {
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "panelFound": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGiftsOwned": true,
+      "ownedMin": []
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_1",
+    "ok": true,
+    "ms": 1427,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_2",
+    "ok": true,
+    "ms": 1486,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 1006,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "hair-buns",
+      "hair-short",
+      "hat-graduate",
+      "hat-paper-boat"
+     ],
+     "ledger": {}
+    }
+   },
+   {
+    "step": "old_first_launch_migration",
+    "ok": true,
+    "ms": 3027,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "text": "旧件下架旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。知道了",
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。"
+     },
+     "state": {
+      "coins": 680,
+      "owned": [
+       "hat-paper-boat"
+      ],
+      "ledger": {
+       "hair-buns": 0,
+       "hair-short": 180,
+       "hat-graduate": 0
+      },
+      "cards": [
+       "history:upper:1",
+       "history:upper:2",
+       "history:upper:3",
+       "history:upper:4",
+       "history:upper:5"
+      ],
+      "layers": {
+       "hair": "",
+       "headwear": "hat-paper-boat"
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "checks": {
+      "legacyModalShown": true,
+      "refunded180": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_profile",
+    "ok": true,
+    "ms": 2952,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "coins": 680,
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGifts": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "coinsKept": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_companion",
+    "ok": true,
+    "ms": 3185,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGifts": true,
+      "expectedLedger": true
+     }
+    }
+   },
+   {
+    "step": "old_reload_no_second_modal",
+    "ok": true,
+    "ms": 1533,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "coins": 680,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noDoubleRefund": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "qa_215_01_summary_item_name",
+    "ok": true,
+    "ms": 3581,
+    "value": {
+     "visible": true,
+     "summaryMode": true,
+     "count": 6,
+     "items": [
+      {
+       "text": "收藏家",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "基础扎实",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "探险家",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "初出茅庐",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "渐入佳境",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "更多",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      }
+     ],
+     "minPx": 12.61,
+     "maxPx": 12.61,
+     "allSingleLine": true,
+     "card": {
+      "w": 344,
+      "h": 460.8,
+      "sw": 342,
+      "cw": 342
+     },
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     },
+     "checks": {
+      "summaryVisible": true,
+      "minPxAtLeast11": true,
+      "count": 6,
+      "noOverflow": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "allChecks": true,
+  "docNoOverflow": true
+ },
+ "430x932-dpr3": {
+  "steps": [
+   {
+    "step": "fresh_no_modal",
+    "ok": true,
+    "ms": 1368,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {},
+      "cards": [],
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     }
+    }
+   },
+   {
+    "step": "new_user_boss_5_cards",
+    "ok": true,
+    "ms": 4011,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "noLegacyModal": true,
+      "unlocked5": true,
+      "cardCount": 5,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "new_companion_card_panel",
+    "ok": true,
+    "ms": 3421,
+    "value": {
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "panelFound": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGiftsOwned": true,
+      "ownedMin": []
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_1",
+    "ok": true,
+    "ms": 1647,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_2",
+    "ok": true,
+    "ms": 1440,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 1005,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "hair-buns",
+      "hair-short",
+      "hat-graduate",
+      "hat-paper-boat"
+     ],
+     "ledger": {}
+    }
+   },
+   {
+    "step": "old_first_launch_migration",
+    "ok": true,
+    "ms": 2894,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "text": "旧件下架旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。知道了",
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。"
+     },
+     "state": {
+      "coins": 680,
+      "owned": [
+       "hat-paper-boat"
+      ],
+      "ledger": {
+       "hair-buns": 0,
+       "hair-short": 180,
+       "hat-graduate": 0
+      },
+      "cards": [
+       "history:upper:1",
+       "history:upper:2",
+       "history:upper:3",
+       "history:upper:4",
+       "history:upper:5"
+      ],
+      "layers": {
+       "hair": "",
+       "headwear": "hat-paper-boat"
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "checks": {
+      "legacyModalShown": true,
+      "refunded180": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_profile",
+    "ok": true,
+    "ms": 2895,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "coins": 680,
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGifts": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "coinsKept": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_companion",
+    "ok": true,
+    "ms": 3173,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGifts": true,
+      "expectedLedger": true
+     }
+    }
+   },
+   {
+    "step": "old_reload_no_second_modal",
+    "ok": true,
+    "ms": 1461,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "coins": 680,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noDoubleRefund": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "qa_215_01_summary_item_name",
+    "ok": true,
+    "ms": 3733,
+    "value": {
+     "visible": true,
+     "summaryMode": true,
+     "count": 6,
+     "items": [
+      {
+       "text": "收藏家",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "基础扎实",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "探险家",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "初出茅庐",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "渐入佳境",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "更多",
+       "fontSize": "12.6133px",
+       "px": 12.61,
+       "lineHeight": "17.028px",
+       "w": 66.5,
+       "h": 17,
+       "scrollW": 67,
+       "clientW": 67,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      }
+     ],
+     "minPx": 12.61,
+     "maxPx": 12.61,
+     "allSingleLine": true,
+     "card": {
+      "w": 344,
+      "h": 460.8,
+      "sw": 342,
+      "cw": 342
+     },
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     },
+     "checks": {
+      "summaryVisible": true,
+      "minPxAtLeast11": true,
+      "count": 6,
+      "noOverflow": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "allChecks": true,
+  "docNoOverflow": true
+ },
+ "375x812-dpr2": {
+  "steps": [
+   {
+    "step": "fresh_no_modal",
+    "ok": true,
+    "ms": 1355,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {},
+      "cards": [],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     }
+    }
+   },
+   {
+    "step": "new_user_boss_5_cards",
+    "ok": true,
+    "ms": 3899,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "noLegacyModal": true,
+      "unlocked5": true,
+      "cardCount": 5,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "new_companion_card_panel",
+    "ok": true,
+    "ms": 3345,
+    "value": {
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "panelFound": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGiftsOwned": true,
+      "ownedMin": []
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_1",
+    "ok": true,
+    "ms": 1535,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_2",
+    "ok": true,
+    "ms": 1466,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 1007,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "hair-buns",
+      "hair-short",
+      "hat-graduate",
+      "hat-paper-boat"
+     ],
+     "ledger": {}
+    }
+   },
+   {
+    "step": "old_first_launch_migration",
+    "ok": true,
+    "ms": 2832,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "text": "旧件下架旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。知道了",
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。"
+     },
+     "state": {
+      "coins": 680,
+      "owned": [
+       "hat-paper-boat"
+      ],
+      "ledger": {
+       "hair-buns": 0,
+       "hair-short": 180,
+       "hat-graduate": 0
+      },
+      "cards": [
+       "history:upper:1",
+       "history:upper:2",
+       "history:upper:3",
+       "history:upper:4",
+       "history:upper:5"
+      ],
+      "layers": {
+       "hair": "",
+       "headwear": "hat-paper-boat"
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "checks": {
+      "legacyModalShown": true,
+      "refunded180": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_profile",
+    "ok": true,
+    "ms": 2814,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "coins": 680,
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGifts": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "coinsKept": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_companion",
+    "ok": true,
+    "ms": 3182,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGifts": true,
+      "expectedLedger": true
+     }
+    }
+   },
+   {
+    "step": "old_reload_no_second_modal",
+    "ok": true,
+    "ms": 1497,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "coins": 680,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noDoubleRefund": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "qa_215_01_summary_item_name",
+    "ok": true,
+    "ms": 3353,
+    "value": {
+     "visible": true,
+     "summaryMode": true,
+     "count": 6,
+     "items": [
+      {
+       "text": "收藏家",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "基础扎实",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "探险家",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "初出茅庐",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "渐入佳境",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "更多",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      }
+     ],
+     "minPx": 11,
+     "maxPx": 11,
+     "allSingleLine": true,
+     "card": {
+      "w": 300,
+      "h": 402.5,
+      "sw": 298,
+      "cw": 298
+     },
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     },
+     "checks": {
+      "summaryVisible": true,
+      "minPxAtLeast11": true,
+      "count": 6,
+      "noOverflow": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "allChecks": true,
+  "docNoOverflow": true
+ },
+ "375x812-dpr3": {
+  "steps": [
+   {
+    "step": "fresh_no_modal",
+    "ok": true,
+    "ms": 1355,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {},
+      "cards": [],
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     }
+    }
+   },
+   {
+    "step": "new_user_boss_5_cards",
+    "ok": true,
+    "ms": 3857,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "noLegacyModal": true,
+      "unlocked5": true,
+      "cardCount": 5,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "new_companion_card_panel",
+    "ok": true,
+    "ms": 3270,
+    "value": {
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "owned": [],
+     "ledger": {},
+     "checks": {
+      "panelFound": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGiftsOwned": true,
+      "ownedMin": []
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_1",
+    "ok": true,
+    "ms": 1614,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "new_cold_start_2",
+    "ok": true,
+    "ms": 1569,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "owned": [],
+     "cards": [
+      "history:upper:1",
+      "history:upper:2",
+      "history:upper:3",
+      "history:upper:4",
+      "history:upper:5"
+     ],
+     "ledger": {},
+     "checks": {
+      "noModal": true,
+      "noOldGifts": true,
+      "kept5Cards": true
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 1005,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "hair-buns",
+      "hair-short",
+      "hat-graduate",
+      "hat-paper-boat"
+     ],
+     "ledger": {}
+    }
+   },
+   {
+    "step": "old_first_launch_migration",
+    "ok": true,
+    "ms": 2887,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "text": "旧件下架旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。知道了",
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 180 金币。已移除 3 件旧件并清空对应穿戴。"
+     },
+     "state": {
+      "coins": 680,
+      "owned": [
+       "hat-paper-boat"
+      ],
+      "ledger": {
+       "hair-buns": 0,
+       "hair-short": 180,
+       "hat-graduate": 0
+      },
+      "cards": [
+       "history:upper:1",
+       "history:upper:2",
+       "history:upper:3",
+       "history:upper:4",
+       "history:upper:5"
+      ],
+      "layers": {
+       "hair": "",
+       "headwear": "hat-paper-boat"
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "checks": {
+      "legacyModalShown": true,
+      "refunded180": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_profile",
+    "ok": true,
+    "ms": 2825,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "coins": 680,
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGifts": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "coinsKept": true
+     }
+    }
+   },
+   {
+    "step": "old_visit_companion",
+    "ok": true,
+    "ms": 3189,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "panel": {
+      "found": true,
+      "panelText": "知识卡片收集 5/299 闯关解锁 · 集齐 5 张成套 历史·七上 5/5 已集齐 历史·七下 0/5 未解锁 地理·七上 0/5 未解锁 道法·七上 0/5 未解锁",
+      "sectionSubs": [
+       "查看收集册 ›",
+       "闯关解锁 · 集齐 5 张成套",
+       "未解锁"
+      ],
+      "groups": [
+       {
+        "name": "历史·七上",
+        "count": "5/5",
+        "state": "已集齐",
+        "text": "历史·七上 5/5 已集齐"
+       },
+       {
+        "name": "历史·七下",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "历史·七下 0/5 未解锁"
+       },
+       {
+        "name": "地理·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "地理·七上 0/5 未解锁"
+       },
+       {
+        "name": "道法·七上",
+        "count": "0/5",
+        "state": "未解锁",
+        "text": "道法·七上 0/5 未解锁"
+       }
+      ],
+      "iconCount": 0,
+      "hasOldGiftId": false,
+      "hasOldGiftName": false,
+      "hasGiftWording": false,
+      "historyGroup": {
+       "name": "历史·七上",
+       "count": "5/5",
+       "state": "已集齐",
+       "text": "历史·七上 5/5 已集齐"
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noOldGiftId": true,
+      "noOldGiftName": true,
+      "noGiftWording": true,
+      "noRewardIcon": true,
+      "historyState": true,
+      "noOldGifts": true,
+      "expectedLedger": true
+     }
+    }
+   },
+   {
+    "step": "old_reload_no_second_modal",
+    "ok": true,
+    "ms": 1575,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "text": ""
+     },
+     "coins": 680,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "hair-buns": 0,
+      "hair-short": 180,
+      "hat-graduate": 0
+     },
+     "checks": {
+      "noSecondModal": true,
+      "noDoubleRefund": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "noOldGifts": true
+     }
+    }
+   },
+   {
+    "step": "qa_215_01_summary_item_name",
+    "ok": true,
+    "ms": 3439,
+    "value": {
+     "visible": true,
+     "summaryMode": true,
+     "count": 6,
+     "items": [
+      {
+       "text": "收藏家",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "基础扎实",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "探险家",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "初出茅庐",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "渐入佳境",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      },
+      {
+       "text": "更多",
+       "fontSize": "11px",
+       "px": 11,
+       "lineHeight": "14.85px",
+       "w": 58,
+       "h": 14.8,
+       "scrollW": 58,
+       "clientW": 58,
+       "whiteSpace": "nowrap",
+       "overflow": "ellipsis"
+      }
+     ],
+     "minPx": 11,
+     "maxPx": 11,
+     "allSingleLine": true,
+     "card": {
+      "w": 300,
+      "h": 402.5,
+      "sw": 298,
+      "cw": 298
+     },
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     },
+     "checks": {
+      "summaryVisible": true,
+      "minPxAtLeast11": true,
+      "count": 6,
+      "noOverflow": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "allChecks": true,
+  "docNoOverflow": true
+ }
+}

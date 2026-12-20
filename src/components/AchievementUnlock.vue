@@ -255,7 +255,7 @@ onUnmounted(() => {
   font-size: 38rpx; box-sizing: border-box;
 }
 .summary-item-name {
-  width: 100%; font-size: 20rpx; line-height: 1.35; color: rgba(255, 255, 255, 0.86);
+  width: 100%; font-size: 22rpx; line-height: 1.35; color: rgba(255, 255, 255, 0.86);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
 }
 .summary-more-num { font-size: 28rpx; font-weight: bold; color: #f6c96b; line-height: 76rpx; }

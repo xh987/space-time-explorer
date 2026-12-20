@@ -64,19 +64,8 @@ export default {
     } catch (e) {
       applyTheme('system')
     }
-    // 已购整套下架退款：4 套按原价一次性退回，静默、幂等
-    try {
-      useUserStore().refundLegacyCompanionOutfits()
-    } catch (e) {
-      console.warn('[companion] outfit refund skipped:', e)
-    }
-    // 已购立绘下架兜底：一次性返还，无 UI、无请求；正常账号不触发
-    try {
-      useUserStore().refundDelistedIllustration()
-    } catch (e) {
-      console.warn('[companion] illustration refund skipped:', e)
-    }
-    // 旧服装配饰下架退款：老存档首次进入迁移一次，给汇总提示；新用户不触发
+    // 旧服装配饰下架退款：先读原始存档迁移一次，避免后续装扮归一化过滤旧件时丢退款；
+    // 老存档首次进入给汇总提示，新用户/已迁移账号不触发
     try {
       const legacy = useUserStore().refundLegacyWardrobeItems()
       if (legacy && legacy.migrated) {
@@ -96,6 +85,18 @@ export default {
       }
     } catch (e) {
       console.warn('[companion] legacy wardrobe refund skipped:', e)
+    }
+    // 已购整套下架退款：4 套按原价一次性退回，静默、幂等
+    try {
+      useUserStore().refundLegacyCompanionOutfits()
+    } catch (e) {
+      console.warn('[companion] outfit refund skipped:', e)
+    }
+    // 已购立绘下架兜底：一次性返还，无 UI、无请求；正常账号不触发
+    try {
+      useUserStore().refundDelistedIllustration()
+    } catch (e) {
+      console.warn('[companion] illustration refund skipped:', e)
     }
     // 云服务：单机模式完全不初始化同步；否则恢复上次登录并按需静默同步一次
     if (STANDALONE) {

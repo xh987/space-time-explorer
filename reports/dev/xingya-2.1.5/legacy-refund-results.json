@@ -4,7 +4,7 @@
    {
     "step": "fresh_user_no_notice",
     "ok": true,
-    "ms": 2263,
+    "ms": 1812,
     "value": {
      "modal": {
       "found": false,
@@ -21,7 +21,7 @@
    {
     "step": "seed_old_save",
     "ok": true,
-    "ms": 928,
+    "ms": 917,
     "value": {
      "coins": 500,
      "owned": [
@@ -53,7 +53,7 @@
    {
     "step": "first_launch_migration",
     "ok": true,
-    "ms": 3366,
+    "ms": 3183,
     "value": {
      "modal": {
       "found": true,
@@ -148,7 +148,7 @@
    {
     "step": "second_launch_idempotent",
     "ok": true,
-    "ms": 2172,
+    "ms": 2164,
     "value": {
      "modal": {
       "found": false,
@@ -167,7 +167,7 @@
    {
     "step": "companion_wardrobe_no_legacy",
     "ok": true,
-    "ms": 5088,
+    "ms": 4549,
     "value": {
      "catNames": [],
      "overviewCatNames": [
@@ -234,7 +234,7 @@
    {
     "step": "coin_shop_partner_no_legacy",
     "ok": true,
-    "ms": 3963,
+    "ms": 3645,
     "value": {
      "shopOpen": true,
      "partnerViewOpen": true,
@@ -273,7 +273,7 @@
    {
     "step": "quiz_avatar_redraw",
     "ok": true,
-    "ms": 2494,
+    "ms": 3182,
     "value": {
      "questionVisible": true,
      "oldSnapshotImgUsed": false,
@@ -315,7 +315,7 @@
    {
     "step": "interrupted_rerun_no_double_refund",
     "ok": true,
-    "ms": 3673,
+    "ms": 3494,
     "value": {
      "modal": {
       "found": true,
@@ -355,7 +355,7 @@
    {
     "step": "fresh_user_no_notice",
     "ok": true,
-    "ms": 1784,
+    "ms": 1764,
     "value": {
      "modal": {
       "found": false,
@@ -404,7 +404,7 @@
    {
     "step": "first_launch_migration",
     "ok": true,
-    "ms": 3219,
+    "ms": 3243,
     "value": {
      "modal": {
       "found": true,
@@ -499,7 +499,7 @@
    {
     "step": "second_launch_idempotent",
     "ok": true,
-    "ms": 2242,
+    "ms": 2216,
     "value": {
      "modal": {
       "found": false,
@@ -518,7 +518,7 @@
    {
     "step": "companion_wardrobe_no_legacy",
     "ok": true,
-    "ms": 4913,
+    "ms": 4680,
     "value": {
      "catNames": [],
      "overviewCatNames": [
@@ -585,7 +585,7 @@
    {
     "step": "coin_shop_partner_no_legacy",
     "ok": true,
-    "ms": 4029,
+    "ms": 3858,
     "value": {
      "shopOpen": true,
      "partnerViewOpen": true,
@@ -624,7 +624,7 @@
    {
     "step": "quiz_avatar_redraw",
     "ok": true,
-    "ms": 3379,
+    "ms": 3301,
     "value": {
      "questionVisible": true,
      "oldSnapshotImgUsed": false,
@@ -666,7 +666,7 @@
    {
     "step": "interrupted_rerun_no_double_refund",
     "ok": true,
-    "ms": 3704,
+    "ms": 3798,
     "value": {
      "modal": {
       "found": true,
@@ -706,7 +706,7 @@
    {
     "step": "fresh_user_no_notice",
     "ok": true,
-    "ms": 1777,
+    "ms": 1763,
     "value": {
      "modal": {
       "found": false,
@@ -723,7 +723,7 @@
    {
     "step": "seed_old_save",
     "ok": true,
-    "ms": 906,
+    "ms": 907,
     "value": {
      "coins": 500,
      "owned": [
@@ -755,7 +755,7 @@
    {
     "step": "first_launch_migration",
     "ok": true,
-    "ms": 3162,
+    "ms": 3233,
     "value": {
      "modal": {
       "found": true,
@@ -850,7 +850,7 @@
    {
     "step": "second_launch_idempotent",
     "ok": true,
-    "ms": 2225,
+    "ms": 1961,
     "value": {
      "modal": {
       "found": false,
@@ -869,7 +869,7 @@
    {
     "step": "companion_wardrobe_no_legacy",
     "ok": true,
-    "ms": 5158,
+    "ms": 4455,
     "value": {
      "catNames": [],
      "overviewCatNames": [
@@ -936,7 +936,7 @@
    {
     "step": "coin_shop_partner_no_legacy",
     "ok": true,
-    "ms": 3802,
+    "ms": 3654,
     "value": {
      "shopOpen": true,
      "partnerViewOpen": true,
@@ -975,7 +975,7 @@
    {
     "step": "quiz_avatar_redraw",
     "ok": true,
-    "ms": 3308,
+    "ms": 3227,
     "value": {
      "questionVisible": true,
      "oldSnapshotImgUsed": false,
@@ -1017,7 +1017,7 @@
    {
     "step": "interrupted_rerun_no_double_refund",
     "ok": true,
-    "ms": 3616,
+    "ms": 3528,
     "value": {
      "modal": {
       "found": true,
@@ -1057,7 +1057,7 @@
    {
     "step": "fresh_user_no_notice",
     "ok": true,
-    "ms": 1842,
+    "ms": 1757,
     "value": {
      "modal": {
       "found": false,
@@ -1106,7 +1106,7 @@
    {
     "step": "first_launch_migration",
     "ok": true,
-    "ms": 3243,
+    "ms": 3002,
     "value": {
      "modal": {
       "found": true,
@@ -1201,7 +1201,7 @@
    {
     "step": "second_launch_idempotent",
     "ok": true,
-    "ms": 2237,
+    "ms": 2177,
     "value": {
      "modal": {
       "found": false,
@@ -1220,7 +1220,7 @@
    {
     "step": "companion_wardrobe_no_legacy",
     "ok": true,
-    "ms": 5115,
+    "ms": 4718,
     "value": {
      "catNames": [],
      "overviewCatNames": [
@@ -1287,7 +1287,7 @@
    {
     "step": "coin_shop_partner_no_legacy",
     "ok": true,
-    "ms": 3956,
+    "ms": 3789,
     "value": {
      "shopOpen": true,
      "partnerViewOpen": true,
@@ -1326,7 +1326,7 @@
    {
     "step": "quiz_avatar_redraw",
     "ok": true,
-    "ms": 3322,
+    "ms": 2509,
     "value": {
      "questionVisible": true,
      "oldSnapshotImgUsed": false,
@@ -1368,7 +1368,7 @@
    {
     "step": "interrupted_rerun_no_double_refund",
     "ok": true,
-    "ms": 3554,
+    "ms": 3730,
     "value": {
      "modal": {
       "found": true,

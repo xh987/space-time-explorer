@@ -209,42 +209,42 @@ test('装帽隐藏嫩芽、卸帽恢复；潜水盔额外视觉隐藏头发但�
 })
 
 test('头饰互斥契约：普通帽保留眼镜/面具/耳饰，潜水盔清 glasses/mask/ear 且不恢复、不动 owned', () => {
-  const owned = ['helm-diver', 'hat-paper-boat', 'b6-glass-bolt', 'b6-mask-fox', 'cw2-ear-leaf', 'b6-iris-galaxy', 'hair-wave']
+  const owned = ['helm-diver', 'hat-paper-boat', 'b6-glass-bolt', 'b6-mask-fox', 'cw2-ear-leaf', 'b6-iris-galaxy', 'top-robe']
   const base = {
     coins: 10000,
     companionOutfits: {
       owned: [...owned],
       layers: {
-        hair: 'hair-wave', glasses: 'b6-glass-bolt', ear: 'cw2-ear-leaf',
+        top: 'top-robe', glasses: 'b6-glass-bolt', ear: 'cw2-ear-leaf',
         iris: 'b6-iris-galaxy', headwear: 'hat-paper-boat', face: ''
       }
     }
   }
-  // 普通帽：同槽替换，保留眼镜/耳饰/虹膜/头发
+  // 普通帽：同槽替换，保留眼镜/耳饰/虹膜/上衣
   const normal = wearLayer(structuredClone(base), 'headwear', 'hat-paper-boat')
   assert.equal(normal.result.ok, true)
   assert.equal(normal.data.companionOutfits.layers.headwear, 'hat-paper-boat')
   assert.equal(normal.data.companionOutfits.layers.glasses, 'b6-glass-bolt')
   assert.equal(normal.data.companionOutfits.layers.ear, 'cw2-ear-leaf')
   assert.equal(normal.data.companionOutfits.layers.iris, 'b6-iris-galaxy')
-  assert.equal(normal.data.companionOutfits.layers.hair, 'hair-wave')
+  assert.equal(normal.data.companionOutfits.layers.top, 'top-robe')
   assert.deepEqual(normal.result.removed, [])
 
-  // 戴潜水盔：真删 glasses/ear（mask 见下），保留 owned，hair 存档不变
+  // 戴潜水盔：真删 glasses/ear（mask 见下），保留 owned，其它层存档不变
   const worn = wearLayer(structuredClone(base), 'headwear', 'helm-diver')
   assert.equal(worn.result.ok, true)
   const layers = worn.data.companionOutfits.layers
   assert.equal(layers.headwear, 'helm-diver')
   assert.equal(layers.glasses, '')
   assert.equal(layers.ear, '')
-  assert.equal(layers.hair, 'hair-wave')
+  assert.equal(layers.top, 'top-robe')
   assert.equal(layers.iris, 'b6-iris-galaxy')
   assert.deepEqual(worn.result.removed.map((r) => r.slot).sort(), ['ear', 'glasses'])
   assert.deepEqual(worn.data.companionOutfits.owned, [...owned].sort())
   // 戴盔同时清掉已有面具
   const masked = {
     coins: 0,
-    companionOutfits: { owned: [...owned], layers: { mask: 'b6-mask-fox', ear: 'cw2-ear-leaf', iris: 'b6-iris-galaxy', hair: 'hair-wave' } }
+    companionOutfits: { owned: [...owned], layers: { mask: 'b6-mask-fox', ear: 'cw2-ear-leaf', iris: 'b6-iris-galaxy', top: 'top-robe' } }
   }
   const maskedWorn = wearLayer(masked, 'headwear', 'helm-diver')
   assert.equal(maskedWorn.result.ok, true)
