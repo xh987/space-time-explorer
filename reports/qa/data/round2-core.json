@@ -1,0 +1,1843 @@
+{
+  "name": "round2-core",
+  "startedAt": "2026-12-20T01:52:43.697Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "R2-S1",
+      "name": "118 件新服饰在伙伴货架与商店的覆盖/排除（运行时 DOM 逐件核对）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "117 件可见新服饰全部在货架（仅 mor-007 排除）",
+          "detail": {
+            "shelfMissing": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "货架新件状态标签全部正确（成就待定 / 金币价）",
+          "detail": {
+            "shelfStateBad": [],
+            "count": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "新件出现在正确槽位行",
+          "detail": {
+            "shelfSlotBad": [],
+            "count": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "货架命中新件数 = 117",
+          "detail": {
+            "totalNewChips": 117
+          }
+        },
+        {
+          "ok": true,
+          "msg": "117 件可见新服饰全部在商店（仅 mor-007 排除）",
+          "detail": {
+            "shopMissing": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店新件按钮/价格全部正确（100 待定 / 18 购买）",
+          "detail": {
+            "shopBad": [],
+            "count": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店行总数正常",
+          "detail": {
+            "shopRows": 248
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店 DOM 文本不含 mor-007 名称"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shelfNewCount": 117,
+        "shopRows": 248,
+        "newPending": 100,
+        "newBody": 18
+      }
+    },
+    {
+      "id": "R2-T1",
+      "name": "逐槽位抽样试穿 31 件（3D 切换 / 状态 / 不落盘 / 清空）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "[cw2-hat-nest 栖枝鸟巢帽] headwear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw2-hat-nest",
+            "child": {
+              "itemId": "cw2-hat-nest",
+              "meshes": 9,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-hat-feather 灰羽侧戴头饰] headwear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw3-hat-feather",
+            "child": {
+              "itemId": "cw3-hat-feather",
+              "meshes": 19,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw5-hat-koala 趴伏考拉低帽座头饰] headwear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw5-hat-koala",
+            "child": {
+              "itemId": "cw5-hat-koala",
+              "meshes": 8,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-hat-crane 纸鹤侧戴小帽] headwear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "ah1-hat-crane",
+            "child": {
+              "itemId": "ah1-hat-crane",
+              "meshes": 9,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw2-clip-molecule 分子彩球发夹] hairClip 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw2-clip-molecule",
+            "child": {
+              "itemId": "cw2-clip-molecule",
+              "meshes": 9,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-clip-oracle 甲骨刻符圆边发夹] hairClip 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw3-clip-oracle",
+            "child": {
+              "itemId": "cw3-clip-oracle",
+              "meshes": 5,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw4-clip-founding-medal 红星庆典纪念章发夹] hairClip 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw4-clip-founding-medal",
+            "child": {
+              "itemId": "cw4-clip-founding-medal",
+              "meshes": 10,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw6-clip-coral 主枝珊瑚圆头发夹] hairClip 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw6-clip-coral",
+            "child": {
+              "itemId": "cw6-clip-coral",
+              "meshes": 10,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw8-clip-armor 圆边陶棕甲片发夹] hairClip 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw8-clip-armor",
+            "child": {
+              "itemId": "cw8-clip-armor",
+              "meshes": 18,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-clip-daisy 小雏菊发夹] hairClip 试穿/渲染/清空正常",
+          "detail": {
+            "look": "ah1-clip-daisy",
+            "child": {
+              "itemId": "ah1-clip-daisy",
+              "meshes": 15,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw2-ear-leaf 叶脉垂坠耳饰] ear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw2-ear-leaf",
+            "child": {
+              "itemId": "cw2-ear-leaf",
+              "meshes": 10,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-ear-shell 橙红扇贝耳坠] ear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw3-ear-shell",
+            "child": {
+              "itemId": "cw3-ear-shell",
+              "meshes": 22,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-ear-cherry 樱桃耳坠] ear 试穿/渲染/清空正常",
+          "detail": {
+            "look": "ah1-ear-cherry",
+            "child": {
+              "itemId": "ah1-ear-cherry",
+              "meshes": 12,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw2-mask-butterfly 蝶翼侧颊面具] mask 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw2-mask-butterfly",
+            "child": {
+              "itemId": "cw2-mask-butterfly",
+              "meshes": 5,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-mask-scale 珠光鱼鳞侧颊面饰] mask 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw3-mask-scale",
+            "child": {
+              "itemId": "cw3-mask-scale",
+              "meshes": 9,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw2-back-yarn 毛线团小背包] back 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw2-back-yarn",
+            "child": {
+              "itemId": "cw2-back-yarn",
+              "meshes": 10,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw4-back-icecore 极地冰层研究筒背包] back 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw4-back-icecore",
+            "child": {
+              "itemId": "cw4-back-icecore",
+              "meshes": 11,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw8-back-closed-bottle 空瓶植物浮雕小背包] back 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw8-back-closed-bottle",
+            "child": {
+              "itemId": "cw8-back-closed-bottle",
+              "meshes": 17,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-back-orbit-pack 星轨探索包] back 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-back-orbit-pack",
+            "child": {
+              "itemId": "b7-back-orbit-pack",
+              "meshes": 15,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw2-tool-compass 航海罗盘握具] tool 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw2-tool-compass",
+            "child": {
+              "itemId": "cw2-tool-compass",
+              "meshes": 10,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-tool-gavel 圆边木法槌握具] tool 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw3-tool-gavel",
+            "child": {
+              "itemId": "cw3-tool-gavel",
+              "meshes": 6,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[cw6-tool-honesty-seal 诚信信字印章握具] tool 试穿/渲染/清空正常",
+          "detail": {
+            "look": "cw6-tool-honesty-seal",
+            "child": {
+              "itemId": "cw6-tool-honesty-seal",
+              "meshes": 11,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-tool-field-lens 山野观察镜] tool 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-tool-field-lens",
+            "child": {
+              "itemId": "b7-tool-field-lens",
+              "meshes": 8,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-glass-browline 复古眉线半框镜] glasses 试穿/渲染/清空正常",
+          "detail": {
+            "look": "ah1-glass-browline",
+            "child": {
+              "itemId": "ah1-glass-browline",
+              "meshes": 13,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-glass-shutter 圆钝百叶镜] glasses 试穿/渲染/清空正常",
+          "detail": {
+            "look": "ah1-glass-shutter",
+            "child": {
+              "itemId": "ah1-glass-shutter",
+              "meshes": 15,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-coat-cloud 云纹研学衣] top 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-coat-cloud",
+            "child": {
+              "itemId": "b7-coat-cloud",
+              "meshes": 0,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-coat-sun 暖阳骑行衣] top 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-coat-sun",
+            "child": {
+              "itemId": "b7-coat-sun",
+              "meshes": 0,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-bottom-wide-denim 宽腿牛仔裤] bottom 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-bottom-wide-denim",
+            "child": {
+              "itemId": "b7-bottom-wide-denim",
+              "meshes": 16,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-bottom-winter-cargo 御寒工装裤] bottom 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-bottom-winter-cargo",
+            "child": {
+              "itemId": "b7-bottom-winter-cargo",
+              "meshes": 20,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-shoe-mary-jane 星扣玛丽珍] shoes 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-shoe-mary-jane",
+            "child": {
+              "itemId": "b7-shoe-mary-jane",
+              "meshes": 18,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[b7-shoe-trail 山野登山短靴] shoes 试穿/渲染/清空正常",
+          "detail": {
+            "look": "b7-shoe-trail",
+            "child": {
+              "itemId": "b7-shoe-trail",
+              "meshes": 44,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "全部试穿后 owned 未增加",
+          "detail": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "全部试穿后金币未变化",
+          "detail": {
+            "before": 10000,
+            "after": 10000
+          }
+        },
+        {
+          "ok": true,
+          "msg": "抽样 31 件全部通过",
+          "detail": {
+            "okCount": 31,
+            "failed": []
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "total": 31,
+        "ok": 31,
+        "slotsCovered": [
+          "headwear",
+          "hairClip",
+          "ear",
+          "mask",
+          "back",
+          "tool",
+          "glasses",
+          "top",
+          "bottom",
+          "shoes"
+        ],
+        "results": [
+          {
+            "id": "cw2-hat-nest",
+            "name": "栖枝鸟巢帽",
+            "slot": "headwear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw2-hat-nest",
+            "child": {
+              "itemId": "cw2-hat-nest",
+              "meshes": 9,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw3-hat-feather",
+            "name": "灰羽侧戴头饰",
+            "slot": "headwear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw3-hat-feather",
+            "child": {
+              "itemId": "cw3-hat-feather",
+              "meshes": 19,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw5-hat-koala",
+            "name": "趴伏考拉低帽座头饰",
+            "slot": "headwear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw5-hat-koala",
+            "child": {
+              "itemId": "cw5-hat-koala",
+              "meshes": 8,
+              "visible": true
+            }
+          },
+          {
+            "id": "ah1-hat-crane",
+            "name": "纸鹤侧戴小帽",
+            "slot": "headwear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "ah1-hat-crane",
+            "child": {
+              "itemId": "ah1-hat-crane",
+              "meshes": 9,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw2-clip-molecule",
+            "name": "分子彩球发夹",
+            "slot": "hairClip",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw2-clip-molecule",
+            "child": {
+              "itemId": "cw2-clip-molecule",
+              "meshes": 9,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw3-clip-oracle",
+            "name": "甲骨刻符圆边发夹",
+            "slot": "hairClip",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw3-clip-oracle",
+            "child": {
+              "itemId": "cw3-clip-oracle",
+              "meshes": 5,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw4-clip-founding-medal",
+            "name": "红星庆典纪念章发夹",
+            "slot": "hairClip",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw4-clip-founding-medal",
+            "child": {
+              "itemId": "cw4-clip-founding-medal",
+              "meshes": 10,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw6-clip-coral",
+            "name": "主枝珊瑚圆头发夹",
+            "slot": "hairClip",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw6-clip-coral",
+            "child": {
+              "itemId": "cw6-clip-coral",
+              "meshes": 10,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw8-clip-armor",
+            "name": "圆边陶棕甲片发夹",
+            "slot": "hairClip",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw8-clip-armor",
+            "child": {
+              "itemId": "cw8-clip-armor",
+              "meshes": 18,
+              "visible": true
+            }
+          },
+          {
+            "id": "ah1-clip-daisy",
+            "name": "小雏菊发夹",
+            "slot": "hairClip",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "ah1-clip-daisy",
+            "child": {
+              "itemId": "ah1-clip-daisy",
+              "meshes": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw2-ear-leaf",
+            "name": "叶脉垂坠耳饰",
+            "slot": "ear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw2-ear-leaf",
+            "child": {
+              "itemId": "cw2-ear-leaf",
+              "meshes": 10,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw3-ear-shell",
+            "name": "橙红扇贝耳坠",
+            "slot": "ear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw3-ear-shell",
+            "child": {
+              "itemId": "cw3-ear-shell",
+              "meshes": 22,
+              "visible": true
+            }
+          },
+          {
+            "id": "ah1-ear-cherry",
+            "name": "樱桃耳坠",
+            "slot": "ear",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "ah1-ear-cherry",
+            "child": {
+              "itemId": "ah1-ear-cherry",
+              "meshes": 12,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw2-mask-butterfly",
+            "name": "蝶翼侧颊面具",
+            "slot": "mask",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw2-mask-butterfly",
+            "child": {
+              "itemId": "cw2-mask-butterfly",
+              "meshes": 5,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw3-mask-scale",
+            "name": "珠光鱼鳞侧颊面饰",
+            "slot": "mask",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw3-mask-scale",
+            "child": {
+              "itemId": "cw3-mask-scale",
+              "meshes": 9,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw2-back-yarn",
+            "name": "毛线团小背包",
+            "slot": "back",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw2-back-yarn",
+            "child": {
+              "itemId": "cw2-back-yarn",
+              "meshes": 10,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw4-back-icecore",
+            "name": "极地冰层研究筒背包",
+            "slot": "back",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw4-back-icecore",
+            "child": {
+              "itemId": "cw4-back-icecore",
+              "meshes": 11,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw8-back-closed-bottle",
+            "name": "空瓶植物浮雕小背包",
+            "slot": "back",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw8-back-closed-bottle",
+            "child": {
+              "itemId": "cw8-back-closed-bottle",
+              "meshes": 17,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-back-orbit-pack",
+            "name": "星轨探索包",
+            "slot": "back",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 360 金币",
+            "look": "b7-back-orbit-pack",
+            "child": {
+              "itemId": "b7-back-orbit-pack",
+              "meshes": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw2-tool-compass",
+            "name": "航海罗盘握具",
+            "slot": "tool",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw2-tool-compass",
+            "child": {
+              "itemId": "cw2-tool-compass",
+              "meshes": 10,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw3-tool-gavel",
+            "name": "圆边木法槌握具",
+            "slot": "tool",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw3-tool-gavel",
+            "child": {
+              "itemId": "cw3-tool-gavel",
+              "meshes": 6,
+              "visible": true
+            }
+          },
+          {
+            "id": "cw6-tool-honesty-seal",
+            "name": "诚信信字印章握具",
+            "slot": "tool",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "cw6-tool-honesty-seal",
+            "child": {
+              "itemId": "cw6-tool-honesty-seal",
+              "meshes": 11,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-tool-field-lens",
+            "name": "山野观察镜",
+            "slot": "tool",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 160 金币",
+            "look": "b7-tool-field-lens",
+            "child": {
+              "itemId": "b7-tool-field-lens",
+              "meshes": 8,
+              "visible": true
+            }
+          },
+          {
+            "id": "ah1-glass-browline",
+            "name": "复古眉线半框镜",
+            "slot": "glasses",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "ah1-glass-browline",
+            "child": {
+              "itemId": "ah1-glass-browline",
+              "meshes": 13,
+              "visible": true
+            }
+          },
+          {
+            "id": "ah1-glass-shutter",
+            "name": "圆钝百叶镜",
+            "slot": "glasses",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 成就待定",
+            "look": "ah1-glass-shutter",
+            "child": {
+              "itemId": "ah1-glass-shutter",
+              "meshes": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-coat-cloud",
+            "name": "云纹研学衣",
+            "slot": "top",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 190 金币",
+            "look": "b7-coat-cloud",
+            "child": {
+              "itemId": "b7-coat-cloud",
+              "meshes": 0,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-coat-sun",
+            "name": "暖阳骑行衣",
+            "slot": "top",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 200 金币",
+            "look": "b7-coat-sun",
+            "child": {
+              "itemId": "b7-coat-sun",
+              "meshes": 0,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-bottom-wide-denim",
+            "name": "宽腿牛仔裤",
+            "slot": "bottom",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 200 金币",
+            "look": "b7-bottom-wide-denim",
+            "child": {
+              "itemId": "b7-bottom-wide-denim",
+              "meshes": 16,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-bottom-winter-cargo",
+            "name": "御寒工装裤",
+            "slot": "bottom",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 220 金币",
+            "look": "b7-bottom-winter-cargo",
+            "child": {
+              "itemId": "b7-bottom-winter-cargo",
+              "meshes": 20,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-shoe-mary-jane",
+            "name": "星扣玛丽珍",
+            "slot": "shoes",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 160 金币",
+            "look": "b7-shoe-mary-jane",
+            "child": {
+              "itemId": "b7-shoe-mary-jane",
+              "meshes": 18,
+              "visible": true
+            }
+          },
+          {
+            "id": "b7-shoe-trail",
+            "name": "山野登山短靴",
+            "slot": "shoes",
+            "ok": true,
+            "issues": [],
+            "tryState": "试穿中 · 210 金币",
+            "look": "b7-shoe-trail",
+            "child": {
+              "itemId": "b7-shoe-trail",
+              "meshes": 44,
+              "visible": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R2-SH1",
+      "name": "商店：身体足部 18 件全量金币购买；成就待定件不可购买；mor-007 不可购买",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "18 件身体服饰均可金币购买",
+          "detail": {
+            "badBuys": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "18 件身体服饰全部进入 owned",
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "扣除金币 = 3730",
+          "detail": {
+            "expected": 6270,
+            "actual": 6270
+          }
+        },
+        {
+          "ok": true,
+          "msg": "每次购买后立即穿戴到对应槽位",
+          "detail": {
+            "notWorn": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "99 件可见成就待定件商店按钮均为「成就待定」（另 mor-007 整体隐藏）",
+          "detail": {
+            "pendingNotLocked": [],
+            "count": 0,
+            "expectedVisible": 99
+          }
+        },
+        {
+          "ok": true,
+          "msg": "抽样 10 件成就待定点击后金币/owned 不变",
+          "detail": {
+            "pendingClicks": [
+              {
+                "id": "cw3-hat-feather",
+                "name": "灰羽侧戴头饰",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw3-clip-oracle",
+                "name": "甲骨刻符圆边发夹",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw3-ear-shell",
+                "name": "橙红扇贝耳坠",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw3-mask-scale",
+                "name": "珠光鱼鳞侧颊面饰",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw3-back-seedbag",
+                "name": "自然种子小背袋",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw3-tool-gavel",
+                "name": "圆边木法槌握具",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "ah1-hat-crane",
+                "name": "纸鹤侧戴小帽",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "ah1-glass-hex",
+                "name": "蜂巢六边镜",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw4-clip-founding-medal",
+                "name": "红星庆典纪念章发夹",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              },
+              {
+                "id": "cw8-tool-weight",
+                "name": "双圆顶砝码掌侧握具",
+                "locked": true,
+                "coinsBefore": 6270,
+                "coinsAfter": 6270
+              }
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "API 单件购买成就待定返回失败且不扣款",
+          "detail": {
+            "ok": false,
+            "reason": "locked"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "API 批量购买含成就待定整单拒绝",
+          "detail": {
+            "ok": false,
+            "reason": "locked",
+            "itemId": "cw3-hat-feather"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "API mor-007 不可购买",
+          "detail": {
+            "result": {
+              "ok": false,
+              "reason": "locked"
+            },
+            "reason": "locked"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "API mor-007 即使强制 owned 也不可穿戴",
+          "detail": {
+            "result": {
+              "ok": false,
+              "reason": "locked"
+            }
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "totalBodyPrice": 3730,
+        "afterBodyCoins": 6270,
+        "buyResults": [
+          {
+            "id": "b7-coat-cloud",
+            "name": "云纹研学衣",
+            "slot": "top",
+            "price": 190,
+            "ok": true,
+            "beforeCoins": 10000,
+            "afterCoins": 9810,
+            "wore": true
+          },
+          {
+            "id": "b7-coat-orbit",
+            "name": "星轨探索衣",
+            "slot": "top",
+            "price": 210,
+            "ok": true,
+            "beforeCoins": 9810,
+            "afterCoins": 9600,
+            "wore": true
+          },
+          {
+            "id": "b7-coat-wave",
+            "name": "海浪考察衣",
+            "slot": "top",
+            "price": 200,
+            "ok": true,
+            "beforeCoins": 9600,
+            "afterCoins": 9400,
+            "wore": true
+          },
+          {
+            "id": "b7-coat-leaf",
+            "name": "叶脉自然衣",
+            "slot": "top",
+            "price": 190,
+            "ok": true,
+            "beforeCoins": 9400,
+            "afterCoins": 9210,
+            "wore": true
+          },
+          {
+            "id": "b7-coat-atom",
+            "name": "原子实验衣",
+            "slot": "top",
+            "price": 220,
+            "ok": true,
+            "beforeCoins": 9210,
+            "afterCoins": 8990,
+            "wore": true
+          },
+          {
+            "id": "b7-coat-sun",
+            "name": "暖阳骑行衣",
+            "slot": "top",
+            "price": 200,
+            "ok": true,
+            "beforeCoins": 8990,
+            "afterCoins": 8790,
+            "wore": true
+          },
+          {
+            "id": "b7-bottom-wide-denim",
+            "name": "宽腿牛仔裤",
+            "slot": "bottom",
+            "price": 200,
+            "ok": true,
+            "beforeCoins": 8790,
+            "afterCoins": 8590,
+            "wore": true
+          },
+          {
+            "id": "b7-bottom-side-track",
+            "name": "星条运动裤",
+            "slot": "bottom",
+            "price": 180,
+            "ok": true,
+            "beforeCoins": 8590,
+            "afterCoins": 8410,
+            "wore": true
+          },
+          {
+            "id": "b7-bottom-corduroy",
+            "name": "灯芯绒直筒裤",
+            "slot": "bottom",
+            "price": 190,
+            "ok": true,
+            "beforeCoins": 8410,
+            "afterCoins": 8220,
+            "wore": true
+          },
+          {
+            "id": "b7-bottom-winter-cargo",
+            "name": "御寒工装裤",
+            "slot": "bottom",
+            "price": 220,
+            "ok": true,
+            "beforeCoins": 8220,
+            "afterCoins": 8000,
+            "wore": true
+          },
+          {
+            "id": "b7-shoe-mary-jane",
+            "name": "星扣玛丽珍",
+            "slot": "shoes",
+            "price": 160,
+            "ok": true,
+            "beforeCoins": 8000,
+            "afterCoins": 7840,
+            "wore": true
+          },
+          {
+            "id": "b7-shoe-high-canvas",
+            "name": "高帮星纹帆布鞋",
+            "slot": "shoes",
+            "price": 170,
+            "ok": true,
+            "beforeCoins": 7840,
+            "afterCoins": 7670,
+            "wore": true
+          },
+          {
+            "id": "b7-shoe-loafer",
+            "name": "复古乐福鞋",
+            "slot": "shoes",
+            "price": 180,
+            "ok": true,
+            "beforeCoins": 7670,
+            "afterCoins": 7490,
+            "wore": true
+          },
+          {
+            "id": "b7-shoe-trail",
+            "name": "山野登山短靴",
+            "slot": "shoes",
+            "price": 210,
+            "ok": true,
+            "beforeCoins": 7490,
+            "afterCoins": 7280,
+            "wore": true
+          },
+          {
+            "id": "b7-back-orbit-pack",
+            "name": "星轨探索包",
+            "slot": "back",
+            "price": 360,
+            "ok": true,
+            "beforeCoins": 7280,
+            "afterCoins": 6920,
+            "wore": true
+          },
+          {
+            "id": "b7-back-cloud-cape",
+            "name": "云朵短斗篷",
+            "slot": "back",
+            "price": 340,
+            "ok": true,
+            "beforeCoins": 6920,
+            "afterCoins": 6580,
+            "wore": true
+          },
+          {
+            "id": "b7-tool-star-chart",
+            "name": "星图卷轴",
+            "slot": "tool",
+            "price": 150,
+            "ok": true,
+            "beforeCoins": 6580,
+            "afterCoins": 6430,
+            "wore": true
+          },
+          {
+            "id": "b7-tool-field-lens",
+            "name": "山野观察镜",
+            "slot": "tool",
+            "price": 160,
+            "ok": true,
+            "beforeCoins": 6430,
+            "afterCoins": 6270,
+            "wore": true
+          }
+        ],
+        "pendingClicks": [
+          {
+            "id": "cw3-hat-feather",
+            "name": "灰羽侧戴头饰",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw3-clip-oracle",
+            "name": "甲骨刻符圆边发夹",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw3-ear-shell",
+            "name": "橙红扇贝耳坠",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw3-mask-scale",
+            "name": "珠光鱼鳞侧颊面饰",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw3-back-seedbag",
+            "name": "自然种子小背袋",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw3-tool-gavel",
+            "name": "圆边木法槌握具",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "ah1-hat-crane",
+            "name": "纸鹤侧戴小帽",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "ah1-glass-hex",
+            "name": "蜂巢六边镜",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw4-clip-founding-medal",
+            "name": "红星庆典纪念章发夹",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          },
+          {
+            "id": "cw8-tool-weight",
+            "name": "双圆顶砝码掌侧握具",
+            "locked": true,
+            "coinsBefore": 6270,
+            "coinsAfter": 6270
+          }
+        ],
+        "apiResults": {
+          "pending": {
+            "ok": false,
+            "reason": "locked"
+          },
+          "batch": {
+            "ok": false,
+            "reason": "locked",
+            "itemId": "cw3-hat-feather"
+          },
+          "morBuy": {
+            "ok": false,
+            "reason": "locked"
+          },
+          "morWear": {
+            "ok": false,
+            "reason": "locked"
+          }
+        }
+      }
+    },
+    {
+      "id": "R2-C1",
+      "name": "发色、配饰组合、面具冲突、透明镜片与虹膜、潜水盔清件与头发隐藏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "发色切换 hc-honey 生效且头发可见",
+          "detail": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "meshes": 29,
+            "hairColor": "hc-honey",
+            "hairHidden": false,
+            "hairVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "发色切回 hc-ink 生效",
+          "detail": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "meshes": 29,
+            "hairColor": "hc-ink",
+            "hairHidden": false,
+            "hairVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "7 槽位组合 look 全部生效",
+          "detail": {
+            "look": {
+              "mood": "happy",
+              "headwear": "cw3-hat-feather",
+              "back": "cw3-back-seedbag",
+              "hairClip": "cw3-clip-oracle",
+              "ear": "cw3-ear-shell",
+              "glasses": "ah1-glass-hex",
+              "iris": "b6-iris-galaxy",
+              "tool": "cw3-tool-gavel",
+              "hairColor": "hc-ink"
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 headwear 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "cw3-hat-feather",
+            "meshes": 19,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 hairClip 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "cw3-clip-oracle",
+            "meshes": 5,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 glasses 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "ah1-glass-hex",
+            "meshes": 11,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 iris 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "b6-iris-galaxy",
+            "meshes": 14,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 ear 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "cw3-ear-shell",
+            "meshes": 22,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 back 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "cw3-back-seedbag",
+            "meshes": 16,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "组合槽位 tool 3D 子对象可见且网格 > 0",
+          "detail": {
+            "itemId": "cw3-tool-gavel",
+            "meshes": 6,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "cw3-mask-scale 佩戴后清空眼镜（R1）",
+          "detail": {
+            "layers": {
+              "mask": "cw3-mask-scale",
+              "glasses": ""
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "cw3-mask-scale 与发夹共存",
+          "detail": {
+            "hairClip": "cw3-clip-oracle",
+            "child": {
+              "itemId": "cw3-clip-oracle",
+              "meshes": 5,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "cw3-mask-scale 与虹膜共存",
+          "detail": {
+            "iris": "b6-iris-galaxy",
+            "child": {
+              "itemId": "b6-iris-galaxy",
+              "meshes": 14,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "面饰 3D 子对象已挂载",
+          "detail": {
+            "itemId": "cw3-mask-scale",
+            "meshes": 9,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "赤狐面具不删除存档中的发夹 ID",
+          "detail": {
+            "mask": "b6-mask-fox",
+            "hairClip": "cw3-clip-oracle"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "赤狐面具下隐藏发夹渲染层",
+          "detail": {}
+        },
+        {
+          "ok": true,
+          "msg": "赤狐面具 3D 子对象已挂载",
+          "detail": {
+            "itemId": "b6-mask-fox",
+            "meshes": 9,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔已穿戴",
+          "detail": {
+            "headwear": "helm-diver"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔清空 hairClip/glasses/ear/mask",
+          "detail": {
+            "notCleared": [],
+            "layers": {
+              "hair": "",
+              "hairColor": "hc-ink",
+              "headwear": "helm-diver",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "b6-iris-galaxy",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "cw3-back-seedbag",
+              "tool": "cw3-tool-gavel",
+              "badge": "",
+              "bg": ""
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔下相关配件 3D 子对象不再渲染",
+          "detail": {
+            "children": {
+              "iris": {
+                "itemId": "b6-iris-galaxy",
+                "meshes": 14,
+                "visible": true
+              },
+              "back": {
+                "itemId": "cw3-back-seedbag",
+                "meshes": 16,
+                "visible": true
+              },
+              "tool": {
+                "itemId": "cw3-tool-gavel",
+                "meshes": 6,
+                "visible": true
+              },
+              "headwear": {
+                "itemId": "helm-diver",
+                "meshes": 22,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔保留虹膜并可透过面罩渲染（实际观察）",
+          "detail": {
+            "iris": "b6-iris-galaxy",
+            "child": {
+              "itemId": "b6-iris-galaxy",
+              "meshes": 14,
+              "visible": true
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔不影响背饰/手持",
+          "detail": {
+            "back": "cw3-back-seedbag",
+            "tool": "cw3-tool-gavel"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "清件不改 owned（物品仍拥有）",
+          "detail": {
+            "ownedCount": 18
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔下保留发色字段",
+          "detail": {
+            "hairColor": "hc-ink",
+            "dbg": {
+              "created": 3,
+              "disposed": 1,
+              "active": 2,
+              "meshes": 29,
+              "hairColor": "hc-ink",
+              "hairHidden": true,
+              "hairVisible": false
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔隐藏头发渲染",
+          "detail": {
+            "created": 3,
+            "disposed": 1,
+            "active": 2,
+            "meshes": 29,
+            "hairColor": "hc-ink",
+            "hairHidden": true,
+            "hairVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔 3D 子对象已挂载",
+          "detail": {
+            "itemId": "helm-diver",
+            "meshes": 22,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "换戴小纸船航海帽",
+          "detail": {
+            "headwear": "hat-paper-boat"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "非全遮罩头饰下头发恢复显示",
+          "detail": {
+            "created": 3,
+            "disposed": 1,
+            "active": 2,
+            "meshes": 29,
+            "hairColor": "hc-ink",
+            "hairHidden": false,
+            "hairVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔清掉的配件不会换帽后自动恢复",
+          "detail": {
+            "layers": {
+              "hair": "",
+              "hairColor": "hc-ink",
+              "headwear": "hat-paper-boat",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "b6-iris-galaxy",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "cw3-back-seedbag",
+              "tool": "cw3-tool-gavel",
+              "badge": "",
+              "bg": ""
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔未清的虹膜保持穿戴",
+          "detail": {
+            "iris": "b6-iris-galaxy"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "透明镜片与虹膜同时穿戴",
+          "detail": {
+            "iris": "b6-iris-galaxy",
+            "glasses": "ah1-glass-hex"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "虹膜 3D 子对象可见",
+          "detail": {
+            "itemId": "b6-iris-galaxy",
+            "meshes": 14,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "镜片 3D 子对象可见",
+          "detail": {
+            "itemId": "ah1-glass-hex",
+            "meshes": 11,
+            "visible": true
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "comboLook": {
+          "mood": "happy",
+          "headwear": "cw3-hat-feather",
+          "back": "cw3-back-seedbag",
+          "hairClip": "cw3-clip-oracle",
+          "ear": "cw3-ear-shell",
+          "glasses": "ah1-glass-hex",
+          "iris": "b6-iris-galaxy",
+          "tool": "cw3-tool-gavel",
+          "hairColor": "hc-ink"
+        },
+        "comboChildren": {
+          "headwear": {
+            "itemId": "cw3-hat-feather",
+            "meshes": 19,
+            "visible": true
+          },
+          "hairClip": {
+            "itemId": "cw3-clip-oracle",
+            "meshes": 5,
+            "visible": true
+          },
+          "glasses": {
+            "itemId": "ah1-glass-hex",
+            "meshes": 11,
+            "visible": true
+          },
+          "iris": {
+            "itemId": "b6-iris-galaxy",
+            "meshes": 14,
+            "visible": true
+          },
+          "ear": {
+            "itemId": "cw3-ear-shell",
+            "meshes": 22,
+            "visible": true
+          },
+          "back": {
+            "itemId": "cw3-back-seedbag",
+            "meshes": 16,
+            "visible": true
+          },
+          "tool": {
+            "itemId": "cw3-tool-gavel",
+            "meshes": 6,
+            "visible": true
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 4,
+    "assertions": 85,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "artifacts": [],
+  "finishedAt": "2026-12-20T01:59:14.086Z",
+  "passed": true
+}

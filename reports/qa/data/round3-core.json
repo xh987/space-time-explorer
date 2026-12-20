@@ -1,0 +1,1012 @@
+{
+  "name": "round3-core",
+  "startedAt": "2026-12-20T02:23:51.567Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "R3-OFF1",
+      "name": "断网后重新打开应用外壳（Service Worker 离线导航与存档可用）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "Service Worker 已激活并接管页面",
+          "detail": {
+            "supported": true,
+            "active": "activating",
+            "controller": true,
+            "caches": [
+              "shikong-yinji-v2.1.5-beta.4-8bd802cc"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "应用外壳缓存已建立",
+          "detail": {
+            "caches": [
+              "shikong-yinji-v2.1.5-beta.4-8bd802cc"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网 reload 未抛导航错误",
+          "detail": {
+            "reloadThrew": null
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网后仍能打开首页",
+          "detail": {
+            "url": "http://127.0.0.1:8970/#/pages/index/index",
+            "textHead": "时\n时空探险家\nLv.1 时空学徒\n0\n金币\nEXP: 0/100\n开始第一关 · 七上 第1课\n今日任务\n1/4\n🔁\n复习\n✓\n0/20 · 无到期\n⚔️\n"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网首页内容完整（非浏览器错误页）",
+          "detail": {
+            "textHead": "时\n时空探险家\nLv.1 时空学徒\n0\n金币\nEXP: 0/100\n开始第一关 · 七上 第1课\n今日任务\n1/4\n🔁\n复习\n✓\n0/20 · 无到期\n⚔️\n闯关\n○\n0/60 · 还差60关\n🍪\n喂饼干\n○\n0/1 · 还差 1 次\n"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网重开后存档（IndexedDB）仍可读",
+          "detail": {
+            "owned": 100,
+            "fragments": 111
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "swState": {
+          "supported": true,
+          "active": "activating",
+          "controller": true,
+          "caches": [
+            "shikong-yinji-v2.1.5-beta.4-8bd802cc"
+          ]
+        },
+        "reloadThrew": null,
+        "homeOk": true,
+        "injected": {
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)"
+          ],
+          "failedResponses": [
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8970/static/config/companion-style.json"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8970/static/config/companion-theme-map.json"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8970/static/config/chapter-extra.json"
+            }
+          ],
+          "failedRequests": [],
+          "pageErrors": []
+        }
+      }
+    },
+    {
+      "id": "R3-OFF2",
+      "name": "断网打开未缓存 GLB 详情 → 静态图回退；恢复联网后自动实时 3D",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "断网 GLB 失败后回退（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 0,
+            "liveReady": false,
+            "canvasCount": 0,
+            "name": "半两钱",
+            "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+            "hasClose": true,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网回退后详情卡仍可读（名称/介绍/关闭按钮，非白屏）",
+          "detail": {
+            "name": "半两钱",
+            "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+            "hasClose": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网回退后上下文释放（created==lost）",
+          "detail": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "静态占位容器已显示（图片资源是否命中缓存单独记录）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "恢复联网后重开同一藏品自动实时 3D",
+          "detail": {
+            "staticVisible": false,
+            "imgNaturalWidth": 768,
+            "liveReady": true,
+            "canvasCount": 1,
+            "name": "半两钱",
+            "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+            "hasClose": true,
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "联网恢复后单 canvas 且静态图隐藏",
+          "detail": {
+            "canvas": 1,
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "恢复后关闭详情上下文平衡",
+          "detail": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        {
+          "ok": true,
+          "msg": "在线看过的藏品断网重开仍可用缓存 GLB 实时 3D",
+          "detail": {
+            "staticVisible": false,
+            "imgNaturalWidth": 768,
+            "liveReady": true,
+            "canvasCount": 1,
+            "name": "半两钱",
+            "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+            "hasClose": true,
+            "ctx": {
+              "created": 3,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "断网重开后再关闭，上下文平衡",
+          "detail": {
+            "warmCtx": {
+              "created": 3,
+              "lost": 2
+            },
+            "closedCtx": {
+              "created": 3,
+              "lost": 3
+            }
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "target": "半两钱",
+        "off": {
+          "staticVisible": true,
+          "imgNaturalWidth": 0,
+          "liveReady": false,
+          "canvasCount": 0,
+          "name": "半两钱",
+          "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+          "hasClose": true,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "coldOfflineBlankArt": true,
+        "recovered": true,
+        "on": {
+          "staticVisible": false,
+          "imgNaturalWidth": 768,
+          "liveReady": true,
+          "canvasCount": 1,
+          "name": "半两钱",
+          "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+          "hasClose": true,
+          "ctx": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "closedCtx": {
+          "created": 2,
+          "lost": 2
+        },
+        "warmMode": "live-from-cache",
+        "warm": {
+          "staticVisible": false,
+          "imgNaturalWidth": 768,
+          "liveReady": true,
+          "canvasCount": 1,
+          "name": "半两钱",
+          "intro": "秦统一后通行全国的圆形方孔钱，见证货币与大一统。",
+          "hasClose": true,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "closedWarmCtx": {
+          "created": 3,
+          "lost": 3
+        },
+        "expectedInjected": {
+          "cold": {
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)",
+              "Failed to load resource: the server responded with a status of 504 (Offline)"
+            ],
+            "failedResponses": [
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/images/detail-768/his-004.webp"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/correct.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/wrong.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/combo.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/sparkle.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/break.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/success.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/fail.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/reward.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/achievement.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/card.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/sfx/preview.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/audio/bgm/lofi.m4a"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/collect/his-004.webp"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/collect/placeholder.webp"
+              },
+              {
+                "status": 504,
+                "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/models/his-004.glb"
+              }
+            ],
+            "failedRequests": []
+          },
+          "warm": {
+            "consoleErrors": [],
+            "failedResponses": [],
+            "failedRequests": []
+          }
+        }
+      }
+    },
+    {
+      "id": "R3-RAPID1",
+      "name": "快速连续开/关与切换藏品（含遮罩关闭、连续点按）不留 canvas/上下文",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "8 次快速打开均命中列表格",
+          "detail": {
+            "opened": 8
+          }
+        },
+        {
+          "ok": true,
+          "msg": "快速开/关结束后无残留详情弹层",
+          "detail": {
+            "detail": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "结束后无残留详情 canvas/slot",
+          "detail": {
+            "canvases": 0,
+            "slots": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "快速开/关后上下文 created==lost（无泄漏）",
+          "detail": {
+            "before": {
+              "created": 3,
+              "lost": 3
+            },
+            "after": {
+              "created": 11,
+              "lost": 11
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "同一藏品 6 次快速开关后无残留、上下文平衡",
+          "detail": {
+            "mid": {
+              "ctx": {
+                "created": 17,
+                "lost": 17
+              },
+              "active": 0,
+              "disposed": 0,
+              "canvases": 0,
+              "detailCanvases": 0,
+              "slots": 0,
+              "heap": 80250065,
+              "nodes": 1892,
+              "hash": "#/packageQuiz/collection/collection",
+              "detail": 0
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "快速开关后最终打开仍能正常实时 3D（单 canvas）",
+          "detail": {
+            "ready": true,
+            "live": {
+              "staticVisible": false,
+              "imgNaturalWidth": 768,
+              "liveReady": true,
+              "canvasCount": 1,
+              "name": "竹简",
+              "intro": "战国至秦汉的书写材料，一片片编连成册，保存典籍。",
+              "hasClose": true,
+              "ctx": {
+                "created": 18,
+                "lost": 17
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "最终关闭后 canvas/上下文平衡",
+          "detail": {
+            "end": {
+              "ctx": {
+                "created": 18,
+                "lost": 18
+              },
+              "active": 0,
+              "disposed": 0,
+              "canvases": 0,
+              "detailCanvases": 0,
+              "slots": 0,
+              "heap": 82095575,
+              "nodes": 1892,
+              "hash": "#/packageQuiz/collection/collection",
+              "detail": 0
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "快速开关期间无 console error",
+          "detail": {
+            "newErrors": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "快速开关期间无 pageerror",
+          "detail": {
+            "newErrors": []
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "names": [
+          "his-001",
+          "geo-001",
+          "mor-001",
+          "bio-001",
+          "che-001",
+          "his-002",
+          "geo-002",
+          "mor-002"
+        ],
+        "opened": 8,
+        "afterRapid": {
+          "ctx": {
+            "created": 11,
+            "lost": 11
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "heap": 80337706,
+          "nodes": 1892,
+          "hash": "#/packageQuiz/collection/collection",
+          "detail": 0
+        },
+        "mid": {
+          "ctx": {
+            "created": 17,
+            "lost": 17
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "heap": 80250065,
+          "nodes": 1892,
+          "hash": "#/packageQuiz/collection/collection",
+          "detail": 0
+        },
+        "live": {
+          "staticVisible": false,
+          "imgNaturalWidth": 768,
+          "liveReady": true,
+          "canvasCount": 1,
+          "name": "竹简",
+          "intro": "战国至秦汉的书写材料，一片片编连成册，保存典籍。",
+          "hasClose": true,
+          "ctx": {
+            "created": 18,
+            "lost": 17
+          }
+        },
+        "end": {
+          "ctx": {
+            "created": 18,
+            "lost": 18
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "heap": 82095575,
+          "nodes": 1892,
+          "hash": "#/packageQuiz/collection/collection",
+          "detail": 0
+        },
+        "heap": 80337706
+      }
+    },
+    {
+      "id": "R3-HIDE1",
+      "name": "详情打开时页面隐藏/返回（onHide）：释放上下文；返回后可再次实时 3D",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "隐藏前详情实时 3D 就绪（单 canvas）",
+          "detail": {
+            "staticVisible": false,
+            "imgNaturalWidth": 768,
+            "liveReady": true,
+            "canvasCount": 1,
+            "name": "甲骨片",
+            "intro": "商代刻在龟甲兽骨上的文字，是汉字最早的成熟形态之一。",
+            "hasClose": true,
+            "ctx": {
+              "created": 19,
+              "lost": 18
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "返回后详情弹层已关闭",
+          "detail": {
+            "detail": 0,
+            "hash": "#/pages/index/index"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "返回后详情 canvas/slot 已移除",
+          "detail": {
+            "canvases": 0,
+            "slots": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "页面隐藏/返回释放 WebGL 上下文",
+          "detail": {
+            "open": {
+              "created": 19,
+              "lost": 18
+            },
+            "hidden": {
+              "created": 19,
+              "lost": 19
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "已返回首页路由",
+          "detail": {
+            "hash": "#/pages/index/index"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "返回收藏页并重开详情可再次实时 3D",
+          "detail": {
+            "ready2": true,
+            "back": {
+              "staticVisible": false,
+              "imgNaturalWidth": 768,
+              "liveReady": true,
+              "canvasCount": 1,
+              "name": "甲骨片",
+              "intro": "商代刻在龟甲兽骨上的文字，是汉字最早的成熟形态之一。",
+              "hasClose": true,
+              "ctx": {
+                "created": 20,
+                "lost": 19
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "最终关闭后上下文平衡",
+          "detail": {
+            "ctx": {
+              "created": 20,
+              "lost": 20
+            },
+            "active": 0,
+            "disposed": 0,
+            "canvases": 0,
+            "detailCanvases": 0,
+            "slots": 0,
+            "heap": 84002302,
+            "nodes": 1892,
+            "hash": "#/packageQuiz/collection/collection",
+            "detail": 0
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "open": {
+          "staticVisible": false,
+          "imgNaturalWidth": 768,
+          "liveReady": true,
+          "canvasCount": 1,
+          "name": "甲骨片",
+          "intro": "商代刻在龟甲兽骨上的文字，是汉字最早的成熟形态之一。",
+          "hasClose": true,
+          "ctx": {
+            "created": 19,
+            "lost": 18
+          }
+        },
+        "hidden": {
+          "ctx": {
+            "created": 19,
+            "lost": 19
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "heap": 82930246,
+          "nodes": 310,
+          "hash": "#/pages/index/index",
+          "detail": 0
+        },
+        "back": {
+          "staticVisible": false,
+          "imgNaturalWidth": 768,
+          "liveReady": true,
+          "canvasCount": 1,
+          "name": "甲骨片",
+          "intro": "商代刻在龟甲兽骨上的文字，是汉字最早的成熟形态之一。",
+          "hasClose": true,
+          "ctx": {
+            "created": 20,
+            "lost": 19
+          }
+        },
+        "end": {
+          "ctx": {
+            "created": 20,
+            "lost": 20
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "heap": 84002302,
+          "nodes": 1892,
+          "hash": "#/packageQuiz/collection/collection",
+          "detail": 0
+        }
+      }
+    },
+    {
+      "id": "R3-LEAK1",
+      "name": "反复进出伙伴页与试穿 6 轮：WebGL 场景池、DOM、JS 堆无明显泄漏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "第 1 轮进出伙伴页+试穿正常",
+          "detail": {
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 2 轮进出伙伴页+试穿正常",
+          "detail": {
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 3 轮进出伙伴页+试穿正常",
+          "detail": {
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 4 轮进出伙伴页+试穿正常",
+          "detail": {
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 5 轮进出伙伴页+试穿正常",
+          "detail": {
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 6 轮进出伙伴页+试穿正常",
+          "detail": {
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 2→6 轮返回后新建 WebGL 上下文增量 ≤1（场景池复用，无持续增长）",
+          "detail": {
+            "c2Ctx": {
+              "created": 2,
+              "lost": 0
+            },
+            "c6Ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "createdDelta": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "活跃场景数无堆积（≤3）",
+          "detail": {
+            "activeMax": 2
+          }
+        },
+        {
+          "ok": true,
+          "msg": "返回首页后 DOM canvas 数回归稳定（≤2）",
+          "detail": {
+            "canvases": [
+              null,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "第 2→6 轮返回后 JS 堆增长 < 25MB",
+          "detail": {
+            "heapDelta": 176143,
+            "c2Heap": 108507502,
+            "c6Heap": 108683645
+          }
+        },
+        {
+          "ok": true,
+          "msg": "反复进出期间无 console error",
+          "detail": {
+            "newErrors": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "反复进出期间无 pageerror",
+          "detail": {
+            "newErrors": []
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "cycles": [
+          {
+            "init": true,
+            "phase": "init",
+            "ctx": {
+              "created": 0,
+              "lost": 0
+            },
+            "active": 0,
+            "disposed": 0,
+            "canvases": 0,
+            "heap": 96711158,
+            "nodes": 306,
+            "hash": "#/pages/index/index"
+          },
+          {
+            "cycle": 1,
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "returnedCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "activeReady": 2,
+            "activeReturned": 2,
+            "disposed": 0,
+            "canvasesReady": 2,
+            "canvasesReturned": 1,
+            "heapReady": 106591190,
+            "heapReturned": 104335405,
+            "nodesReady": 3067,
+            "nodesReturned": 312
+          },
+          {
+            "cycle": 2,
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "returnedCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "activeReady": 2,
+            "activeReturned": 2,
+            "disposed": 0,
+            "canvasesReady": 2,
+            "canvasesReturned": 1,
+            "heapReady": 102994391,
+            "heapReturned": 122372422,
+            "nodesReady": 3067,
+            "nodesReturned": 312
+          },
+          {
+            "cycle": 3,
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "returnedCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "activeReady": 2,
+            "activeReturned": 2,
+            "disposed": 0,
+            "canvasesReady": 2,
+            "canvasesReturned": 1,
+            "heapReady": 117117485,
+            "heapReturned": 108507502,
+            "nodesReady": 3067,
+            "nodesReturned": 312
+          },
+          {
+            "cycle": 4,
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "returnedCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "activeReady": 2,
+            "activeReturned": 1,
+            "disposed": 1,
+            "canvasesReady": 2,
+            "canvasesReturned": 0,
+            "heapReady": 125163156,
+            "heapReturned": 119343820,
+            "nodesReady": 3067,
+            "nodesReturned": 310
+          },
+          {
+            "cycle": 5,
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true,
+            "readyCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "returnedCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "activeReady": 1,
+            "activeReturned": 1,
+            "disposed": 1,
+            "canvasesReady": 1,
+            "canvasesReturned": 0,
+            "heapReady": 123371210,
+            "heapReturned": 142396401,
+            "nodesReady": 3065,
+            "nodesReturned": 310
+          },
+          {
+            "cycle": 6,
+            "ready": true,
+            "barVisible": true,
+            "lookOk": true,
+            "readyCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "returnedCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "activeReady": 1,
+            "activeReturned": 1,
+            "disposed": 1,
+            "canvasesReady": 1,
+            "canvasesReturned": 0,
+            "heapReady": 137087656,
+            "heapReturned": 108683645,
+            "nodesReady": 3065,
+            "nodesReturned": 310
+          }
+        ],
+        "createdDelta": 0,
+        "activeMax": 2,
+        "heapDelta": 176143
+      }
+    }
+  ],
+  "counts": {
+    "tests": 5,
+    "assertions": 43,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "artifacts": [],
+  "finishedAt": "2026-12-20T02:25:17.905Z",
+  "passed": true
+}

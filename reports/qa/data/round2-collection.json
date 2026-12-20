@@ -1,0 +1,4774 @@
+{
+  "name": "round2-collection",
+  "startedAt": "2026-12-20T02:09:21.419Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "R2-K1",
+      "name": "收藏列表 100 件展开、滚动与懒加载（无 canvas / 无 GLB 请求）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首屏仅展开第一学科 9 件（懒渲染）",
+          "detail": {
+            "cells": 9
+          }
+        },
+        {
+          "ok": true,
+          "msg": "5 个学科章节",
+          "detail": {
+            "sections": [
+              {
+                "title": "历史",
+                "state": "已集齐",
+                "expanded": true
+              },
+              {
+                "title": "地理",
+                "state": "已集齐",
+                "expanded": false
+              },
+              {
+                "title": "道德与法治",
+                "state": "已集齐",
+                "expanded": false
+              },
+              {
+                "title": "生物",
+                "state": "已集齐",
+                "expanded": false
+              },
+              {
+                "title": "化学",
+                "state": "已集齐",
+                "expanded": false
+              }
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "列表页无 canvas",
+          "detail": {
+            "canvases": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "展开后仍停留在列表顶部（未触发全量加载）"
+        },
+        {
+          "ok": true,
+          "msg": "展开后列表渲染 100 格",
+          "detail": {
+            "cells": 100
+          }
+        },
+        {
+          "ok": true,
+          "msg": "100 个名称唯一",
+          "detail": {
+            "count": 100,
+            "unique": 100
+          }
+        },
+        {
+          "ok": true,
+          "msg": "100 件藏品名称与数据源一致",
+          "detail": {
+            "missingNames": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "全量拥有时无锁定格",
+          "detail": {
+            "lockedCount": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "头部显示已收集 100/100",
+          "detail": {
+            "headText": "已收集 100/100 · 通用残片 999"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "展开 100 件后列表仍无 canvas",
+          "detail": {
+            "canvases": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "列表阶段不请求任何 GLB",
+          "detail": {
+            "before": 2,
+            "after": 2
+          }
+        },
+        {
+          "ok": true,
+          "msg": "顶部视口外单元格暂未渲染 <image>（按需懒加载）",
+          "detail": {
+            "renderedImgs": 25,
+            "imageSlots": 100
+          }
+        },
+        {
+          "ok": true,
+          "msg": "长列表可滚动到底部",
+          "detail": {
+            "y": 2577,
+            "maxY": 2577
+          }
+        },
+        {
+          "ok": true,
+          "msg": "滚动后最后一格进入视口",
+          "detail": {
+            "name": "炼金瓶",
+            "top": 685.984375,
+            "bottom": 804.078125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "随滚动逐段加载（加载数递增）",
+          "detail": {
+            "loadedBeforeScroll": 25,
+            "scrollSteps": [
+              {
+                "ratio": 0.25,
+                "y": 644,
+                "loaded": 50,
+                "rendered": 50
+              },
+              {
+                "ratio": 0.5,
+                "y": 1289,
+                "loaded": 70,
+                "rendered": 70
+              },
+              {
+                "ratio": 0.75,
+                "y": 1933,
+                "loaded": 90,
+                "rendered": 90
+              },
+              {
+                "ratio": 1,
+                "y": 2577,
+                "loaded": 100,
+                "rendered": 100
+              }
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "滚动后已渲染列表图无破图",
+          "detail": {
+            "brokenImgs": 0,
+            "loadedAfter": 100,
+            "total": 100
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "initial": {
+          "cells": 9,
+          "canvases": 0,
+          "sections": [
+            {
+              "title": "历史",
+              "state": "已集齐",
+              "expanded": true
+            },
+            {
+              "title": "地理",
+              "state": "已集齐",
+              "expanded": false
+            },
+            {
+              "title": "道德与法治",
+              "state": "已集齐",
+              "expanded": false
+            },
+            {
+              "title": "生物",
+              "state": "已集齐",
+              "expanded": false
+            },
+            {
+              "title": "化学",
+              "state": "已集齐",
+              "expanded": false
+            }
+          ]
+        },
+        "full": {
+          "cells": 100,
+          "unique": 100,
+          "scrollHeight": 3509,
+          "imgs": 25,
+          "imageSlots": 100
+        },
+        "lazyLoading": {
+          "loadedBeforeScroll": 25,
+          "scrollSteps": [
+            {
+              "ratio": 0.25,
+              "y": 644,
+              "loaded": 50,
+              "rendered": 50
+            },
+            {
+              "ratio": 0.5,
+              "y": 1289,
+              "loaded": 70,
+              "rendered": 70
+            },
+            {
+              "ratio": 0.75,
+              "y": 1933,
+              "loaded": 90,
+              "rendered": 90
+            },
+            {
+              "ratio": 1,
+              "y": 2577,
+              "loaded": 100,
+              "rendered": 100
+            }
+          ],
+          "loadedAfter": 100,
+          "total": 100,
+          "brokenImgs": 0
+        },
+        "glbRequestsDuringList": 0
+      }
+    },
+    {
+      "id": "R2-K2",
+      "name": "未拥有藏品详情：锁定态、无实时 3D、无 GLB/上下文",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "列表中存在「未发现」锁定格"
+        },
+        {
+          "ok": true,
+          "msg": "未拥有详情为锁定态且名称为「未发现」",
+          "detail": {
+            "locked": true,
+            "name": "未发现",
+            "serial": "NO. ??????",
+            "hasSlot": false,
+            "canvases": 0,
+            "ctx": {
+              "created": 0,
+              "lost": 0
+            },
+            "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "未拥有详情编号为 NO. ??????",
+          "detail": {
+            "serial": "NO. ??????"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "未拥有详情无实时 3D 槽位/canvas",
+          "detail": {
+            "hasSlot": false,
+            "canvases": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "未拥有详情不请求 GLB",
+          "detail": {
+            "uGlb": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "未拥有详情不创建 WebGL 上下文",
+          "detail": {
+            "created": 0,
+            "lost": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "未拥有详情说明文案正确",
+          "detail": {
+            "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。"
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "firstLockedName": "未发现",
+        "snap": {
+          "locked": true,
+          "name": "未发现",
+          "serial": "NO. ??????",
+          "hasSlot": false,
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。"
+        },
+        "glbRequests": []
+      }
+    },
+    {
+      "id": "R2-K3",
+      "name": "GLB 500 失败回退：保留静态图、释放 canvas/上下文、无白屏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "GLB 请求命中注入路由",
+          "detail": {
+            "seen": [
+              "http://127.0.0.1:8970/static/collection-3d/v1.1/models/geo-001.glb"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "加载/失败期间静态占位图可见",
+          "detail": {
+            "placeholder": {
+              "name": "椰枣",
+              "serial": "NO. GEO-001",
+              "staticVisible": true,
+              "imgNaturalWidth": 0,
+              "liveReady": false,
+              "hasSlot": true,
+              "canvasCount": 0,
+              "switchText": false,
+              "ctx": {
+                "created": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "500 后自动回退（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "after": {
+              "name": "椰枣",
+              "serial": "NO. GEO-001",
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "hasSlot": true,
+              "canvasCount": 0,
+              "switchText": false,
+              "ctx": {
+                "created": 1,
+                "lost": 1
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "回退后静态图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "详情仍显示正确藏品名称",
+          "detail": {
+            "name": "椰枣"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "无「实时 3D」开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "失败回退后 WebGL 上下文已释放（created==lost）",
+          "detail": {
+            "created": 1,
+            "lost": 1
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "target": "椰枣",
+        "seen": [
+          "http://127.0.0.1:8970/static/collection-3d/v1.1/models/geo-001.glb"
+        ],
+        "placeholder": {
+          "name": "椰枣",
+          "serial": "NO. GEO-001",
+          "staticVisible": true,
+          "imgNaturalWidth": 0,
+          "liveReady": false,
+          "hasSlot": true,
+          "canvasCount": 0,
+          "switchText": false,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          }
+        },
+        "after": {
+          "name": "椰枣",
+          "serial": "NO. GEO-001",
+          "staticVisible": true,
+          "imgNaturalWidth": 768,
+          "liveReady": false,
+          "hasSlot": true,
+          "canvasCount": 0,
+          "switchText": false,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "expectedInjected": {
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+          ],
+          "failedResponses": [
+            {
+              "status": 500,
+              "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/models/geo-001.glb"
+            }
+          ],
+          "failedRequests": []
+        }
+      }
+    },
+    {
+      "id": "R2-K4",
+      "name": "GLB 超时（>4s）回退：4s 左右回退静态图并释放上下文",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "慢 GLB 请求命中注入路由",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "超时等待期间显示静态占位图",
+          "detail": {
+            "name": "咖啡豆",
+            "serial": "NO. GEO-002",
+            "staticVisible": true,
+            "imgNaturalWidth": 768,
+            "liveReady": false,
+            "hasSlot": true,
+            "canvasCount": 1,
+            "switchText": false,
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "超时后回退（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "after": {
+              "name": "咖啡豆",
+              "serial": "NO. GEO-002",
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "hasSlot": true,
+              "canvasCount": 0,
+              "switchText": false,
+              "ctx": {
+                "created": 2,
+                "lost": 2
+              }
+            },
+            "elapsed": 4685
+          }
+        },
+        {
+          "ok": true,
+          "msg": "回退发生在 ~4s 超时窗口",
+          "detail": {
+            "elapsedMs": 4685
+          }
+        },
+        {
+          "ok": true,
+          "msg": "超时回退后静态图完整显示",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "超时回退后上下文已释放",
+          "detail": {
+            "created": 2,
+            "lost": 2
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "target": "咖啡豆",
+        "elapsedMs": 4685,
+        "during": {
+          "name": "咖啡豆",
+          "serial": "NO. GEO-002",
+          "staticVisible": true,
+          "imgNaturalWidth": 768,
+          "liveReady": false,
+          "hasSlot": true,
+          "canvasCount": 1,
+          "switchText": false,
+          "ctx": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "after": {
+          "name": "咖啡豆",
+          "serial": "NO. GEO-002",
+          "staticVisible": true,
+          "imgNaturalWidth": 768,
+          "liveReady": false,
+          "hasSlot": true,
+          "canvasCount": 0,
+          "switchText": false,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "expectedInjected": {
+          "consoleErrors": [],
+          "failedResponses": [],
+          "failedRequests": [
+            {
+              "error": "net::ERR_ABORTED",
+              "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/models/geo-002.glb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R2-K5",
+      "name": "静态 768 占位（慢加载）→ 就绪后隐藏，无开关",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "慢加载 GLB 命中注入路由",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "加载中显示静态占位图且 live 未就绪",
+          "detail": {
+            "name": "彩陶罐",
+            "serial": "NO. HIS-002",
+            "staticVisible": true,
+            "imgNaturalWidth": 768,
+            "liveReady": false,
+            "hasSlot": true,
+            "canvasCount": 1,
+            "switchText": false,
+            "ctx": {
+              "created": 3,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "加载中 canvas 数不超过 1",
+          "detail": {
+            "canvasCount": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "加载中无「实时 3D」开关"
+        },
+        {
+          "ok": true,
+          "msg": "加载完成后自动进入实时 3D",
+          "detail": {
+            "after": {
+              "name": "彩陶罐",
+              "serial": "NO. HIS-002",
+              "staticVisible": false,
+              "imgNaturalWidth": 768,
+              "liveReady": true,
+              "hasSlot": true,
+              "canvasCount": 1,
+              "switchText": false,
+              "ctx": {
+                "created": 3,
+                "lost": 2
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "就绪后静态占位图隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "就绪后仅 1 个 canvas",
+          "detail": {
+            "canvasCount": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "慢加载成功后关闭仍释放上下文",
+          "detail": {
+            "created": 3,
+            "lost": 3
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "during": {
+          "name": "彩陶罐",
+          "serial": "NO. HIS-002",
+          "staticVisible": true,
+          "imgNaturalWidth": 768,
+          "liveReady": false,
+          "hasSlot": true,
+          "canvasCount": 1,
+          "switchText": false,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "after": {
+          "name": "彩陶罐",
+          "serial": "NO. HIS-002",
+          "staticVisible": false,
+          "imgNaturalWidth": 768,
+          "liveReady": true,
+          "hasSlot": true,
+          "canvasCount": 1,
+          "switchText": false,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "closedCtx": {
+          "created": 3,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "id": "R2-K6",
+      "name": "100 件藏品详情逐件打开：常开实时 3D、单 canvas、关闭释放",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "[his-001 燧石火种] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 747
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-002 彩陶罐] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 802
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-002] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-002] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-002] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-002] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 5,
+            "lost": 5
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-003 甲骨片] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 746
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-003] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-003] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-003] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-003] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 6,
+            "lost": 6
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-004 半两钱] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 758
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-004] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-004] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-004] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-004] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 7,
+            "lost": 7
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-005 竹简] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 780
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 8,
+            "lost": 8
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-006 兵马俑残片] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 824
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-006] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-006] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-006] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-006] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 9,
+            "lost": 9
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-007 丝绸卷] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 837
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-007] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-007] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-007] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-007] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 10,
+            "lost": 10
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-008 青花瓷片] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 749
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-008] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-008] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-008] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-008] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 11,
+            "lost": 11
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-009 指南针] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 759
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 12,
+            "lost": 12
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-010 老式电话机] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 738
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-010] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-010] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-010] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-010] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 13,
+            "lost": 13
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-011 青铜鼎] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 780
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-011] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-011] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-011] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-011] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 14,
+            "lost": 14
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-012 将军俑] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 744
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-012] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-012] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-012] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-012] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 15,
+            "lost": 15
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-013 活字块] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 777
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-013] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-013] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-013] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-013] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 16,
+            "lost": 16
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-014 郑和宝船模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 784
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-014] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-014] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-014] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-014] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 17,
+            "lost": 17
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-015 蒸汽机模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 756
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-015] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-015] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-015] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-015] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 18,
+            "lost": 18
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-016 五四传单] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 796
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-016] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-016] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-016] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-016] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 19,
+            "lost": 19
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-017 开国大典纪念章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 817
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-017] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-017] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-017] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-017] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 20,
+            "lost": 20
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-018 青铜爵] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 860
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-018] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-018] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-018] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-018] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 21,
+            "lost": 21
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-019 敦煌经卷] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 790
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-019] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-019] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-019] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-019] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 22,
+            "lost": 22
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-020 东方红一号模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 738
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-020] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-020] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-020] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[his-020] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 23,
+            "lost": 23
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001 椰枣] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 807
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 24,
+            "lost": 24
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002 咖啡豆] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 725
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 25,
+            "lost": 25
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003 橡胶块] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 720
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 26,
+            "lost": 26
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004 羊毛线] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 712
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 27,
+            "lost": 27
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005 茶叶罐] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 712
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 28,
+            "lost": 28
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006 香料包] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 723
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 29,
+            "lost": 29
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007 荷兰木鞋] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 716
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 30,
+            "lost": 30
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008 考拉玩偶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 723
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 31,
+            "lost": 31
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009 企鹅摆件] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 747
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 32,
+            "lost": 32
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010 骆驼玩偶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 728
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 33,
+            "lost": 33
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011 风车模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 754
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 34,
+            "lost": 34
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012 波斯地毯] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 759
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 35,
+            "lost": 35
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013 北极狐挂件] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 749
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 36,
+            "lost": 36
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014 大堡礁珊瑚] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 743
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 37,
+            "lost": 37
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015 亚马孙树叶标本] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 762
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 38,
+            "lost": 38
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016 青藏牦牛毛] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 751
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 39,
+            "lost": 39
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017 撒哈拉沙瓶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 804
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 40,
+            "lost": 40
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018 极地冰芯模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 765
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 41,
+            "lost": 41
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019 死海盐晶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 776
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 42,
+            "lost": 42
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020 环球航海罗盘] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 830
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 43,
+            "lost": 43
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001 宪法书签] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 869
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 44,
+            "lost": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002 天平模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 722
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 45,
+            "lost": 45
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003 志愿徽章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 735
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 46,
+            "lost": 46
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004 家风木牌] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 739
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 47,
+            "lost": 47
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005 诚信印章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 756
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 48,
+            "lost": 48
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006 法槌模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 733
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 49,
+            "lost": 49
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007 国旗徽章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 735
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 50,
+            "lost": 50
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008 社区地图] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 742
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 51,
+            "lost": 51
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009 环保徽章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 709
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 52,
+            "lost": 52
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010 感恩信] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 730
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 53,
+            "lost": 53
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011 时间胶囊] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 789
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 54,
+            "lost": 54
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012 班级公约卷轴] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 804
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 55,
+            "lost": 55
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013 民族团结徽章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 752
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 56,
+            "lost": 56
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014 未成年人保护手册] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 797
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 57,
+            "lost": 57
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015 网络文明书签] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 782
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 58,
+            "lost": 58
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016 劳动工具模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 735
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 59,
+            "lost": 59
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017 红色故事连环画] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 758
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 60,
+            "lost": 60
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018 民法典卷轴] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 781
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 61,
+            "lost": 61
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019 和平鸽徽章] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 749
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 62,
+            "lost": 62
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020 共和国勋章模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 774
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 63,
+            "lost": 63
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001 叶脉书签] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 786
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 64,
+            "lost": 64
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002 昆虫标本] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 767
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 65,
+            "lost": 65
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003 鸟羽] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 733
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 66,
+            "lost": 66
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004 松果] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 756
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 67,
+            "lost": 67
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005 蘑菇标本] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 718
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 68,
+            "lost": 68
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006 种子袋] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 765
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 69,
+            "lost": 69
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007 贝壳] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 724
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 70,
+            "lost": 70
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008 蜂巢块] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 574
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 71,
+            "lost": 71
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009 蝴蝶翅] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 762
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 72,
+            "lost": 72
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010 苔藓瓶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 732
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 73,
+            "lost": 73
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011 珊瑚枝] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 901
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 74,
+            "lost": 74
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012 蛙类标本] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 800
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 75,
+            "lost": 75
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013 鱼鳞片] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 813
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 76,
+            "lost": 76
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014 鸟巢模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 764
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 77,
+            "lost": 77
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015 化石拓片] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 78,
+            "lost": 78
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016 显微切片] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 754
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 79,
+            "lost": 79
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017 生态瓶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 770
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 80,
+            "lost": 80
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018 恐龙化石模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 747
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 81,
+            "lost": 81
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019 人体骨骼模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 796
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 82,
+            "lost": 82
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020 细胞模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 825
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 83,
+            "lost": 83
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-001 元素方块] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 756
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-001] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-001] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-001] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-001] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 84,
+            "lost": 84
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-002 试管] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 759
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-002] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-002] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-002] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-002] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 85,
+            "lost": 85
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-003 烧瓶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 787
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-003] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-003] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-003] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-003] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 86,
+            "lost": 86
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-004 明矾晶体] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 775
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-004] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-004] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-004] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-004] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 87,
+            "lost": 87
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-005 pH 试纸] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 789
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-005] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-005] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-005] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-005] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 88,
+            "lost": 88
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-006 酒精灯] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 777
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-006] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-006] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-006] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-006] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 89,
+            "lost": 89
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-007 火柴] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 745
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-007] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-007] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-007] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-007] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 90,
+            "lost": 90
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-008 活性炭] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 758
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-008] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-008] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-008] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-008] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 91,
+            "lost": 91
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-009 比色卡] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 753
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-009] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-009] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-009] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-009] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 92,
+            "lost": 92
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-010 矿石标本] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 780
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-010] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-010] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-010] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-010] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 93,
+            "lost": 93
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-011 分子模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 778
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-011] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-011] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-011] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-011] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 94,
+            "lost": 94
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-012 电解装置] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 826
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-012] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-012] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-012] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-012] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 95,
+            "lost": 95
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-013 蒸馏装置] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 785
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-013] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-013] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-013] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-013] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 96,
+            "lost": 96
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-014 天平砝码] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 792
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-014] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-014] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-014] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-014] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 97,
+            "lost": 97
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-015 试剂瓶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 781
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-015] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-015] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-015] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-015] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 98,
+            "lost": 98
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-016 燃烧匙] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 766
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-016] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-016] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-016] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-016] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 99,
+            "lost": 99
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-017 过滤漏斗] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 811
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-017] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-017] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-017] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-017] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 100,
+            "lost": 100
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-018 门捷列夫周期表] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 825
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-018] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-018] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-018] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-018] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 101,
+            "lost": 101
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-019 侯氏制碱模型] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 815
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-019] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-019] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-019] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-019] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 102,
+            "lost": 102
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-020 炼金瓶] 打开即自动实时 3D（常开）",
+          "detail": {
+            "ready": true,
+            "elapsedMs": 818
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 详情无实时 3D 开关",
+          "detail": {
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 单 canvas",
+          "detail": {
+            "canvas": 1,
+            "opening": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 就绪后静态占位隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 关闭后 canvas=0 且上下文 created==lost",
+          "detail": {
+            "created": 103,
+            "lost": 103
+          }
+        },
+        {
+          "ok": true,
+          "msg": "100 件详情全部通过（100/100）",
+          "detail": {
+            "failures": []
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "total": 100,
+        "passed": 100,
+        "avgReadyMs": 767,
+        "maxReadyMs": 901,
+        "failures": [],
+        "expectedInjected": {
+          "consoleErrors": [],
+          "failedResponses": []
+        },
+        "glbNetworkRequestsTotal": 104,
+        "sample": [
+          {
+            "i": 0,
+            "id": "his-001",
+            "name": "燧石火种",
+            "subject": "his",
+            "openingCanvas": 1,
+            "elapsedMs": 747,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. HIS-001",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 4,
+                "lost": 4
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 11,
+            "id": "his-012",
+            "name": "将军俑",
+            "subject": "his",
+            "openingCanvas": 0,
+            "elapsedMs": 744,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. HIS-012",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 15,
+                "lost": 15
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 22,
+            "id": "geo-003",
+            "name": "橡胶块",
+            "subject": "geo",
+            "openingCanvas": 1,
+            "elapsedMs": 720,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. GEO-003",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 26,
+                "lost": 26
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 33,
+            "id": "geo-014",
+            "name": "大堡礁珊瑚",
+            "subject": "geo",
+            "openingCanvas": 1,
+            "elapsedMs": 743,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. GEO-014",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 37,
+                "lost": 37
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 44,
+            "id": "mor-005",
+            "name": "诚信印章",
+            "subject": "mor",
+            "openingCanvas": 0,
+            "elapsedMs": 756,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. MOR-005",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 48,
+                "lost": 48
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 55,
+            "id": "mor-016",
+            "name": "劳动工具模型",
+            "subject": "mor",
+            "openingCanvas": 1,
+            "elapsedMs": 735,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. MOR-016",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 59,
+                "lost": 59
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 66,
+            "id": "bio-007",
+            "name": "贝壳",
+            "subject": "bio",
+            "openingCanvas": 1,
+            "elapsedMs": 724,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. BIO-007",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 70,
+                "lost": 70
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 77,
+            "id": "bio-018",
+            "name": "恐龙化石模型",
+            "subject": "bio",
+            "openingCanvas": 1,
+            "elapsedMs": 747,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. BIO-018",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 81,
+                "lost": 81
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 88,
+            "id": "che-009",
+            "name": "比色卡",
+            "subject": "che",
+            "openingCanvas": 0,
+            "elapsedMs": 753,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. CHE-009",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 92,
+                "lost": 92
+              }
+            },
+            "released": true
+          },
+          {
+            "i": 99,
+            "id": "che-020",
+            "name": "炼金瓶",
+            "subject": "che",
+            "openingCanvas": 1,
+            "elapsedMs": 818,
+            "ready": true,
+            "canvas": 1,
+            "staticVisible": false,
+            "switchText": false,
+            "serial": "NO. CHE-020",
+            "afterClose": {
+              "canvases": 0,
+              "slots": 0,
+              "ctx": {
+                "created": 103,
+                "lost": 103
+              }
+            },
+            "released": true
+          }
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "tests": 6,
+    "assertions": 545,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "artifacts": [],
+  "finishedAt": "2026-12-20T02:12:57.924Z",
+  "passed": true
+}

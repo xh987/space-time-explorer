@@ -1,0 +1,1927 @@
+{
+  "name": "round3-edge",
+  "startedAt": "2026-12-20T02:26:02.840Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "R3-V-375x812-dpr2",
+      "name": "视口 375x812-dpr2：首页/伙伴 3D/试穿/商店/收藏详情版式与触控布局",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页加载"
+        },
+        {
+          "ok": true,
+          "msg": "首页无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/index/index"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "首页主 CTA 完整落在视口内且可点",
+          "detail": {
+            "left": 16,
+            "top": 79,
+            "right": 359,
+            "bottom": 123,
+            "w": 343,
+            "h": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/companion/companion"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 尺寸合理且未溢出视口",
+          "detail": {
+            "left": 24,
+            "top": 164,
+            "right": 351,
+            "bottom": 491,
+            "w": 327,
+            "h": 327
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿结算条落在视口内",
+          "detail": {
+            "left": 16,
+            "top": 740,
+            "right": 359,
+            "bottom": 800,
+            "w": 343,
+            "h": 60
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿层已切到 b7-coat-cloud"
+        },
+        {
+          "ok": true,
+          "msg": "商店打开后无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/profile/profile"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整落在视口内",
+          "detail": {
+            "left": 0,
+            "top": 110,
+            "right": 375,
+            "bottom": 812,
+            "w": 375,
+            "h": 702
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店关闭按钮在视口内且热区 ≥24px",
+          "detail": {
+            "left": 315,
+            "top": 122,
+            "right": 359,
+            "bottom": 166,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏网格默认 9 格且 ≥3 列",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 351,
+            "minWidth": 62.1875
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格未超出视口右边界",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 351,
+            "minWidth": 62.1875
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格宽度可读（≥60px）",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 351,
+            "minWidth": 62.1875
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整落在视口内",
+          "detail": {
+            "left": 39,
+            "top": 138,
+            "right": 337,
+            "bottom": 674,
+            "w": 298,
+            "h": 536
+          }
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D canvas 位于详情卡内且尺寸合理",
+          "detail": {
+            "left": 133,
+            "top": 225,
+            "right": 243,
+            "bottom": 348,
+            "w": 110,
+            "h": 123
+          }
+        },
+        {
+          "ok": true,
+          "msg": "无「实时 3D」开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后上下文释放",
+          "detail": {
+            "created": 1,
+            "lost": 1,
+            "canvases": 0
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 2
+        },
+        "metrics": {
+          "home": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/index/index"
+          },
+          "companion": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/companion/companion"
+          },
+          "shop": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/profile/profile"
+          },
+          "collection": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        "hero": {
+          "left": 24,
+          "top": 164,
+          "right": 351,
+          "bottom": 491,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "left": 16,
+          "top": 740,
+          "right": 359,
+          "bottom": 800,
+          "w": 343,
+          "h": 60
+        },
+        "shopLayer": {
+          "left": 0,
+          "top": 110,
+          "right": 375,
+          "bottom": 812,
+          "w": 375,
+          "h": 702
+        },
+        "grid": {
+          "cells": 9,
+          "columns": 5,
+          "maxRight": 351,
+          "minWidth": 62.1875
+        },
+        "cardRect": {
+          "left": 39,
+          "top": 138,
+          "right": 337,
+          "bottom": 674,
+          "w": 298,
+          "h": 536
+        },
+        "canvasRect": {
+          "left": 133,
+          "top": 225,
+          "right": 243,
+          "bottom": 348,
+          "w": 110,
+          "h": 123
+        }
+      }
+    },
+    {
+      "id": "R3-V-375x812-dpr3",
+      "name": "视口 375x812-dpr3：首页/伙伴 3D/试穿/商店/收藏详情版式与触控布局",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页加载"
+        },
+        {
+          "ok": true,
+          "msg": "首页无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/index/index"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "首页主 CTA 完整落在视口内且可点",
+          "detail": {
+            "left": 16,
+            "top": 79,
+            "right": 359,
+            "bottom": 123,
+            "w": 343,
+            "h": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/companion/companion"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 尺寸合理且未溢出视口",
+          "detail": {
+            "left": 24,
+            "top": 164,
+            "right": 351,
+            "bottom": 491,
+            "w": 327,
+            "h": 327
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿结算条落在视口内",
+          "detail": {
+            "left": 16,
+            "top": 740,
+            "right": 359,
+            "bottom": 800,
+            "w": 343,
+            "h": 60
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿层已切到 b7-coat-cloud"
+        },
+        {
+          "ok": true,
+          "msg": "商店打开后无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/profile/profile"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整落在视口内",
+          "detail": {
+            "left": 0,
+            "top": 110,
+            "right": 375,
+            "bottom": 812,
+            "w": 375,
+            "h": 702
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店关闭按钮在视口内且热区 ≥24px",
+          "detail": {
+            "left": 315,
+            "top": 122,
+            "right": 359,
+            "bottom": 166,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出",
+          "detail": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏网格默认 9 格且 ≥3 列",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 351,
+            "minWidth": 62.1875
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格未超出视口右边界",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 351,
+            "minWidth": 62.1875
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格宽度可读（≥60px）",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 351,
+            "minWidth": 62.1875
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整落在视口内",
+          "detail": {
+            "left": 39,
+            "top": 138,
+            "right": 337,
+            "bottom": 674,
+            "w": 298,
+            "h": 536
+          }
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D canvas 位于详情卡内且尺寸合理",
+          "detail": {
+            "left": 133,
+            "top": 225,
+            "right": 243,
+            "bottom": 348,
+            "w": 110,
+            "h": 123
+          }
+        },
+        {
+          "ok": true,
+          "msg": "无「实时 3D」开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后上下文释放",
+          "detail": {
+            "created": 1,
+            "lost": 1,
+            "canvases": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 展开后 100 格长列表",
+          "detail": {
+            "cells": 100,
+            "renderedImgs": 30,
+            "locked": 98,
+            "scrollW": 375,
+            "steps": [
+              {
+                "y": 705,
+                "rendered": 60,
+                "broken": 0
+              },
+              {
+                "y": 1410,
+                "rendered": 85,
+                "broken": 0
+              },
+              {
+                "y": 2136,
+                "rendered": 100,
+                "broken": 0
+              }
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "展开 100 格后仍无横向溢出",
+          "detail": {
+            "cells": 100,
+            "renderedImgs": 30,
+            "locked": 98,
+            "scrollW": 375,
+            "steps": [
+              {
+                "y": 705,
+                "rendered": 60,
+                "broken": 0
+              },
+              {
+                "y": 1410,
+                "rendered": 85,
+                "broken": 0
+              },
+              {
+                "y": 2136,
+                "rendered": 100,
+                "broken": 0
+              }
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 可滚动到列表底部",
+          "detail": {
+            "y": 2136,
+            "maxY": 2136
+          }
+        },
+        {
+          "ok": true,
+          "msg": "滚动过程中列表图按需渲染（懒加载）",
+          "detail": [
+            {
+              "y": 705,
+              "rendered": 60,
+              "broken": 0
+            },
+            {
+              "y": 1410,
+              "rendered": 85,
+              "broken": 0
+            },
+            {
+              "y": 2136,
+              "rendered": 100,
+              "broken": 0
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "msg": "滚动到底部无破图",
+          "detail": {
+            "broken": 0
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 3
+        },
+        "metrics": {
+          "home": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/index/index"
+          },
+          "companion": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/companion/companion"
+          },
+          "shop": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/profile/profile"
+          },
+          "collection": {
+            "innerW": 375,
+            "innerH": 812,
+            "scrollW": 375,
+            "bodyScrollW": 375,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        "hero": {
+          "left": 24,
+          "top": 164,
+          "right": 351,
+          "bottom": 491,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "left": 16,
+          "top": 740,
+          "right": 359,
+          "bottom": 800,
+          "w": 343,
+          "h": 60
+        },
+        "shopLayer": {
+          "left": 0,
+          "top": 110,
+          "right": 375,
+          "bottom": 812,
+          "w": 375,
+          "h": 702
+        },
+        "grid": {
+          "cells": 9,
+          "columns": 5,
+          "maxRight": 351,
+          "minWidth": 62.1875
+        },
+        "cardRect": {
+          "left": 39,
+          "top": 138,
+          "right": 337,
+          "bottom": 674,
+          "w": 298,
+          "h": 536
+        },
+        "canvasRect": {
+          "left": 133,
+          "top": 225,
+          "right": 243,
+          "bottom": 348,
+          "w": 110,
+          "h": 123
+        },
+        "longList": {
+          "cells": 100,
+          "renderedImgs": 30,
+          "locked": 98,
+          "scrollW": 375,
+          "steps": [
+            {
+              "y": 705,
+              "rendered": 60,
+              "broken": 0
+            },
+            {
+              "y": 1410,
+              "rendered": 85,
+              "broken": 0
+            },
+            {
+              "y": 2136,
+              "rendered": 100,
+              "broken": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R3-V-430x932-dpr2",
+      "name": "视口 430x932-dpr2：首页/伙伴 3D/试穿/商店/收藏详情版式与触控布局",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页加载"
+        },
+        {
+          "ok": true,
+          "msg": "首页无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/index/index"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "首页主 CTA 完整落在视口内且可点",
+          "detail": {
+            "left": 18,
+            "top": 90,
+            "right": 412,
+            "bottom": 141,
+            "w": 393,
+            "h": 50
+          }
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/companion/companion"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 尺寸合理且未溢出视口",
+          "detail": {
+            "left": 52,
+            "top": 206,
+            "right": 379,
+            "bottom": 533,
+            "w": 327,
+            "h": 327
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿结算条落在视口内",
+          "detail": {
+            "left": 16,
+            "top": 860,
+            "right": 414,
+            "bottom": 920,
+            "w": 398,
+            "h": 60
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿层已切到 b7-coat-cloud"
+        },
+        {
+          "ok": true,
+          "msg": "商店打开后无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/profile/profile"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整落在视口内",
+          "detail": {
+            "left": 0,
+            "top": 133,
+            "right": 430,
+            "bottom": 932,
+            "w": 430,
+            "h": 799
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店关闭按钮在视口内且热区 ≥24px",
+          "detail": {
+            "left": 368,
+            "top": 146,
+            "right": 412,
+            "bottom": 190,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏网格默认 9 格且 ≥3 列",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 402.5,
+            "minWidth": 71.3125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格未超出视口右边界",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 402.5,
+            "minWidth": 71.3125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格宽度可读（≥60px）",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 402.5,
+            "minWidth": 71.3125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整落在视口内",
+          "detail": {
+            "left": 44,
+            "top": 159,
+            "right": 386,
+            "bottom": 773,
+            "w": 342,
+            "h": 615
+          }
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D canvas 位于详情卡内且尺寸合理",
+          "detail": {
+            "left": 153,
+            "top": 258,
+            "right": 279,
+            "bottom": 399,
+            "w": 126,
+            "h": 141
+          }
+        },
+        {
+          "ok": true,
+          "msg": "无「实时 3D」开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后上下文释放",
+          "detail": {
+            "created": 1,
+            "lost": 1,
+            "canvases": 0
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 2
+        },
+        "metrics": {
+          "home": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/index/index"
+          },
+          "companion": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/companion/companion"
+          },
+          "shop": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/pages/profile/profile"
+          },
+          "collection": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 2,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        "hero": {
+          "left": 52,
+          "top": 206,
+          "right": 379,
+          "bottom": 533,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "left": 16,
+          "top": 860,
+          "right": 414,
+          "bottom": 920,
+          "w": 398,
+          "h": 60
+        },
+        "shopLayer": {
+          "left": 0,
+          "top": 133,
+          "right": 430,
+          "bottom": 932,
+          "w": 430,
+          "h": 799
+        },
+        "grid": {
+          "cells": 9,
+          "columns": 5,
+          "maxRight": 402.5,
+          "minWidth": 71.3125
+        },
+        "cardRect": {
+          "left": 44,
+          "top": 159,
+          "right": 386,
+          "bottom": 773,
+          "w": 342,
+          "h": 615
+        },
+        "canvasRect": {
+          "left": 153,
+          "top": 258,
+          "right": 279,
+          "bottom": 399,
+          "w": 126,
+          "h": 141
+        }
+      }
+    },
+    {
+      "id": "R3-V-430x932-dpr3",
+      "name": "视口 430x932-dpr3：首页/伙伴 3D/试穿/商店/收藏详情版式与触控布局",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页加载"
+        },
+        {
+          "ok": true,
+          "msg": "首页无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/index/index"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "首页主 CTA 完整落在视口内且可点",
+          "detail": {
+            "left": 18,
+            "top": 90,
+            "right": 412,
+            "bottom": 141,
+            "w": 393,
+            "h": 50
+          }
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/companion/companion"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 尺寸合理且未溢出视口",
+          "detail": {
+            "left": 52,
+            "top": 206,
+            "right": 379,
+            "bottom": 533,
+            "w": 327,
+            "h": 327
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿结算条落在视口内",
+          "detail": {
+            "left": 16,
+            "top": 860,
+            "right": 414,
+            "bottom": 920,
+            "w": 398,
+            "h": 60
+          }
+        },
+        {
+          "ok": true,
+          "msg": "试穿层已切到 b7-coat-cloud"
+        },
+        {
+          "ok": true,
+          "msg": "商店打开后无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/profile/profile"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整落在视口内",
+          "detail": {
+            "left": 0,
+            "top": 133,
+            "right": 430,
+            "bottom": 932,
+            "w": 430,
+            "h": 799
+          }
+        },
+        {
+          "ok": true,
+          "msg": "商店关闭按钮在视口内且热区 ≥24px",
+          "detail": {
+            "left": 368,
+            "top": 146,
+            "right": 412,
+            "bottom": 190,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出",
+          "detail": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏网格默认 9 格且 ≥3 列",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 402.5,
+            "minWidth": 71.3125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格未超出视口右边界",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 402.5,
+            "minWidth": 71.3125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏格宽度可读（≥60px）",
+          "detail": {
+            "cells": 9,
+            "columns": 5,
+            "maxRight": 402.5,
+            "minWidth": 71.3125
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整落在视口内",
+          "detail": {
+            "left": 44,
+            "top": 159,
+            "right": 386,
+            "bottom": 773,
+            "w": 342,
+            "h": 615
+          }
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D canvas 位于详情卡内且尺寸合理",
+          "detail": {
+            "left": 153,
+            "top": 258,
+            "right": 279,
+            "bottom": 399,
+            "w": 126,
+            "h": 141
+          }
+        },
+        {
+          "ok": true,
+          "msg": "无「实时 3D」开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后上下文释放",
+          "detail": {
+            "created": 1,
+            "lost": 1,
+            "canvases": 0
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 3
+        },
+        "metrics": {
+          "home": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/index/index"
+          },
+          "companion": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/companion/companion"
+          },
+          "shop": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/pages/profile/profile"
+          },
+          "collection": {
+            "innerW": 430,
+            "innerH": 932,
+            "scrollW": 430,
+            "bodyScrollW": 430,
+            "overflowX": 0,
+            "dpr": 3,
+            "hash": "#/packageQuiz/collection/collection"
+          }
+        },
+        "hero": {
+          "left": 52,
+          "top": 206,
+          "right": 379,
+          "bottom": 533,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "left": 16,
+          "top": 860,
+          "right": 414,
+          "bottom": 920,
+          "w": 398,
+          "h": 60
+        },
+        "shopLayer": {
+          "left": 0,
+          "top": 133,
+          "right": 430,
+          "bottom": 932,
+          "w": 430,
+          "h": 799
+        },
+        "grid": {
+          "cells": 9,
+          "columns": 5,
+          "maxRight": 402.5,
+          "minWidth": 71.3125
+        },
+        "cardRect": {
+          "left": 44,
+          "top": 159,
+          "right": 386,
+          "bottom": 773,
+          "w": 342,
+          "h": 615
+        },
+        "canvasRect": {
+          "left": 153,
+          "top": 258,
+          "right": 279,
+          "bottom": 399,
+          "w": 126,
+          "h": 141
+        }
+      }
+    },
+    {
+      "id": "R3-F1",
+      "name": "对抗性 GLB 故障 6 种：全部回退静态图、释放上下文、无白屏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "[GLB 500] 注入路由命中",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 500] 回退到静态占位（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "elapsedMs": 703,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "兵马俑残片",
+              "switchText": false,
+              "ctx": {
+                "created": 1,
+                "lost": 1
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 500] 回退后静态 768 图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 500] 详情名称正确",
+          "detail": {
+            "name": "兵马俑残片"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 500] 无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 500] 失败回退后上下文 created==lost",
+          "detail": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 500] 关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "detailCanvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 注入路由命中",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 回退到静态占位（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "elapsedMs": 4600,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "丝绸卷",
+              "switchText": false,
+              "ctx": {
+                "created": 2,
+                "lost": 2
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 回退后静态 768 图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 详情名称正确",
+          "detail": {
+            "name": "丝绸卷"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 失败回退后上下文 created==lost",
+          "detail": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时] 回退在 ~4s 超时窗口",
+          "detail": {
+            "elapsedMs": 4600
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 超时（>4s）] 关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "detailCanvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 注入路由命中",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 回退到静态占位（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "elapsedMs": 562,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "青花瓷片",
+              "switchText": false,
+              "ctx": {
+                "created": 3,
+                "lost": 3
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 回退后静态 768 图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 详情名称正确",
+          "detail": {
+            "name": "青花瓷片"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 失败回退后上下文 created==lost",
+          "detail": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 但内容畸形] 关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "detailCanvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 注入路由命中",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 回退到静态占位（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "elapsedMs": 1099,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "指南针",
+              "switchText": false,
+              "ctx": {
+                "created": 4,
+                "lost": 4
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 回退后静态 768 图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 详情名称正确",
+          "detail": {
+            "name": "指南针"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 失败回退后上下文 created==lost",
+          "detail": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 请求中断] 关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "detailCanvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 注入路由命中",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 回退到静态占位（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "elapsedMs": 576,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "老式电话机",
+              "switchText": false,
+              "ctx": {
+                "created": 5,
+                "lost": 5
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 回退后静态 768 图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 详情名称正确",
+          "detail": {
+            "name": "老式电话机"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 失败回退后上下文 created==lost",
+          "detail": {
+            "created": 5,
+            "lost": 5
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 200 空响应体] 关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "detailCanvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 注入路由命中",
+          "detail": {
+            "seen": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 回退到静态占位（liveReady=false 且 canvas 释放）",
+          "detail": {
+            "elapsedMs": 684,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "青铜鼎",
+              "switchText": false,
+              "ctx": {
+                "created": 6,
+                "lost": 6
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 回退后静态 768 图完整显示（非白屏）",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 详情名称正确",
+          "detail": {
+            "name": "青铜鼎"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 失败回退后上下文 created==lost",
+          "detail": {
+            "created": 6,
+            "lost": 6
+          }
+        },
+        {
+          "ok": true,
+          "msg": "[GLB 204 No Content] 关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "detailCanvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "6 种故障全部干净回退",
+          "detail": {
+            "failed": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "故障序列结束后无上下文/canvas 残留",
+          "detail": {
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "canvases": 0,
+            "heap": 88239392,
+            "nodes": 510
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "results": [
+          {
+            "id": "his-006",
+            "name": "兵马俑残片",
+            "mode": "500",
+            "desc": "GLB 500",
+            "seen": 1,
+            "elapsedMs": 703,
+            "fell": true,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "兵马俑残片",
+              "switchText": false,
+              "ctx": {
+                "created": 1,
+                "lost": 1
+              }
+            },
+            "expected": {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+              ],
+              "failedResponses": [
+                {
+                  "status": 500,
+                  "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/models/his-006.glb"
+                }
+              ],
+              "failedRequests": [],
+              "pageErrors": []
+            }
+          },
+          {
+            "id": "his-007",
+            "name": "丝绸卷",
+            "mode": "timeout",
+            "desc": "GLB 超时（>4s）",
+            "seen": 1,
+            "elapsedMs": 4600,
+            "fell": true,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "丝绸卷",
+              "switchText": false,
+              "ctx": {
+                "created": 2,
+                "lost": 2
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": [
+                {
+                  "error": "net::ERR_ABORTED",
+                  "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/models/his-007.glb"
+                }
+              ],
+              "pageErrors": []
+            }
+          },
+          {
+            "id": "his-008",
+            "name": "青花瓷片",
+            "mode": "malformed",
+            "desc": "GLB 200 但内容畸形",
+            "seen": 1,
+            "elapsedMs": 562,
+            "fell": true,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "青花瓷片",
+              "switchText": false,
+              "ctx": {
+                "created": 3,
+                "lost": 3
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": [],
+              "pageErrors": []
+            }
+          },
+          {
+            "id": "his-009",
+            "name": "指南针",
+            "mode": "abort",
+            "desc": "GLB 请求中断",
+            "seen": 1,
+            "elapsedMs": 1099,
+            "fell": true,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "指南针",
+              "switchText": false,
+              "ctx": {
+                "created": 4,
+                "lost": 4
+              }
+            },
+            "expected": {
+              "consoleErrors": [
+                "Failed to load resource: net::ERR_FAILED"
+              ],
+              "failedResponses": [],
+              "failedRequests": [
+                {
+                  "error": "net::ERR_FAILED",
+                  "url": "http://127.0.0.1:8970/static/collection-3d/v1.1/models/his-009.glb"
+                }
+              ],
+              "pageErrors": []
+            }
+          },
+          {
+            "id": "his-010",
+            "name": "老式电话机",
+            "mode": "empty200",
+            "desc": "GLB 200 空响应体",
+            "seen": 1,
+            "elapsedMs": 576,
+            "fell": true,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "老式电话机",
+              "switchText": false,
+              "ctx": {
+                "created": 5,
+                "lost": 5
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": [],
+              "pageErrors": []
+            }
+          },
+          {
+            "id": "his-011",
+            "name": "青铜鼎",
+            "mode": "204",
+            "desc": "GLB 204 No Content",
+            "seen": 1,
+            "elapsedMs": 684,
+            "fell": true,
+            "snap": {
+              "staticVisible": true,
+              "imgNaturalWidth": 768,
+              "liveReady": false,
+              "canvasCount": 0,
+              "name": "青铜鼎",
+              "switchText": false,
+              "ctx": {
+                "created": 6,
+                "lost": 6
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": [],
+              "pageErrors": []
+            }
+          }
+        ],
+        "after": {
+          "ctx": {
+            "created": 6,
+            "lost": 6
+          },
+          "canvases": 0,
+          "heap": 88239392,
+          "nodes": 510
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 5,
+    "assertions": 130,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "artifacts": [],
+  "finishedAt": "2026-12-20T02:28:28.013Z",
+  "passed": true
+}

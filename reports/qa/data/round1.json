@@ -1,0 +1,1095 @@
+{
+  "name": "round1",
+  "startedAt": "2026-12-20T01:42:10.281Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:8970",
+    "commit": "951c6143a58218ab84dc6c5cf671d85562136b06",
+    "branch": "qa/beta11-951c614",
+    "node": "v22.23.4",
+    "chrome": "/opt/google/chrome/chrome",
+    "android": "adb/emulator not found",
+    "serverVersionJson": {
+      "version": "8bd802cc05f7",
+      "sw": "v2.1.5-beta.4-8bd802cc"
+    },
+    "packageVersion": "2.1.5-beta.4",
+    "manifestVersion": "2.1.5-beta.4",
+    "manifestVersionCode": "2018",
+    "updatesVersionJson": {
+      "schemaVersion": 1,
+      "contentVersion": 2026121503,
+      "apkVersion": 2014,
+      "apkVersionName": "2.1.4",
+      "publishedAt": "2026-12-16T18:32:29.779+08:00",
+      "notes": "引子配图 B 层次版 6 张（历史七上9/14课、地理七上5/13课、生物七上1节/九下26节）；同包含 2026121502 题库修正 7 册分片，累计配图 9 张",
+      "packages": {
+        "content": {
+          "url": "content/content-pack-2026121503.zip",
+          "sha256": "ab5300f16ae2ee2bc3928b5b29a600444c418ae784093be3530fe9a46f2dd6e0",
+          "size": 1103522
+        },
+        "apk": {
+          "url": "apk/spacetime-2.1.4-2014.apk",
+          "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+          "size": 14139420
+        }
+      }
+    },
+    "buildTime": "2026-12-20T01:33:33.363Z"
+  },
+  "checks": [
+    {
+      "id": "R1-A1",
+      "name": "全新安装冷启动进入首页（375×812 DPR2）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页在 25s 内完成渲染",
+          "detail": {
+            "elapsedMs": 360
+          }
+        },
+        {
+          "ok": true,
+          "msg": "首页主 CTA 文案可见"
+        },
+        {
+          "ok": true,
+          "msg": "今日任务四格可见"
+        },
+        {
+          "ok": true,
+          "msg": "每日一题入口可见"
+        },
+        {
+          "ok": true,
+          "msg": "学习伙伴入口可见"
+        },
+        {
+          "ok": true,
+          "msg": "知识图鉴入口可见"
+        },
+        {
+          "ok": true,
+          "msg": "首页主体文本渲染"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "elapsedMs": 360,
+        "bodyHead": "时\n时空探险家\nLv.1 时空学徒\n0\n金币\nEXP: 0/100\n开始第一关 · 七上 第1课\n今日任务\n1/4\n🔁\n复习\n✓\n0/20 · 无到期\n⚔️\n闯关\n○\n0/60 · 还差60关\n🍪\n喂饼干\n○\n0/1 · 还差 1 次\n🎒\n出游\n○\n0/3 · 先答题\n🌱 学习伙伴 · 装扮衣橱\n喂饼干、伙伴出游与装扮衣橱，3D 外观随具体商品切换\n›\n🎴\n知识图鉴\n已收录 0/299 张 · 通关第 3 关得卡，点开复习考点"
+      }
+    },
+    {
+      "id": "R1-A2",
+      "name": "首页 → 每日一题完整作答 10 题并结算",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入答题页并显示题目",
+          "detail": {
+            "url": "http://127.0.0.1:8970/#/packageQuiz/game/game?mode=daily"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "完成 10 道题作答",
+          "detail": {
+            "answered": 10
+          }
+        },
+        {
+          "ok": true,
+          "msg": "进入结算结果页",
+          "detail": {
+            "url": "http://127.0.0.1:8970/#/packageQuiz/result/result?mode=daily&correct=2&total=10&answered=10&score=24&dset=2026-12-20"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "结果页展示得分"
+        },
+        {
+          "ok": true,
+          "msg": "累计答题数 +10 并落盘",
+          "detail": {
+            "before": 0,
+            "after": 10
+          }
+        },
+        {
+          "ok": true,
+          "msg": "答题奖励已发放（经验增加，金币不减少）",
+          "detail": {
+            "beforeCoins": 0,
+            "afterCoins": 104,
+            "beforeExp": 0,
+            "afterExp": 85
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "answered": 10,
+        "url": "http://127.0.0.1:8970/#/packageQuiz/result/result?mode=daily&correct=2&total=10&answered=10&score=24&dset=2026-12-20",
+        "before": {
+          "coins": 0,
+          "exp": 0,
+          "totalAnswered": 0
+        },
+        "after": {
+          "coins": 104,
+          "exp": 85,
+          "totalAnswered": 10,
+          "totalCorrect": 2
+        }
+      }
+    },
+    {
+      "id": "R1-A3",
+      "name": "伙伴页实时 3D 加载（首页入口进入）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "伙伴页 3D 舞台就绪",
+          "detail": {
+            "url": "http://127.0.0.1:8970/#/packageQuiz/companion/companion"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页主舞台存在 1 个 canvas",
+          "detail": {
+            "heroCanvases": 1,
+            "canvases": 2
+          }
+        },
+        {
+          "ok": true,
+          "msg": "__xingya3d 存在活跃场景",
+          "detail": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "meshes": 29,
+            "hairColor": "",
+            "hairHidden": false,
+            "hairVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "场景网格数 > 0",
+          "detail": {
+            "meshes": 29
+          }
+        },
+        {
+          "ok": true,
+          "msg": "装扮货架槽位行渲染",
+          "detail": {
+            "rows": 14,
+            "names": [
+              "发色",
+              "头饰",
+              "发夹",
+              "耳饰",
+              "眼镜",
+              "面具",
+              "虹膜",
+              "上衣",
+              "下衣",
+              "鞋",
+              "背饰",
+              "手持",
+              "徽章",
+              "背景"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "就绪后不再显示加载占位"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "snap": {
+          "look": {
+            "mood": "happy"
+          },
+          "children": {},
+          "dbg": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "meshes": 29,
+            "hairColor": "",
+            "hairHidden": false,
+            "hairVisible": true
+          },
+          "canvases": 2,
+          "heroCanvases": 1
+        },
+        "rows": [
+          {
+            "name": "发色",
+            "n": 8
+          },
+          {
+            "name": "头饰",
+            "n": 34
+          },
+          {
+            "name": "发夹",
+            "n": 46
+          },
+          {
+            "name": "耳饰",
+            "n": 8
+          },
+          {
+            "name": "眼镜",
+            "n": 15
+          },
+          {
+            "name": "面具",
+            "n": 9
+          },
+          {
+            "name": "虹膜",
+            "n": 2
+          },
+          {
+            "name": "上衣",
+            "n": 13
+          },
+          {
+            "name": "下衣",
+            "n": 8
+          },
+          {
+            "name": "鞋",
+            "n": 8
+          },
+          {
+            "name": "背饰",
+            "n": 23
+          },
+          {
+            "name": "手持",
+            "n": 20
+          },
+          {
+            "name": "徽章",
+            "n": 6
+          },
+          {
+            "name": "背景",
+            "n": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "R1-A4",
+      "name": "未拥有身体服饰试穿（不写入存档）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "货架存在「云纹研学衣」"
+        },
+        {
+          "ok": true,
+          "msg": "出现试穿结算条"
+        },
+        {
+          "ok": true,
+          "msg": "试穿条显示 1 件 / 190 金币",
+          "detail": {
+            "barText": "试穿 1 件 · 合计 190 金币\n云纹研学衣 答题页不显示\n全部购买\n清空试穿"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "场景 top 切到试穿件 b7-coat-cloud"
+        },
+        {
+          "ok": true,
+          "msg": "试穿不写入 owned"
+        },
+        {
+          "ok": true,
+          "msg": "试穿不写入已穿戴 layers",
+          "detail": {
+            "top": ""
+          }
+        },
+        {
+          "ok": true,
+          "msg": "清空试穿后结算条消失"
+        },
+        {
+          "ok": true,
+          "msg": "清空试穿后外观回到原状态",
+          "detail": {
+            "before": "",
+            "after": ""
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "barText": "试穿 1 件 · 合计 190 金币\n云纹研学衣 答题页不显示\n全部购买\n清空试穿",
+        "beforeOwned": 0,
+        "afterOwned": 0
+      }
+    },
+    {
+      "id": "R1-A5",
+      "name": "个人页金币商店：新件行、购买身体服饰并落盘",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "商店包含「伙伴单品」分组"
+        },
+        {
+          "ok": true,
+          "msg": "商店存在「云纹研学衣」行"
+        },
+        {
+          "ok": true,
+          "msg": "身体服饰行显示 190 金币 + 购买",
+          "detail": {
+            "rowText": "云纹研学衣\n自由搭配单品 · 答题页不显示\n190\n金币\n购买"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "头面部新件行显示「成就待定」",
+          "detail": {
+            "headText": "纸鹤侧戴小帽\n成就绑定待定（暂按锁定处理）\n180\n金币\n成就待定"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "购买扣款 190 金币",
+          "detail": {
+            "before": 1000,
+            "after": 810
+          }
+        },
+        {
+          "ok": true,
+          "msg": "购买后入库 owned"
+        },
+        {
+          "ok": true,
+          "msg": "购买后立即穿戴 top",
+          "detail": {
+            "top": "b7-coat-cloud"
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "beforeCoins": 1000,
+        "afterCoins": 810,
+        "rowText": "云纹研学衣\n自由搭配单品 · 答题页不显示\n190\n金币\n购买",
+        "headText": "纸鹤侧戴小帽\n成就绑定待定（暂按锁定处理）\n180\n金币\n成就待定"
+      }
+    },
+    {
+      "id": "R1-A6",
+      "name": "收藏列表与详情：常开实时 3D、关闭释放",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首个学科默认展开 9 格",
+          "detail": {
+            "cells": 9
+          }
+        },
+        {
+          "ok": true,
+          "msg": "列表页无 canvas"
+        },
+        {
+          "ok": true,
+          "msg": "已拥有藏品显示真实名称"
+        },
+        {
+          "ok": true,
+          "msg": "详情不存在「实时 3D」开关/文案"
+        },
+        {
+          "ok": true,
+          "msg": "详情页 canvas 不超过 1 个",
+          "detail": {
+            "imgVisible": false,
+            "canvases": 1,
+            "switchText": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "已拥有藏品打开即自动出实时 3D（无需点击开关）"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 就绪后静态 768 占位图隐藏",
+          "detail": {
+            "imgVisible": false,
+            "canvases": 1,
+            "ctx": {
+              "created": 1,
+              "lost": 0
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后 canvas/slot 归零",
+          "detail": {
+            "canvases": 0,
+            "slots": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后 WebGL 上下文已释放（created == lost）",
+          "detail": {
+            "created": 1,
+            "lost": 1
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "cells": 9,
+        "placeholder": {
+          "imgVisible": false,
+          "canvases": 1,
+          "switchText": false
+        },
+        "liveState": {
+          "imgVisible": false,
+          "canvases": 1,
+          "ctx": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "closed": {
+          "canvases": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "R1-A7",
+      "name": "关闭页面重启后持久化（同一浏览器上下文新开页面）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "重启后金币保持 810",
+          "detail": {
+            "coins": 810
+          }
+        },
+        {
+          "ok": true,
+          "msg": "重启后已购服饰仍在 owned"
+        },
+        {
+          "ok": true,
+          "msg": "重启后已穿戴 top 保持",
+          "detail": {
+            "top": "b7-coat-cloud"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "重启后累计答题数保持",
+          "detail": {
+            "totalAnswered": 10
+          }
+        },
+        {
+          "ok": true,
+          "msg": "重启后收藏拥有保持",
+          "detail": {
+            "owned": [
+              "his-001",
+              "his-005"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "重启后残片保持 12",
+          "detail": {
+            "fragments": 12
+          }
+        },
+        {
+          "ok": true,
+          "msg": "首页金币显示 810",
+          "detail": {
+            "head": "时\n时空探险家\nLv.1 时空学徒\n810\n金币\nEXP: 85/100\n开始第一关 · 七上 第1课\n今日任务\n1/4\n🔁\n复习\n✓\n0/20 · 无到期\n⚔️\n闯关\n○\n0/60 · 还差60关\n🍪\n喂饼干\n○\n0/1 · 还差 1"
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "coins": 810,
+        "ownedCount": 1,
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "b7-coat-cloud",
+          "bottom": "",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        },
+        "totalAnswered": 10,
+        "collectionOwned": [
+          "his-001",
+          "his-005"
+        ],
+        "fragments": 12
+      }
+    },
+    {
+      "id": "R1-C1",
+      "name": "版本与发布一致性核对（被测 commit 951c614 / 生产 H5）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "页面「关于」显示构建版本 2.1.5-beta.4（真实读取）",
+          "detail": {
+            "uiVersion": "2.1.5-beta.4"
+          }
+        },
+        {
+          "ok": false,
+          "msg": "被测 commit 源码版本应为任务口径 2.1.5-beta.11 / 2024（实际为 2.1.5-beta.4 / 2018）",
+          "detail": {
+            "packageVersion": "2.1.5-beta.4",
+            "manifestVersion": "2.1.5-beta.4",
+            "manifestVersionCode": "2018"
+          }
+        },
+        {
+          "ok": false,
+          "msg": "updates/version.json apkVersion 应为 2.1.5-beta.11 / 2024（实际为 2.1.4 / 2014）",
+          "detail": {
+            "apkVersion": 2014,
+            "apkVersionName": "2.1.4"
+          }
+        }
+      ],
+      "failures": [
+        "被测 commit 源码版本应为任务口径 2.1.5-beta.11 / 2024（实际为 2.1.5-beta.4 / 2018） :: {\"packageVersion\":\"2.1.5-beta.4\",\"manifestVersion\":\"2.1.5-beta.4\",\"manifestVersionCode\":\"2018\"}",
+        "updates/version.json apkVersion 应为 2.1.5-beta.11 / 2024（实际为 2.1.4 / 2014） :: {\"apkVersion\":2014,\"apkVersionName\":\"2.1.4\"}"
+      ],
+      "passed": false,
+      "detail": {
+        "uiVersion": "2.1.5-beta.4",
+        "aboutText": "ℹ️ 关于 | 版本 | v2.1.5-beta.4 | 题库 | 待同步 | 内容包 | 包内资源 | 内容 | 知识卡 299 张 · 25 册 | 答题音乐 | 李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0 | 平时音乐 | Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名",
+        "packageVersion": "2.1.5-beta.4",
+        "manifestVersion": "2.1.5-beta.4",
+        "manifestVersionCode": "2018",
+        "updatesVersionName": "2.1.4",
+        "updatesVersionCode": 2014,
+        "sw": "v2.1.5-beta.4-8bd802cc"
+      }
+    },
+    {
+      "id": "R1-B1",
+      "name": "beta.10 旧存档首次打开 beta.11：旧数据完整保留",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧档启动后首页渲染"
+        },
+        {
+          "ok": true,
+          "msg": "金币保留 1234",
+          "detail": {
+            "coins": 1234
+          }
+        },
+        {
+          "ok": true,
+          "msg": "等级/经验保留",
+          "detail": {
+            "level": 5,
+            "exp": 430
+          }
+        },
+        {
+          "ok": true,
+          "msg": "答题累计保留",
+          "detail": {
+            "totalAnswered": 88,
+            "totalCorrect": 70
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧 owned 全部保留（不丢数据）",
+          "detail": {
+            "missing": [],
+            "expected": 37,
+            "actual": 37
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧外观 layers 全部保留",
+          "detail": {
+            "layerDiff": []
+          }
+        },
+        {
+          "ok": true,
+          "msg": "收藏 owned 与通用残片保留",
+          "detail": {
+            "owned": [
+              "bio-008",
+              "che-012",
+              "geo-001",
+              "his-001",
+              "his-005",
+              "mor-004"
+            ],
+            "fragments": 23
+          }
+        },
+        {
+          "ok": true,
+          "msg": "成就列表保留",
+          "detail": {
+            "achievements": [
+              "first_blood",
+              "answer_30",
+              "correct_30",
+              "combo_5",
+              "review_50"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "关卡进度保留",
+          "detail": {
+            "keys": [
+              "1-1"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "beta.11 新增 106 件未自动拥有"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "coins": 1234,
+        "level": 5,
+        "exp": 430,
+        "totalAnswered": 88,
+        "ownedCount": 37,
+        "layers": {
+          "hair": "hair-wave",
+          "hairColor": "hc-ink",
+          "headwear": "b6-hat-antenna",
+          "hairClip": "cw2-clip-molecule",
+          "ear": "cw2-ear-leaf",
+          "face": "",
+          "mouth": "mouth-smile",
+          "beard": "",
+          "glasses": "b6-glass-bolt",
+          "mask": "",
+          "iris": "b6-iris-galaxy",
+          "top": "top-robe",
+          "bottom": "b7-bottom-star-shorts",
+          "shoes": "b7-shoe-orbit-runner",
+          "gloves": "",
+          "back": "back-cape",
+          "tool": "b6-tool-pencil",
+          "badge": "",
+          "bg": ""
+        },
+        "collectionOwned": [
+          "bio-008",
+          "che-012",
+          "geo-001",
+          "his-001",
+          "his-005",
+          "mor-004"
+        ],
+        "fragments": 23,
+        "achievements": [
+          "first_blood",
+          "answer_30",
+          "correct_30",
+          "combo_5",
+          "review_50"
+        ],
+        "levelProgressKeys": [
+          "1-1"
+        ]
+      }
+    },
+    {
+      "id": "R1-B2",
+      "name": "旧存档外观在 beta.11 正常渲染 3D",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "伙伴页 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "场景 look 与旧档外观一致",
+          "detail": {
+            "look": {
+              "mood": "happy",
+              "headwear": "b6-hat-antenna",
+              "top": "top-robe",
+              "back": "back-cape",
+              "hairClip": "cw2-clip-molecule",
+              "ear": "cw2-ear-leaf",
+              "glasses": "b6-glass-bolt",
+              "iris": "b6-iris-galaxy",
+              "tool": "b6-tool-pencil",
+              "bottom": "b7-bottom-star-shorts",
+              "shoes": "b7-shoe-orbit-runner",
+              "hairColor": "hc-ink"
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧上衣 top-robe 3D 子对象已渲染",
+          "detail": {
+            "itemId": "top-robe",
+            "meshes": 11,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧发夹 cw2-clip-molecule 已渲染",
+          "detail": {
+            "itemId": "cw2-clip-molecule",
+            "meshes": 9,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧眼镜 b6-glass-bolt 已渲染",
+          "detail": {
+            "itemId": "b6-glass-bolt",
+            "meshes": 8,
+            "visible": true
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧发色 hc-ink 生效",
+          "detail": {
+            "hairColor": "hc-ink"
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "snap": {
+          "look": {
+            "mood": "happy",
+            "headwear": "b6-hat-antenna",
+            "top": "top-robe",
+            "back": "back-cape",
+            "hairClip": "cw2-clip-molecule",
+            "ear": "cw2-ear-leaf",
+            "glasses": "b6-glass-bolt",
+            "iris": "b6-iris-galaxy",
+            "tool": "b6-tool-pencil",
+            "bottom": "b7-bottom-star-shorts",
+            "shoes": "b7-shoe-orbit-runner",
+            "hairColor": "hc-ink"
+          },
+          "children": {
+            "headwear": {
+              "itemId": "b6-hat-antenna",
+              "meshes": 6,
+              "visible": true
+            },
+            "hairClip": {
+              "itemId": "cw2-clip-molecule",
+              "meshes": 9,
+              "visible": true
+            },
+            "glasses": {
+              "itemId": "b6-glass-bolt",
+              "meshes": 8,
+              "visible": true
+            },
+            "ear": {
+              "itemId": "cw2-ear-leaf",
+              "meshes": 10,
+              "visible": true
+            },
+            "iris": {
+              "itemId": "b6-iris-galaxy",
+              "meshes": 14,
+              "visible": true
+            },
+            "top": {
+              "itemId": "top-robe",
+              "meshes": 11,
+              "visible": true
+            },
+            "bottom": {
+              "itemId": "b7-bottom-star-shorts",
+              "meshes": 14,
+              "visible": true
+            },
+            "shoes": {
+              "itemId": "b7-shoe-orbit-runner",
+              "meshes": 34,
+              "visible": true
+            },
+            "back": {
+              "itemId": "back-cape",
+              "meshes": 7,
+              "visible": true
+            },
+            "tool": {
+              "itemId": "b6-tool-pencil",
+              "meshes": 9,
+              "visible": true
+            }
+          },
+          "dbg": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "meshes": 47,
+            "hairColor": "hc-ink",
+            "hairHidden": false,
+            "hairVisible": true
+          },
+          "canvases": 2,
+          "heroCanvases": 1
+        }
+      }
+    },
+    {
+      "id": "R1-B3",
+      "name": "旧存档下新件状态与 mor-007 隐藏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "B3 新头饰显示「成就待定」",
+          "detail": {
+            "b3": "成就待定"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "头面部新帽显示「成就待定」",
+          "detail": {
+            "head": "成就待定"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "身体新上衣显示 190 金币",
+          "detail": {
+            "body": "190 金币"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "mor-007 不在伙伴页货架",
+          "detail": {
+            "mor": 0
+          }
+        },
+        {
+          "ok": true,
+          "msg": "新增 106 件均未自动拥有",
+          "detail": {
+            "newOwned": []
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "b3": "成就待定",
+        "head": "成就待定",
+        "body": "190 金币",
+        "mor": 0
+      }
+    },
+    {
+      "id": "R1-B4",
+      "name": "旧存档重启后仍持久（IndexedDB 二次启动）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "二次启动金币/等级仍在",
+          "detail": {
+            "coins": 1234,
+            "level": 5
+          }
+        },
+        {
+          "ok": true,
+          "msg": "二次启动旧 owned 仍在",
+          "detail": {
+            "count": 37
+          }
+        },
+        {
+          "ok": true,
+          "msg": "二次启动旧外观仍在",
+          "detail": {
+            "layers": {
+              "hair": "hair-wave",
+              "hairColor": "hc-ink",
+              "headwear": "b6-hat-antenna",
+              "hairClip": "cw2-clip-molecule",
+              "ear": "cw2-ear-leaf",
+              "face": "",
+              "mouth": "mouth-smile",
+              "beard": "",
+              "glasses": "b6-glass-bolt",
+              "mask": "",
+              "iris": "b6-iris-galaxy",
+              "top": "top-robe",
+              "bottom": "b7-bottom-star-shorts",
+              "shoes": "b7-shoe-orbit-runner",
+              "gloves": "",
+              "back": "back-cape",
+              "tool": "b6-tool-pencil",
+              "badge": "",
+              "bg": ""
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "二次启动收藏/残片仍在"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动成就仍在"
+        },
+        {
+          "ok": true,
+          "msg": "旧存档收藏在列表显示为已拥有",
+          "detail": {
+            "ownedNames": [
+              "燧石火种",
+              "竹简"
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "msg": "旧存档藏品详情自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "旧档详情关闭后上下文释放",
+          "detail": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true
+    },
+    {
+      "id": "R1-C2",
+      "name": "Android 设备/模拟器可用性（决定 APK 安装/覆盖升级是否可验证）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "本环境无 adb/emulator，APK 安装/覆盖升级不在本轮实测范围",
+          "detail": {
+            "androidTooling": "adb/emulator not found"
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "androidTooling": "adb/emulator not found",
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "verified": "H5 等价功能验证；APK 安装/覆盖升级未验证"
+      }
+    }
+  ],
+  "counts": {
+    "tests": 13,
+    "assertions": 83,
+    "failedTests": 1,
+    "failedAssertions": 2,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [
+    "设备限制：无 Android 设备/模拟器，APK 安装与 beta.10→beta.11 覆盖升级未验证；本轮所有功能结论基于 commit 951c614 构建的生产 H5。"
+  ],
+  "artifacts": [],
+  "finishedAt": "2026-12-20T01:43:21.293Z",
+  "passed": false
+}

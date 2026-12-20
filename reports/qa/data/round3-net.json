@@ -1,0 +1,178 @@
+{
+  "name": "round3-net",
+  "startedAt": "2026-12-20T02:29:46.406Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "R3-NET1",
+      "name": "弱网（延迟 400ms / 下行 400KB/s）冷启首页与收藏详情实时 3D 占位",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "弱网下首页可正常渲染",
+          "detail": {
+            "loadMs": 1665
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网首页 load 时间在 30s 内",
+          "detail": {
+            "loadMs": 1665
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网首页关键内容可见",
+          "detail": {
+            "homeText": "时\n时空探险家\nLv.1 时空学徒\n0\n金币\nEXP: 0/100\n开始第一关 · 七上 第1课\n今日任务\n1/4\n🔁\n复习\n✓\n0/20 · 无到期\n⚔️\n闯关\n○\n0/60 · 还差60关\n🍪\n喂饼干\n○\n0/1 · 还差 1 次\n🎒\n出游\n○\n0/3 · 先答题\n🌱"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网下详情已打开并显示名称",
+          "detail": {
+            "name": "兵马俑残片"
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网加载中无「实时 3D」开关"
+        },
+        {
+          "ok": true,
+          "msg": "弱网加载期间显示静态 768 占位图",
+          "detail": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768,
+            "liveReady": false,
+            "canvas": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网加载期间 canvas ≤1",
+          "detail": {
+            "canvas": 1
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网下 GLB 最终加载成功（实时 3D 单 canvas）",
+          "detail": {
+            "elapsedMs": 6342,
+            "after": {
+              "staticVisible": false,
+              "imgNaturalWidth": 768,
+              "liveReady": true,
+              "canvasCount": 1,
+              "name": "兵马俑残片",
+              "switchText": false,
+              "ctx": {
+                "created": 1,
+                "lost": 0
+              }
+            }
+          }
+        },
+        {
+          "ok": true,
+          "msg": "就绪后静态占位图隐藏",
+          "detail": {
+            "staticVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "msg": "弱网详情关闭后 canvas=0 且上下文平衡",
+          "detail": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "throttle": {
+          "offline": false,
+          "latency": 400,
+          "downloadThroughput": 409600,
+          "uploadThroughput": 204800,
+          "connectionType": "cellular4g"
+        },
+        "loadMs": 1665,
+        "homeText": "时\n时空探险家\nLv.1 时空学徒\n0\n金币\nEXP: 0/100\n开始第一关 · 七上 第1课\n今日任务\n1/4\n🔁\n复习\n✓\n0/20 · 无到期\n⚔️\n闯关\n○\n0/60 · 还差60关\n🍪\n喂饼干\n○\n0/1 · 还差 1 次\n🎒\n出游\n○\n0/3 · 先答题\n🌱",
+        "weakDetail": {
+          "target": "兵马俑残片",
+          "elapsedMs": 6342,
+          "ready": true,
+          "during": {
+            "staticVisible": true,
+            "imgNaturalWidth": 0,
+            "liveReady": false,
+            "canvasCount": 0,
+            "name": "兵马俑残片",
+            "switchText": false,
+            "ctx": {
+              "created": 0,
+              "lost": 0
+            }
+          },
+          "during2": {
+            "staticVisible": true,
+            "imgNaturalWidth": 768,
+            "liveReady": false,
+            "canvasCount": 1,
+            "name": "兵马俑残片",
+            "switchText": false,
+            "ctx": {
+              "created": 1,
+              "lost": 0
+            }
+          },
+          "after": {
+            "staticVisible": false,
+            "imgNaturalWidth": 768,
+            "liveReady": true,
+            "canvasCount": 1,
+            "name": "兵马俑残片",
+            "switchText": false,
+            "ctx": {
+              "created": 1,
+              "lost": 0
+            }
+          }
+        },
+        "closed": {
+          "canvases": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 1,
+    "assertions": 10,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "artifacts": [],
+  "finishedAt": "2026-12-20T02:30:05.024Z",
+  "passed": true
+}
