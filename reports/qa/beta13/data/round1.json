@@ -1,0 +1,1528 @@
+{
+  "name": "round1",
+  "startedAt": "2026-12-20T05:31:16.598Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:8973",
+    "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-beta13/xingya-h5-beta13-7e9092f.tar.gz",
+    "commit": "7e9092fa0acf2f1d4b817dd3d2a6cbc448ad5c9a",
+    "branch": "qa/beta13-7e9092f",
+    "node": "v22.23.4",
+    "adb": "adb not found",
+    "serverVersionJson": {
+      "version": "9908293dcabc",
+      "sw": "v2.1.5-beta.13-9908293d",
+      "generatedAt": "2026-12-20T05:04:26.647Z",
+      "entry": {
+        "js": "assets/index-DF_fDRne.js",
+        "css": [
+          "assets/uni.6dd08a43.css",
+          "assets/index-Cq2Xd8cO.css"
+        ]
+      },
+      "assets": [
+        "assets/AchievementUnlock-DkZcDzYo.css",
+        "assets/AchievementUnlock.Bkhiu88X.js",
+        "assets/EmptyState-BlXUjKuM.css",
+        "assets/EmptyState.D6RKq8FP.js",
+        "assets/GLTFLoader.C7Csc1dW.js",
+        "assets/NavBar-BqQv8w8c.css",
+        "assets/NavBar.DWcduDV4.js",
+        "assets/PartnerWardrobe-D9ZzGHBN.css",
+        "assets/PartnerWardrobe.DXfsLaUU.js",
+        "assets/SettleConfetti-C33vXXbc.css",
+        "assets/SettleConfetti.B-tzNOF2.js",
+        "assets/StoryNarration-Chy72QGA.css",
+        "assets/StoryNarration.B3TdlK0l.js",
+        "assets/UserAvatar-D6USI62k.css",
+        "assets/UserAvatar.BPYGTTEe.js",
+        "assets/XingyaThumb-BOU87CVd.css",
+        "assets/XingyaThumb.DezMEYnl.js",
+        "assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "assets/achievements-BwUa1wpu.css",
+        "assets/achievements.BA4N5c6X.js",
+        "assets/achievements.BHwdqCuB.js",
+        "assets/adventure-map-CNCjOXII.css",
+        "assets/adventure-map.BaYxC1up.js",
+        "assets/cardUnlock.2okXTGi-.js",
+        "assets/chain-CoZ4M5aY.css",
+        "assets/chain.Drprztlv.js",
+        "assets/chainProgress.BMGMEobq.js",
+        "assets/challengeConfig.CxuOZiJd.js",
+        "assets/collection-bBWRj4mt.css",
+        "assets/collection-live-viewer.DCZmEFRk.js",
+        "assets/collection.CI9YX1FK.js",
+        "assets/companion-DEch0b1p.css",
+        "assets/companion.CU-aO4Kg.js",
+        "assets/companionLines.BUut700w.js",
+        "assets/dailyPlan.6RhVPHB7.js",
+        "assets/event-detail-qRGnbfae.css",
+        "assets/event-detail.DkyjGMZa.js",
+        "assets/examPaper.DLECPdm7.js",
+        "assets/game-aJm_aZja.css",
+        "assets/game.B4tMw_ze.js",
+        "assets/geo-explore-CAlgvhKA.css",
+        "assets/geo-explore.GJDN5F5f.js",
+        "assets/index-Cq2Xd8cO.css",
+        "assets/index-DF_fDRne.js",
+        "assets/index-DKL0D4XT.css",
+        "assets/index.BlXtBs19.js",
+        "assets/index.CJAiHm2h.js",
+        "assets/index.CUz2XdOD.js",
+        "assets/index.C_1V5c9Q.js",
+        "assets/index.DW-aft_f.js",
+        "assets/knowledge-atlas-CbkCIJAz.css",
+        "assets/knowledge-atlas.DnlnryF_.js",
+        "assets/knowledge-links-Dgehyfu8.css",
+        "assets/knowledge-links.uPAohdxE.js",
+        "assets/knowledge-search-B5L6ottg.css",
+        "assets/knowledge-search.vjSRqeFz.js",
+        "assets/knowledgeSearch.BrSrQrbs.js",
+        "assets/learning-report-CD5Apecx.css",
+        "assets/learning-report.CJGOy5JO.js",
+        "assets/look-adapter.BL8-lcQK.js",
+        "assets/nativeShell.2tp3E-ZP.js",
+        "assets/parent-report-BvYHR_hW.css",
+        "assets/parent-report.uTWA706C.js",
+        "assets/prereq.DYuWm6oc.js",
+        "assets/profile-Dk5H8P_-.css",
+        "assets/profile.4eEW-yip.js",
+        "assets/questionLoader.balzL1wo.js",
+        "assets/quizPrefetch.CUUeBPah.js",
+        "assets/reportShare.9wc_03Z4.js",
+        "assets/result-Btlb4pu8.css",
+        "assets/result.BUCISwHb.js",
+        "assets/reviewVariant.CoJ65FsN.js",
+        "assets/scene.V5GRZmlx.js",
+        "assets/smartAnalysis.-db4D99a.js",
+        "assets/sprint-D_lxlX3X.css",
+        "assets/sprint.CmdZGkw3.js",
+        "assets/sprintVolume.Bp3FGdbq.js",
+        "assets/terrain-profile-puzzles-CTyHFOsl.css",
+        "assets/terrain-profile-puzzles.Ds5akr84.js",
+        "assets/timeline-Lm16bucZ.css",
+        "assets/timeline.BsJ78mpc.js",
+        "assets/timelineBookData.C6GEakVP.js",
+        "assets/timelineMeta.BoG0_WRF.js",
+        "assets/uni-app.es.CbiNP3Kj.js",
+        "assets/uni.6dd08a43.css",
+        "assets/update-BCMf-wBS.css",
+        "assets/update.BsMj3Vyr.js",
+        "assets/useNavBar.BQnsHvyd.js",
+        "assets/volume-select-DTlPZdwT.css",
+        "assets/volume-select.NW3wOG8u.js",
+        "assets/volumeTitle.Tlv_ekIH.js",
+        "assets/weak-points-DYiQid8z.css",
+        "assets/weak-points.BjtWv-8G.js",
+        "assets/weakPoints.CyGo7bvu.js",
+        "assets/web.BDlK6p9g.js",
+        "assets/web.CNb7NsY7.js",
+        "assets/web.gnKMnC0y.js",
+        "assets/weekly-BNKy_ayR.css",
+        "assets/weekly.Bw3sS58N.js",
+        "assets/wrong-book-DN0u0LKJ.css",
+        "assets/wrong-book.6hr-S4di.js"
+      ],
+      "books": {
+        "history-grade7-complete": {
+          "f": "history-grade7-complete.e128038da1.json",
+          "h": "e128038da1",
+          "b": 469323,
+          "gz": 126870,
+          "br": 91133,
+          "i": "history-grade7-complete.b9c4161f57.index.json",
+          "ib": 283
+        },
+        "history-grade7-lower": {
+          "f": "history-grade7-lower.d79d1870db.json",
+          "h": "d79d1870db",
+          "b": 489356,
+          "gz": 124846,
+          "br": 95494,
+          "i": "history-grade7-lower.e981b7f6f4.index.json",
+          "ib": 292
+        },
+        "history-grade8-upper": {
+          "f": "history-grade8-upper.270595f66d.json",
+          "h": "270595f66d",
+          "b": 655877,
+          "gz": 147580,
+          "br": 111354,
+          "i": "history-grade8-upper.45968fcff2.index.json",
+          "ib": 292
+        },
+        "history-grade8-lower": {
+          "f": "history-grade8-lower.513958a6d3.json",
+          "h": "513958a6d3",
+          "b": 701210,
+          "gz": 156499,
+          "br": 118974,
+          "i": "history-grade8-lower.1d113121b9.index.json",
+          "ib": 292
+        },
+        "world-history-grade9-upper": {
+          "f": "world-history-grade9-upper.b6460fc5d9.json",
+          "h": "b6460fc5d9",
+          "b": 476612,
+          "gz": 128699,
+          "br": 100348,
+          "i": "world-history-grade9-upper.c471e14cde.index.json",
+          "ib": 308
+        },
+        "world-history-grade9-lower": {
+          "f": "world-history-grade9-lower.4273009005.json",
+          "h": "4273009005",
+          "b": 501381,
+          "gz": 124612,
+          "br": 95619,
+          "i": "world-history-grade9-lower.8d3bcf471d.index.json",
+          "ib": 342
+        },
+        "morality-grade7-upper": {
+          "f": "morality-grade7-upper.54b1c5bf83.json",
+          "h": "54b1c5bf83",
+          "b": 260169,
+          "gz": 72415,
+          "br": 58717,
+          "i": "morality-grade7-upper.e6ceaee7cc.index.json",
+          "ib": 185
+        },
+        "morality-grade7-lower": {
+          "f": "morality-grade7-lower.857f48161a.json",
+          "h": "857f48161a",
+          "b": 245925,
+          "gz": 69705,
+          "br": 56692,
+          "i": "morality-grade7-lower.2470e3734d.index.json",
+          "ib": 166
+        },
+        "morality-grade8-upper": {
+          "f": "morality-grade8-upper.115a8565c4.json",
+          "h": "115a8565c4",
+          "b": 316638,
+          "gz": 92389,
+          "br": 72915,
+          "i": "morality-grade8-upper.a55b9f8ad2.index.json",
+          "ib": 180
+        },
+        "morality-grade8-lower": {
+          "f": "morality-grade8-lower.23f4e0e089.json",
+          "h": "23f4e0e089",
+          "b": 391470,
+          "gz": 90968,
+          "br": 68319,
+          "i": "morality-grade8-lower.e33076f3c6.index.json",
+          "ib": 208
+        },
+        "morality-grade9-upper": {
+          "f": "morality-grade9-upper.ff1d2df727.json",
+          "h": "ff1d2df727",
+          "b": 198142,
+          "gz": 53191,
+          "br": 42988,
+          "i": "morality-grade9-upper.77d55c12be.index.json",
+          "ib": 124
+        },
+        "morality-grade9-lower": {
+          "f": "morality-grade9-lower.e3a37c802c.json",
+          "h": "e3a37c802c",
+          "b": 156679,
+          "gz": 42782,
+          "br": 35198,
+          "i": "morality-grade9-lower.2e53853e5d.index.json",
+          "ib": 110
+        },
+        "geography-grade7-upper": {
+          "f": "geography-grade7-upper.2a81054ee1.json",
+          "h": "2a81054ee1",
+          "b": 359664,
+          "gz": 92710,
+          "br": 74896,
+          "i": "geography-grade7-upper.c9be31aab5.index.json",
+          "ib": 241
+        },
+        "geography-grade7-lower": {
+          "f": "geography-grade7-lower.d8973aae62.json",
+          "h": "d8973aae62",
+          "b": 241453,
+          "gz": 59189,
+          "br": 46645,
+          "i": "geography-grade7-lower.b42f2a1857.index.json",
+          "ib": 194
+        },
+        "geography-grade8-upper": {
+          "f": "geography-grade8-upper.2f8e7d11c8.json",
+          "h": "2f8e7d11c8",
+          "b": 266429,
+          "gz": 67137,
+          "br": 53588,
+          "i": "geography-grade8-upper.6a6953bced.index.json",
+          "ib": 222
+        },
+        "geography-grade8-lower": {
+          "f": "geography-grade8-lower.86609195d8.json",
+          "h": "86609195d8",
+          "b": 255745,
+          "gz": 62688,
+          "br": 49820,
+          "i": "geography-grade8-lower.609508596c.index.json",
+          "ib": 208
+        },
+        "biology-grade7-upper": {
+          "f": "biology-grade7-upper.a19d46d4a3.json",
+          "h": "a19d46d4a3",
+          "b": 111576,
+          "gz": 28932,
+          "br": 23805,
+          "i": "biology-grade7-upper.05a254911a.index.json",
+          "ib": 77
+        },
+        "biology-grade7-lower": {
+          "f": "biology-grade7-lower.86fd71fb37.json",
+          "h": "86fd71fb37",
+          "b": 97271,
+          "gz": 24410,
+          "br": 20253,
+          "i": "biology-grade7-lower.351012e720.index.json",
+          "ib": 64
+        },
+        "biology-grade8-lower": {
+          "f": "biology-grade8-lower.4c3df4b177.json",
+          "h": "4c3df4b177",
+          "b": 92331,
+          "gz": 24102,
+          "br": 20078,
+          "i": "biology-grade8-lower.ddeb3677cf.index.json",
+          "ib": 68
+        },
+        "biology-grade9-upper": {
+          "f": "biology-grade9-upper.d20be45baa.json",
+          "h": "d20be45baa",
+          "b": 141508,
+          "gz": 36978,
+          "br": 29349,
+          "i": "biology-grade9-upper.097bf86bd1.index.json",
+          "ib": 96
+        },
+        "biology-grade9-lower": {
+          "f": "biology-grade9-lower.b15c7169e8.json",
+          "h": "b15c7169e8",
+          "b": 298368,
+          "gz": 80076,
+          "br": 61203,
+          "i": "biology-grade9-lower.e797875b4c.index.json",
+          "ib": 208
+        },
+        "chemistry-grade7-lower": {
+          "f": "chemistry-grade7-lower.2df0f61f07.json",
+          "h": "2df0f61f07",
+          "b": 155124,
+          "gz": 35924,
+          "br": 28683,
+          "i": "chemistry-grade7-lower.2044137f11.index.json",
+          "ib": 90
+        },
+        "chemistry-grade8-upper": {
+          "f": "chemistry-grade8-upper.697f08c097.json",
+          "h": "697f08c097",
+          "b": 78622,
+          "gz": 18776,
+          "br": 15876,
+          "i": "chemistry-grade8-upper.f567da6e43.index.json",
+          "ib": 92
+        },
+        "chemistry-grade8-lower": {
+          "f": "chemistry-grade8-lower.48e8cebf41.json",
+          "h": "48e8cebf41",
+          "b": 122201,
+          "gz": 29851,
+          "br": 24486,
+          "i": "chemistry-grade8-lower.102db5045f.index.json",
+          "ib": 80
+        },
+        "chemistry-grade9-upper": {
+          "f": "chemistry-grade9-upper.2e3bad2c45.json",
+          "h": "2e3bad2c45",
+          "b": 99364,
+          "gz": 23274,
+          "br": 19389,
+          "i": "chemistry-grade9-upper.6d054e308c.index.json",
+          "ib": 68
+        }
+      }
+    },
+    "packageVersion": "2.1.5-beta.13",
+    "manifest": {
+      "name": "时空印记",
+      "appid": "__UNI__1F18DAA",
+      "description": "历史、道法、地理学科的辅助学习",
+      "versionName": "2.1.5-beta.13",
+      "versionCode": "2026",
+      "transformPx": false,
+      "mp-weixin": {
+        "appid": "wxbe8abb80dde43398",
+        "setting": {
+          "urlCheck": false,
+          "es6": true,
+          "postcss": true,
+          "minified": true
+        },
+        "usingComponents": true,
+        "cloudfunctionRoot": "cloudfunctions/",
+        "permission": {
+          "scope.userLocation": {
+            "desc": "你的位置信息将用于小程序位置接口的效果展示"
+          }
+        }
+      },
+      "app-plus": {
+        "usingComponents": true,
+        "screenOrientation": [
+          "portrait-primary"
+        ],
+        "splashscreen": {
+          "alwaysShowBeforeRender": true,
+          "waiting": true,
+          "autoclose": true,
+          "delay": 0
+        },
+        "modules": {},
+        "distribute": {
+          "android": {
+            "packagename": "com.spacetime.imprint",
+            "permissions": [
+              "<uses-permission android:name=\"android.permission.INTERNET\" />",
+              "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />"
+            ]
+          },
+          "icons": {
+            "android": {
+              "mdpi": "static/app-icons/android-48.png",
+              "hdpi": "static/app-icons/android-72.png",
+              "xhdpi": "static/app-icons/android-96.png",
+              "xxhdpi": "static/app-icons/android-144.png",
+              "xxxhdpi": "static/app-icons/android-192.png"
+            }
+          },
+          "ios": {
+            "dSYMs": false
+          }
+        }
+      },
+      "h5": {
+        "devServer": {
+          "port": 4173,
+          "disableHostCheck": true
+        },
+        "title": "时空印记"
+      },
+      "fallbackLocale": "zh-Hans",
+      "vueVersion": "3"
+    },
+    "gradle": [
+      "versionCode 2026",
+      "        versionName \"2.1.5-beta.13\""
+    ],
+    "updatesVersion": {
+      "schemaVersion": 1,
+      "contentVersion": 2026121503,
+      "apkVersion": 2026,
+      "apkVersionName": "2.1.5-beta.13",
+      "publishedAt": "2026-12-16T18:32:29.779+08:00",
+      "notes": "引子配图 B 层次版 6 张（历史七上9/14课、地理七上5/13课、生物七上1节/九下26节）；同包含 2026121502 题库修正 7 册分片，累计配图 9 张",
+      "packages": {
+        "content": {
+          "url": "content/content-pack-2026121503.zip",
+          "sha256": "ab5300f16ae2ee2bc3928b5b29a600444c418ae784093be3530fe9a46f2dd6e0",
+          "size": 1103522
+        },
+        "apk": {
+          "url": "apk/spacetime-2.1.4-2014.apk",
+          "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+          "size": 14139420
+        }
+      }
+    },
+    "checkVersionLog": "\n> space-time-explorer-uniapp@2.1.5-beta.13 check-version\n> node scripts/check-version.mjs\n\n[check-version] OK\n  versionName    2.1.5-beta.13\n  versionCode    2026（单调发布序号）\n  contentVersion 2026121503\n  下一版 versionCode 至少 2027\nEXIT=0\n",
+    "unitTestLogTail": [
+      "  type: 'test'",
+      "  ...",
+      "1..158",
+      "# tests 158",
+      "# suites 0",
+      "# pass 158",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 4710.182765",
+      "EXIT=0"
+    ]
+  },
+  "checks": [
+    {
+      "id": "B13-R1-1",
+      "name": "205 上架/258 登记/19 槽位口径；衣橱默认全收起；分类行含当前穿戴、已得/总数、未得、获取提示",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "19 个登记槽位 / 258 条登记"
+        },
+        {
+          "ok": true,
+          "msg": "上架 205 件 / 14 个展开分类"
+        },
+        {
+          "ok": true,
+          "msg": "205 = 金币 86 + 成就 99 + 审核 13 + 待定 2 + 套装 5"
+        },
+        {
+          "ok": true,
+          "msg": "各分类分项求和与总数一致"
+        },
+        {
+          "ok": true,
+          "msg": "118 新服饰：117 在架，仅 mor-007(cw4-clip-flag) 隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "总览口径条：205/86/112/2/5"
+        },
+        {
+          "ok": true,
+          "msg": "工具条副标题：已拥有 0/205 · 一次只展开一类"
+        },
+        {
+          "ok": true,
+          "msg": "14 行分类逐行：名称/计数/未得数/当前未穿戴/获取提示与色调均与数据层一致"
+        },
+        {
+          "ok": true,
+          "msg": "4 个分组及合计 120/29/43/13"
+        },
+        {
+          "ok": true,
+          "msg": "首次进入默认全收起：14 行 aria-expanded=false、无展开面板、0 卡片/0 网格"
+        },
+        {
+          "ok": true,
+          "msg": "未展开时「全部收起」禁用、无「回到上次」入口"
+        },
+        {
+          "ok": true,
+          "msg": "旧横向 chips/浮条均已移除（无残留 DOM）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "meta": "上架 205 件 · 86 件金币 · 112 件成就/审核 · 2 件待定 · 5 件套装",
+        "toolsSub": "已拥有 0/205 · 一次只展开一类",
+        "groups": [
+          "头部造型 0/120",
+          "身上穿搭 0/29",
+          "随行搭配 0/43",
+          "更多细节 0/13"
+        ],
+        "rows": [
+          {
+            "key": "headwear",
+            "aria": "false",
+            "name": "头饰",
+            "count": "0/34",
+            "current": "未穿戴",
+            "missing": "未得 34",
+            "hint": "13 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "hairClip",
+            "aria": "false",
+            "name": "发夹",
+            "count": "0/46",
+            "current": "未穿戴",
+            "missing": "未得 46",
+            "hint": "8 件审核中",
+            "hintCls": "pw-cat-hint tone-warning"
+          },
+          {
+            "key": "glasses",
+            "aria": "false",
+            "name": "眼镜",
+            "count": "0/15",
+            "current": "未穿戴",
+            "missing": "未得 15",
+            "hint": "10 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "ear",
+            "aria": "false",
+            "name": "耳饰",
+            "count": "0/8",
+            "current": "未穿戴",
+            "missing": "未得 8",
+            "hint": "8 件成就",
+            "hintCls": "pw-cat-hint tone-brand"
+          },
+          {
+            "key": "mask",
+            "aria": "false",
+            "name": "面具",
+            "count": "0/9",
+            "current": "未穿戴",
+            "missing": "未得 9",
+            "hint": "7 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "hairColor",
+            "aria": "false",
+            "name": "发色",
+            "count": "0/8",
+            "current": "未穿戴",
+            "missing": "未得 8",
+            "hint": "8 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "top",
+            "aria": "false",
+            "name": "上衣",
+            "count": "0/13",
+            "current": "未穿戴",
+            "missing": "未得 13",
+            "hint": "13 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "bottom",
+            "aria": "false",
+            "name": "下衣",
+            "count": "0/8",
+            "current": "未穿戴",
+            "missing": "未得 8",
+            "hint": "8 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "shoes",
+            "aria": "false",
+            "name": "鞋",
+            "count": "0/8",
+            "current": "未穿戴",
+            "missing": "未得 8",
+            "hint": "8 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "back",
+            "aria": "false",
+            "name": "背饰",
+            "count": "0/23",
+            "current": "未穿戴",
+            "missing": "未得 23",
+            "hint": "9 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "tool",
+            "aria": "false",
+            "name": "手持",
+            "count": "0/20",
+            "current": "未穿戴",
+            "missing": "未得 20",
+            "hint": "8 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "iris",
+            "aria": "false",
+            "name": "虹膜",
+            "count": "0/2",
+            "current": "未穿戴",
+            "missing": "未得 2",
+            "hint": "2 件可购",
+            "hintCls": "pw-cat-hint tone-gold"
+          },
+          {
+            "key": "badge",
+            "aria": "false",
+            "name": "徽章",
+            "count": "0/6",
+            "current": "未穿戴",
+            "missing": "未得 6",
+            "hint": "1 件待定",
+            "hintCls": "pw-cat-hint tone-warning"
+          },
+          {
+            "key": "bg",
+            "aria": "false",
+            "name": "背景",
+            "count": "0/5",
+            "current": "未穿戴",
+            "missing": "未得 5",
+            "hint": "5 件套装解锁",
+            "hintCls": "pw-cat-hint tone-brand"
+          }
+        ],
+        "st": {
+          "overview": true,
+          "detail": 0,
+          "cards": 0,
+          "grids": 0,
+          "collapseCls": "pw-tool-btn pw-collapse-all is-disabled",
+          "lastEntry": 0,
+          "old": {
+            "slotList": 0,
+            "trybar": 0,
+            "chip": 0,
+            "scrollX": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "B13-R1-2",
+      "name": "同时只展开一类；切换/全部收起/回到上次/上次分类记忆/跨试穿-商店偏好保持（分类+筛选）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "打开发夹：概要「发夹 · 0/46」与分项摘要"
+        },
+        {
+          "ok": true,
+          "msg": "展开后三列网格 + 首批仅 12 张卡"
+        },
+        {
+          "ok": true,
+          "msg": "展开时总览行不渲染（同时只存在一个展开面板）"
+        },
+        {
+          "ok": true,
+          "msg": "底部提示与可用的「全部收起」"
+        },
+        {
+          "ok": true,
+          "msg": "展开即持久化 openCategory/lastCategory=hairClip"
+        },
+        {
+          "ok": true,
+          "msg": "滚动到底自动追加一批：12 → 24"
+        },
+        {
+          "ok": true,
+          "msg": "「‹ 全部分类」收起：总览恢复、卡片清零、「回到上次：发夹」、openCategory=null"
+        },
+        {
+          "ok": true,
+          "msg": "切换到眼镜：仅一个面板/概要「眼镜 · 0/15」/首批 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "「全部收起」：持久化 openCategory=null 且保留 lastCategory=眼镜"
+        },
+        {
+          "ok": true,
+          "msg": "刷新后保持收起（显式收起不被自动展开），保留「回到上次：眼镜」"
+        },
+        {
+          "ok": true,
+          "msg": "点「回到上次：眼镜」重新打开眼镜"
+        },
+        {
+          "ok": true,
+          "msg": "展开态刷新自动恢复上次分类（openCategory=glasses）"
+        },
+        {
+          "ok": true,
+          "msg": "试穿页切到上衣 + 未得筛选并持久化"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉继承共享偏好：自动展开上衣 + 未得筛选"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉切到耳饰+已得筛选：空态文案正确并写回共享偏好"
+        },
+        {
+          "ok": true,
+          "msg": "商店→重新进入伙伴页：分类与筛选偏好均保持（耳饰 + 已得）"
+        },
+        {
+          "ok": true,
+          "msg": "跨页返回后收起：回到上次：耳饰"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "o1": {
+          "summary": "发夹 · 0/46",
+          "summarySub": "已得 0/46 · 8 件审核中，暂不可购买 · 38 件成就",
+          "cards": 12,
+          "grids": 1,
+          "details": 1,
+          "overview": false,
+          "cats": 0,
+          "cols": 3,
+          "note": "共 46 件 · 已显示 12 件 · 继续下滑加载更多",
+          "pref": {
+            "openCategory": "hairClip",
+            "lastCategory": "hairClip",
+            "filter": "all"
+          },
+          "collapseDisabled": false
+        },
+        "afterScroll": 24,
+        "shop1": {
+          "name": "上衣 · 0/13",
+          "cards": 12,
+          "active": "missing",
+          "mode": "shop"
+        },
+        "shop2": {
+          "name": "耳饰 · 0/8",
+          "cards": 0,
+          "empty": "这一栏暂时没有单品",
+          "pref": {
+            "openCategory": "ear",
+            "lastCategory": "ear",
+            "filter": "owned"
+          }
+        },
+        "back": {
+          "name": "耳饰 · 0/8",
+          "empty": "这一栏暂时没有单品",
+          "active": "owned",
+          "cards": 0
+        }
+      }
+    },
+    {
+      "id": "B13-R1-3",
+      "name": "只渲染展开分类、滚动分批追加不一次挂满；筛选（全部/已得/未得）与搜索（名称/获取方式）及空态清理",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "已穿戴分类行显示「当前 · 史官明镜」/1/15/未得 14/10 件可购"
+        },
+        {
+          "ok": true,
+          "msg": "分组计数随拥有数变化（头部造型 1/120）"
+        },
+        {
+          "ok": true,
+          "msg": "眼镜首批分页渲染 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "已穿戴件（搜索史官明镜）标「穿着中/使用中」"
+        },
+        {
+          "ok": true,
+          "msg": "筛选「已得 1」只剩史官明镜"
+        },
+        {
+          "ok": true,
+          "msg": "筛选「未得 14」仍分页：12 张 + 剩余 2 件"
+        },
+        {
+          "ok": true,
+          "msg": "未得筛选滚动后补全 14 件并移除加载更多"
+        },
+        {
+          "ok": true,
+          "msg": "切回「全部 15」重置为首批 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "46 件发夹按 12 一批追加：12→24→36→46，首屏仅挂 12 张卡"
+        },
+        {
+          "ok": true,
+          "msg": "全部加载后底部提示「共 46 件 · 已显示 46 件」且无「加载更多」"
+        },
+        {
+          "ok": true,
+          "msg": "搜索名称「宪法」→ 唯一命中宪法书签流苏发夹（审核中/审核预览）"
+        },
+        {
+          "ok": true,
+          "msg": "搜索获取方式「审核」→ 8 件审核件"
+        },
+        {
+          "ok": true,
+          "msg": "搜索获取方式「三百星远征」→ 2 件成就发夹（含东方红卫星发夹）"
+        },
+        {
+          "ok": true,
+          "msg": "无结果空态：「没找到这个名字」+ 清空筛选按钮"
+        },
+        {
+          "ok": true,
+          "msg": "清空筛选：输入框清空、回到全部 46 件且重新分页 12"
+        },
+        {
+          "ok": true,
+          "msg": "搜索「五星红旗」(mor-007) 无结果且 DOM 不存在 cw4-clip-flag"
+        },
+        {
+          "ok": true,
+          "msg": "收起后不渲染任何卡片/网格"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "prog": [
+          12,
+          24,
+          36,
+          46
+        ],
+        "initialImgs": {
+          "cards": 12,
+          "arts": 12,
+          "imgs": 12
+        },
+        "lazy": {
+          "note": "共 46 件 · 已显示 46 件",
+          "more": 0
+        },
+        "cleared": {
+          "cards": 12,
+          "value": "",
+          "active": "all",
+          "note": "共 46 件 · 已显示 12 件 · 继续下滑加载更多"
+        },
+        "mor": {
+          "cards": 0,
+          "title": "没找到这个名字",
+          "dom": 0
+        }
+      }
+    },
+    {
+      "id": "B13-R1-4-375x812",
+      "name": "版式 375x812：三列纵向网格、无横向溢出、底部 dock 按钮不被浮钮/吸顶条遮挡",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收起态页面无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "分类行不超出视口"
+        },
+        {
+          "ok": true,
+          "msg": "三列纵向网格（3 条列轨道 / 3 个列左边界）且不超出面板"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出（页面/滚动容器/卡片右缘）"
+        },
+        {
+          "ok": true,
+          "msg": "卡片宽度合理且操作热区 ≥44px 高"
+        },
+        {
+          "ok": true,
+          "msg": "底部 dock 在视口内且高度 ≥60"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试均落在按钮自身（不被浮钮/吸顶条遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "浮钮与 dock 区域相交时按钮仍可命中（z 层级正确）"
+        },
+        {
+          "ok": true,
+          "msg": "真实点击 dock「清空」生效（按钮可点）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "vp": {
+          "width": 375,
+          "height": 812,
+          "dpr": 2
+        },
+        "overviewGeo": {
+          "l": 16,
+          "r": 359,
+          "w": 343,
+          "maxRowR": 346,
+          "minSideL": 281,
+          "scrollW": 341,
+          "clientW": 341
+        },
+        "geo": {
+          "cols": [
+            "100.328px",
+            "100.328px",
+            "100.344px"
+          ],
+          "lefts": [
+            29,
+            137,
+            246
+          ],
+          "cards": 12,
+          "gridL": 29,
+          "gridR": 346,
+          "pwL": 16,
+          "pwR": 359,
+          "cardMinW": 100.328125,
+          "cardMaxR": 346,
+          "scScrollW": 341,
+          "scClientW": 341,
+          "bodyOv": 0,
+          "actionMinH": 44
+        },
+        "dockGeo": {
+          "dock": {
+            "l": 17,
+            "r": 358,
+            "t": 652,
+            "b": 717,
+            "h": 65
+          },
+          "float": {
+            "l": 295,
+            "r": 359,
+            "t": 660,
+            "b": 724
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "l": 206,
+              "r": 260,
+              "t": 663,
+              "b": 707,
+              "hitInBtn": true,
+              "hitTag": "SPAN"
+            },
+            {
+              "text": "购买 720",
+              "l": 268,
+              "r": 346,
+              "t": 663,
+              "b": 707,
+              "hitInBtn": true,
+              "hitTag": "SPAN"
+            }
+          ],
+          "vh": 812,
+          "vw": 375,
+          "innerText": "试穿 1 件 · 可购 1 件 · 720 金币 预览不保存，购买后才会正式穿上 清空 购买 720"
+        },
+        "overlap": true,
+        "afterClear": "已拥有 0/205 件 点未拥有的单品可先试穿；金币不足也能预览 全部分类"
+      }
+    },
+    {
+      "id": "B13-R1-4-430x932",
+      "name": "版式 430x932：三列纵向网格、无横向溢出、底部 dock 按钮不被浮钮/吸顶条遮挡",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收起态页面无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "分类行不超出视口"
+        },
+        {
+          "ok": true,
+          "msg": "三列纵向网格（3 条列轨道 / 3 个列左边界）且不超出面板"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出（页面/滚动容器/卡片右缘）"
+        },
+        {
+          "ok": true,
+          "msg": "卡片宽度合理且操作热区 ≥44px 高"
+        },
+        {
+          "ok": true,
+          "msg": "底部 dock 在视口内且高度 ≥60"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试均落在按钮自身（不被浮钮/吸顶条遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "真实点击 dock「清空」生效（按钮可点）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "vp": {
+          "width": 430,
+          "height": 932,
+          "dpr": 2
+        },
+        "overviewGeo": {
+          "l": 18,
+          "r": 412,
+          "w": 393,
+          "maxRowR": 399,
+          "minSideL": 334,
+          "scrollW": 391,
+          "clientW": 391
+        },
+        "geo": {
+          "cols": [
+            "117.094px",
+            "117.109px",
+            "117.094px"
+          ],
+          "lefts": [
+            31,
+            156,
+            282
+          ],
+          "cards": 12,
+          "gridL": 31,
+          "gridR": 399,
+          "pwL": 18,
+          "pwR": 412,
+          "cardMinW": 117.09375,
+          "cardMaxR": 399,
+          "scScrollW": 391,
+          "scClientW": 391,
+          "bodyOv": 0,
+          "actionMinH": 44
+        },
+        "dockGeo": {
+          "dock": {
+            "l": 19,
+            "r": 411,
+            "t": 713,
+            "b": 777,
+            "h": 64
+          },
+          "float": {
+            "l": 350,
+            "r": 414,
+            "t": 780,
+            "b": 844
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "l": 259,
+              "r": 313,
+              "t": 724,
+              "b": 768,
+              "hitInBtn": true,
+              "hitTag": "SPAN"
+            },
+            {
+              "text": "购买 720",
+              "l": 321,
+              "r": 399,
+              "t": 724,
+              "b": 768,
+              "hitInBtn": true,
+              "hitTag": "SPAN"
+            }
+          ],
+          "vh": 932,
+          "vw": 430,
+          "innerText": "试穿 1 件 · 可购 1 件 · 720 金币 预览不保存，购买后才会正式穿上 清空 购买 720"
+        },
+        "overlap": false,
+        "afterClear": "已拥有 0/205 件 点未拥有的单品可先试穿；金币不足也能预览 全部分类"
+      }
+    },
+    {
+      "id": "B13-R1-5",
+      "name": "试穿/穿戴/购买/取下/金币不足：试穿不落档、购买扣款入库并穿上、取下保留拥有权",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "基线：5000 金币、已拥有并穿戴史官明镜"
+        },
+        {
+          "ok": true,
+          "msg": "眼镜分类存在未拥有的金币件可试穿"
+        },
+        {
+          "ok": true,
+          "msg": "点金币件 → 试穿态（试穿中/取消试穿）"
+        },
+        {
+          "ok": true,
+          "msg": "试穿只预览不落档（layers/coins/owned 未变）"
+        },
+        {
+          "ok": true,
+          "msg": "dock 汇总「试穿 1 件 · 可购 1 件 · 价格金币」+ 清空/购买"
+        },
+        {
+          "ok": true,
+          "msg": "购买扣款 200、入库并立即穿上"
+        },
+        {
+          "ok": true,
+          "msg": "购买后卡片转「穿着中/使用中」，试穿态清空、拥有数 2/205"
+        },
+        {
+          "ok": true,
+          "msg": "购买成功 toast「已购入 1 件 · X 金币」"
+        },
+        {
+          "ok": true,
+          "msg": "分类内存在已拥有未穿戴的金币件可「穿戴」"
+        },
+        {
+          "ok": true,
+          "msg": "点「穿戴」换上已拥有件且不扣金币"
+        },
+        {
+          "ok": true,
+          "msg": "详情半屏显示当前穿着中与「取下当前件」"
+        },
+        {
+          "ok": true,
+          "msg": "「取下当前件」清空该槽且保留拥有权"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足时卡片副文案提示「还差 X 金币」"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足仍可试穿预览并显示购买按钮"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足点购买：toast「金币不足 · 整单还差 X」，不扣款不入库"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "target": {
+          "id": "geography-glasses",
+          "state": "coins",
+          "owned": "false",
+          "cls": "pw-card",
+          "name": "极光护目镜",
+          "sub": "200 金币 · 购买后穿上",
+          "flag": "",
+          "price": "200金币",
+          "action": "试穿",
+          "actionCls": "pw-action is-try"
+        },
+        "price": 200,
+        "other": "history-glasses",
+        "detailTxt": "✕ 眼镜 史官明镜 当前穿着中 当前穿着中，拥有权已保留；取下不会删除拥有记录。 取下当前件 关闭",
+        "failToast": [
+          "金币不足 · 整单还差 180"
+        ]
+      }
+    },
+    {
+      "id": "B13-R1-6",
+      "name": "商店抽屉：入口与返回保留滚动、分类购买/金币不足/成就待定/审核中/套装、mor-007 不可见、审核拒绝 toast=内容审核中",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "商店总览显示「伙伴单品」入口卡片（14 分类 · 205 件在售）"
+        },
+        {
+          "ok": true,
+          "msg": "抽屉顶栏「‹ 返回商品总览」+ mode=shop"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉工具条与总览口径"
+        },
+        {
+          "ok": true,
+          "msg": "抽屉显示余额/完成，14 分类，总览滚动区隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "「返回商品总览」关闭子视图、商店仍打开"
+        },
+        {
+          "ok": true,
+          "msg": "返回后商品总览滚动位置保留"
+        },
+        {
+          "ok": true,
+          "msg": "金币件在商店抽屉显示价格与「购买」"
+        },
+        {
+          "ok": true,
+          "msg": "购买 史官明镜 扣 180 金币、入库并穿上"
+        },
+        {
+          "ok": true,
+          "msg": "购买后卡片显示「穿着中/使用中」，toast「已获得」"
+        },
+        {
+          "ok": true,
+          "msg": "商店 dock 余额实时更新"
+        },
+        {
+          "ok": true,
+          "msg": "审核件卡片：flag 审核中 / 按钮 审核中"
+        },
+        {
+          "ok": true,
+          "msg": "审核件详情说明「内容审核中…不能购买/穿戴」"
+        },
+        {
+          "ok": true,
+          "msg": "P3-1：审核件被拒 toast=「内容审核中，暂不可购买」（不含旧词「成就待定」）"
+        },
+        {
+          "ok": true,
+          "msg": "审核件点击不扣款不入库"
+        },
+        {
+          "ok": true,
+          "msg": "待定件卡片：flag 待定 / 按钮 成就待定"
+        },
+        {
+          "ok": true,
+          "msg": "待定件详情：只可预览不会出售或发放"
+        },
+        {
+          "ok": true,
+          "msg": "待定件点击 → toast「成就待定，暂不可获得」，不扣款不入库"
+        },
+        {
+          "ok": true,
+          "msg": "套装背景卡片：flag 套装 / 按钮 集满解锁"
+        },
+        {
+          "ok": true,
+          "msg": "套装件详情展示解锁条件"
+        },
+        {
+          "ok": true,
+          "msg": "套装件点击仅提示条件，不扣款不入库"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足时商店卡片按钮显示「金币不足」(poor 样式)"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足点击 → toast「金币不足 · 还差 X」，不扣款不入库"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足详情主按钮显示「金币不足 · 还差 X」"
+        },
+        {
+          "ok": true,
+          "msg": "mor-007 在商店抽屉搜索不可见且 DOM 不存在"
+        },
+        {
+          "ok": true,
+          "msg": "「完成」关闭抽屉回到商品总览"
+        },
+        {
+          "ok": true,
+          "msg": "构建产物：旧文案「成就待定件，无法购买」0 处，新文案「含内容审核中或已锁定的件，无法购买」存在"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "entryInfo": {
+          "entry": "🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›",
+          "rows": 43
+        },
+        "shopInit": {
+          "back": "‹ 返回商品总览",
+          "toolsSub": "已拥有 0/205 · 按分类购买与穿戴",
+          "meta": "上架 205 件 · 86 件金币 · 112 件成就/审核 · 2 件待定 · 5 件套装",
+          "dock": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "cats": 14,
+          "overviewVisible": false,
+          "pwMode": "shop"
+        },
+        "fin": {
+          "view": 0,
+          "layer": true,
+          "rows": 43
+        }
+      }
+    },
+    {
+      "id": "B13-R1-7",
+      "name": "潜水盔试穿隐藏→确认购买清件；锁定件仅预览不计金额；P3-2：无可购项时「购买」禁用且不提交",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅说明隐藏范围"
+        },
+        {
+          "ok": true,
+          "msg": "试穿不落档：眼镜仍穿着、潜水盔未入库未扣款"
+        },
+        {
+          "ok": true,
+          "msg": "分类行显示「试穿中隐藏 · 史官明镜」"
+        },
+        {
+          "ok": true,
+          "msg": "被隐藏件卡片：is-hidden/试穿隐藏/未改存档/使用中"
+        },
+        {
+          "ok": true,
+          "msg": "dock：试穿 1 件 · 可购 1 件 · 720 金币"
+        },
+        {
+          "ok": true,
+          "msg": "购买潜水盔弹出确认层：整单含潜水盔/合计 720 金币/清件说明"
+        },
+        {
+          "ok": true,
+          "msg": "确认前不扣款不改档"
+        },
+        {
+          "ok": true,
+          "msg": "确认购买：扣 720 → 4280，潜水盔入库并穿上，真正取下眼镜"
+        },
+        {
+          "ok": true,
+          "msg": "被清下的眼镜保留拥有权"
+        },
+        {
+          "ok": true,
+          "msg": "toast 说明自动摘下史官明镜"
+        },
+        {
+          "ok": true,
+          "msg": "取下潜水盔后眼镜不自动恢复，双方拥有权保留"
+        },
+        {
+          "ok": true,
+          "msg": "仅锁定件试穿：试穿 4 件 · 可购 0 件 · 0 金币 · 另有 4 件仅预览"
+        },
+        {
+          "ok": true,
+          "msg": "P3-2：可购为 0 时「购买」按钮禁用（data-disabled/aria-disabled/is-disabled）"
+        },
+        {
+          "ok": true,
+          "msg": "P3-2：点击禁用的「购买」不提交事务（不扣款/不入库/不弹确认）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用点击后 4 件试穿预览仍保留"
+        },
+        {
+          "ok": true,
+          "msg": "追加金币件后：试穿 5 件 · 可购 1 件 · 190 金币 · 另有 4 件仅预览"
+        },
+        {
+          "ok": true,
+          "msg": "混合试穿购买：只扣金币件 190，4 件锁定件不入库"
+        },
+        {
+          "ok": true,
+          "msg": "购买后锁定件预览保留（toast/dock 提示）"
+        },
+        {
+          "ok": true,
+          "msg": "事务层闸门：审核/套装件单买与批量均 locked"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "reviewCard": "cw2-clip-constitution",
+        "achCard": "cw2-ear-leaf",
+        "suitCard": "history-bg",
+        "api": {
+          "r1": false,
+          "r2": false,
+          "r3": false,
+          "reasons": [
+            "locked",
+            "locked",
+            "locked"
+          ]
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 8,
+    "assertions": 123,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 6
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "at": "2026-12-20T05:31:50.594Z",
+      "url": "http://127.0.0.1:8973/assets/achievements.BHwdqCuB.js",
+      "method": "GET",
+      "resourceType": "script",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T05:31:50.594Z",
+      "url": "http://127.0.0.1:8973/assets/sprintVolume.Bp3FGdbq.js",
+      "method": "GET",
+      "resourceType": "script",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T05:31:50.595Z",
+      "url": "http://127.0.0.1:8973/assets/smartAnalysis.-db4D99a.js",
+      "method": "GET",
+      "resourceType": "script",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T05:31:50.595Z",
+      "url": "http://127.0.0.1:8973/assets/weakPoints.CyGo7bvu.js",
+      "method": "GET",
+      "resourceType": "script",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T05:31:50.595Z",
+      "url": "http://127.0.0.1:8973/assets/useNavBar.BQnsHvyd.js",
+      "method": "GET",
+      "resourceType": "script",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T05:31:50.595Z",
+      "url": "http://127.0.0.1:8973/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+      "method": "GET",
+      "resourceType": "other",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-20T05:35:37.575Z",
+  "passed": true
+}

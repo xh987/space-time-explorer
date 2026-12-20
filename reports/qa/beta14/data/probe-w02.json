@@ -1,0 +1,92 @@
+{
+  "cats": 14,
+  "byState": {
+    "achievement": {
+      "n": 99,
+      "subs": {
+        "成就奖励 · 不可购买": 99
+      },
+      "actions": {
+        "成就解锁": 99
+      },
+      "flags": {
+        "成就": 99
+      },
+      "titleMatches": 0,
+      "overflowCount": 99,
+      "overflowTitle": 99
+    },
+    "coins": {
+      "n": 86,
+      "subs": {
+        "可金币购买": 86
+      },
+      "actions": {
+        "购买": 86
+      },
+      "flags": {},
+      "titleMatches": 0,
+      "overflowCount": 0,
+      "overflowTitle": 0
+    },
+    "pending": {
+      "n": 2,
+      "subs": {
+        "成就待定 · 暂不可获得": 2
+      },
+      "actions": {
+        "成就待定": 2
+      },
+      "flags": {
+        "待定": 2
+      },
+      "titleMatches": 0,
+      "overflowCount": 2,
+      "overflowTitle": 2
+    },
+    "review": {
+      "n": 13,
+      "subs": {
+        "审核中 · 暂不可获得": 13
+      },
+      "actions": {
+        "审核中": 13
+      },
+      "flags": {
+        "审核中": 13
+      },
+      "titleMatches": 0,
+      "overflowCount": 13,
+      "overflowTitle": 13
+    },
+    "suit": {
+      "n": 5,
+      "subs": {
+        "集齐本科 6 件解锁": 5
+      },
+      "actions": {
+        "集满解锁": 5
+      },
+      "flags": {
+        "套装": 5
+      },
+      "titleMatches": 0,
+      "overflowCount": 0,
+      "overflowTitle": 0
+    }
+  },
+  "allSubs": [
+    "成就奖励 · 不可购买",
+    "可金币购买",
+    "成就待定 · 暂不可获得",
+    "审核中 · 暂不可获得",
+    "集齐本科 6 件解锁"
+  ],
+  "allActions": {
+    "成就解锁": 99,
+    "购买": 86,
+    "成就待定": 2,
+    "审核中": 13,
+    "集满解锁": 5
+  }
+}
