@@ -168,17 +168,20 @@ test('2.1.6 内置罗盘不作为初始胸章显示', () => {
   assert.ok(/compass\.visible\s*=\s*false/.test(source))
 })
 
-test('2.1.6 试穿页浮动小预览：全身跟随 look、层级别被衣橱盖住、避让 dock、点击回顶', () => {
+test('2.1.7 试穿页浮动小预览：全身跟随 look、层级别被衣橱盖住、避让 dock、点击打开试穿弹层', () => {
   const source = read('src/packageQuiz/companion/companion.vue')
   const floatTag = source.match(/<view v-if="!previewOpen" class="partner-float"[\s\S]*?<\/view>/)?.[0] || ''
   assert.ok(floatTag.includes('data-role="tryon-float"'))
-  assert.ok(floatTag.includes('@tap="scrollToHero"'))
-  assert.equal(floatTag.includes('openPreview'), false)
+  assert.ok(floatTag.includes('@tap="openPreview"'))
+  assert.equal(floatTag.includes('scrollToHero'), false)
   assert.ok(floatTag.includes('view="full"'))
   assert.ok(floatTag.includes(':layers="previewLayers"'))
   assert.ok(floatTag.includes('floatLift'))
-  const scrollFn = source.match(/const scrollToHero = \(\) => \{[\s\S]*?\n\}/)?.[0] || ''
-  assert.ok(scrollFn.includes('window.scrollTo(0, 0)'))
+  assert.equal(source.includes('const scrollToHero'), false)
+  assert.ok(source.includes('const readScrollY'))
+  assert.ok(source.includes('const keepScrollY'))
+  assert.ok(source.includes('const openPreview = async'))
+  assert.ok(source.includes('const closePreview = () =>'))
   const wardrobeCss = source.match(/\.partner-wardrobe \{[^}]*\}/)?.[0] || ''
   assert.equal(/z-index\s*:\s*17/.test(wardrobeCss), false)
   const floatCss = source.match(/\.partner-float \{[^}]*\}/)?.[0] || ''

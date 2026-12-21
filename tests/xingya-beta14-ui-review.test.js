@@ -411,14 +411,14 @@ test('QA-B13-01 弹层内 toast 可见：全局 .uni-toast 层级高于所有遮
   assert.ok(wardrobe.includes('toast(`金币不足 · 还差 ${item.price - props.coins}`)'))
 })
 
-test('正式版四文件统一 2.1.6 / 2029，contentVersion 与 APK 指针保持原样', () => {
-  assert.equal(pkg.version, '2.1.6')
-  assert.equal(manifest.versionName, '2.1.6')
-  assert.equal(String(manifest.versionCode), '2029')
-  assert.match(gradle, /versionCode\s+2029/)
-  assert.match(gradle, /versionName\s+"2\.1\.6"/)
-  assert.equal(versionJson.apkVersion, 2029)
-  assert.equal(versionJson.apkVersionName, '2.1.6')
+test('正式版四文件统一 2.1.7 / 2030，contentVersion 与 APK 指针保持原样', () => {
+  assert.equal(pkg.version, '2.1.7')
+  assert.equal(manifest.versionName, '2.1.7')
+  assert.equal(String(manifest.versionCode), '2030')
+  assert.match(gradle, /versionCode\s+2030/)
+  assert.match(gradle, /versionName\s+"2\.1\.7"/)
+  assert.equal(versionJson.apkVersion, 2030)
+  assert.equal(versionJson.apkVersionName, '2.1.7')
   assert.equal(versionJson.contentVersion, 2026121503)
   assert.equal(versionJson.packages.content.url, 'content/content-pack-2026121503.zip')
   assert.equal(versionJson.packages.apk.url, 'apk/spacetime-2.1.4-2014.apk')

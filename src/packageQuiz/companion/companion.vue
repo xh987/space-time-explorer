@@ -230,9 +230,10 @@
       </view>
     </view>
 
-    <!-- 2.1.6：试穿页滚动浮动小预览。始终位于右下角、高于衣橱内容但低于底部 dock 与弹层，
-         显示当前 look 的全身快照（实时跟随试穿换装）；点击直接回到顶部主预览。 -->
-    <view v-if="!previewOpen" class="partner-float" :style="floatLift ? { bottom: floatLift + 'px' } : null" data-role="tryon-float" role="button" aria-label="回到顶部主预览" @tap="scrollToHero">
+    <!-- 2.1.7：试穿页滚动浮动小预览。始终位于右下角、高于衣橱内容但低于底部 dock 与弹层，
+         显示当前 look 的全身快照（实时跟随试穿换装）；点击打开试穿放大弹层，
+         不改变页面 scrollY，关闭后留在当前选款位置继续挑下一件。 -->
+    <view v-if="!previewOpen" class="partner-float" :style="floatLift ? { bottom: floatLift + 'px' } : null" data-role="tryon-float" role="button" aria-label="放大查看当前试穿" @tap="openPreview">
       <XingyaThumb v-if="useLayered" :w="56" :h="70" view="full" :layers="previewLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
       <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '48px', height: '48px' }" />
       <text v-if="tryOnCount" class="partner-float-tag">{{ tryOnCount }}</text>
@@ -504,14 +505,6 @@ const scrollToWardrobe = () => {
   if (typeof uni !== 'undefined' && uni.pageScrollTo) uni.pageScrollTo({ scrollTop: top, duration: 240 })
   else window.scrollTo({ top, behavior: 'smooth' })
 }
-// 2.1.6：点右下角浮动小预览直接回到顶部主预览（不打开放大弹层，避免打断选款）
-const scrollToHero = () => {
-  if (typeof window !== 'undefined') {
-    window.scrollTo(0, 0)
-    return
-  }
-  if (typeof uni !== 'undefined' && uni.pageScrollTo) uni.pageScrollTo({ scrollTop: 0, duration: 0 })
-}
 // 2.1.6：浮动小预览避让底部 dock。dock 吸底时用 88px 基础位；滚到衣橱末尾 dock
 // 回到文档底部时，按 dock 实时位置抬高小预览，保证始终可见且不压住「清空 / 购买并穿戴」。
 const floatLift = ref(0)
@@ -576,17 +569,32 @@ const restoreHeroStage = () => {
   const home = domOf(heroHomeRef.value)
   if (mover && home && mover.parentNode !== home) home.appendChild(mover)
 }
+const readScrollY = () => (typeof window !== 'undefined' ? (window.scrollY || document.documentElement.scrollTop || 0) : 0)
+const keepScrollY = (y) => {
+  if (typeof window === 'undefined') return
+  const restore = () => {
+    if (Math.abs((window.scrollY || 0) - y) > 1) window.scrollTo(0, y)
+  }
+  if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(restore)
+  else restore()
+}
 const openPreview = async () => {
+  // 2.1.7：在当前滚动位置打开试穿放大弹层；只切弹层与复用 3D 舞台，不碰筛选/试穿状态
+  const keepY = readScrollY()
   previewOpen.value = true
   await nextTick()
-  if (!useLayered.value) return
-  const mover = domOf(heroMoverRef.value)
-  const stage = domOf(previewStageRef.value)
-  if (mover && stage) stage.appendChild(mover)
+  if (useLayered.value) {
+    const mover = domOf(heroMoverRef.value)
+    const stage = domOf(previewStageRef.value)
+    if (mover && stage) stage.appendChild(mover)
+  }
+  keepScrollY(keepY)
 }
 const closePreview = () => {
+  const keepY = readScrollY()
   restoreHeroStage()
   previewOpen.value = false
+  keepScrollY(keepY)
 }
 const tryOnMap = ref({}) // slot -> { slot, item }
 const tryOnItems = computed(() => Object.values(tryOnMap.value))
